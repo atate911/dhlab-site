@@ -1,0 +1,3 @@
+# RC10 first-contact revision
+
+The first screen establishes identity and offers two direct paths. The architecture section introduces a familiar example before naming reference families. The first-click pages use concise descriptions and specific examples, with contextual links to the existing technical library. Historical canon and the Convergence Initiative are retained. This is a fictional creative project, not a real commercial offering. Do not solicit orders, personal information or payments. Human visitor tests are not yet performed; the desired engagement and suspicion arc remains an untested creative target. No live deployment performed.

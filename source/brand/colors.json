@@ -1,0 +1,214 @@
+{
+ "families": {
+  "navy": {
+   "50": "#f5f8fa",
+   "100": "#e9eff2",
+   "200": "#d3dce1",
+   "300": "#b9c4cc",
+   "400": "#93a3ae",
+   "500": "#6f8391",
+   "600": "#4d6475",
+   "700": "#2f4a5c",
+   "800": "#1a2b37",
+   "900": "#101c25",
+   "950": "#070e14"
+  },
+  "steel": {
+   "50": "#f5f8f9",
+   "100": "#e6ecef",
+   "200": "#cbd6dc",
+   "300": "#b1c3cd",
+   "400": "#8ca8b8",
+   "500": "#7893a4",
+   "600": "#627886",
+   "700": "#4f606c",
+   "800": "#3a4750",
+   "900": "#262f36",
+   "950": "#182026"
+  },
+  "signal": {
+   "50": "#f4fee2",
+   "100": "#e7f6ce",
+   "200": "#d1e7aa",
+   "300": "#b6d47b",
+   "400": "#9fc25a",
+   "500": "#85a745",
+   "600": "#6c8c30",
+   "700": "#56751c",
+   "800": "#415913",
+   "900": "#2d3f0b",
+   "950": "#202f05"
+  },
+  "heritage": {
+   "50": "#f7f4ee",
+   "100": "#eeeae0",
+   "200": "#e3ddcf",
+   "300": "#d6cdb9",
+   "400": "#b2aa98",
+   "500": "#8f8978",
+   "600": "#6e685a",
+   "700": "#514d40",
+   "800": "#38352c",
+   "900": "#211f19",
+   "950": "#13120c"
+  }
+ },
+ "roles": {
+  "navy": {
+   "role": "Primary",
+   "use": "Institutional ground: page heads, header, footer accents, body text (navy-900)."
+  },
+  "steel": {
+   "role": "Secondary neutral",
+   "use": "Interface neutrals: secondary text (700), rules (200), washes (50\u2013100), diagram strokes (400\u2013500)."
+  },
+  "signal": {
+   "role": "Accent",
+   "use": "Signal green: one accent per view. Light tones (300\u2013400) only on navy; deep tones (700+) for links, focus and text on white."
+  },
+  "heritage": {
+   "role": "Heritage",
+   "use": "History, archive and the heritage voice: warm paper (50\u2013100) with ink (700)."
+  }
+ },
+ "functional": {
+  "success": {
+   "surface": "#eef4e2",
+   "border": "#b6d47b",
+   "strong": "#56751c",
+   "text": "#3f5714"
+  },
+  "warning": {
+   "surface": "#f7efdc",
+   "border": "#e0c27a",
+   "strong": "#a8781c",
+   "text": "#7a5510"
+  },
+  "danger": {
+   "surface": "#f7e6e1",
+   "border": "#e0a597",
+   "strong": "#a3412b",
+   "text": "#86321f"
+  },
+  "info": {
+   "surface": "#e6eef3",
+   "border": "#9fbccd",
+   "strong": "#2f6482",
+   "text": "#245069"
+  }
+ },
+ "dataviz": {
+  "categorical": [
+   "#2f6482",
+   "#56751c",
+   "#a8781c",
+   "#7893a4",
+   "#a3412b",
+   "#514d40"
+  ],
+  "categorical_names": [
+   "Steel blue",
+   "Signal deep",
+   "Ochre",
+   "Steel",
+   "Brick",
+   "Heritage ink"
+  ],
+  "sequential": [
+   "#e9eff2",
+   "#d3dce1",
+   "#b9c4cc",
+   "#93a3ae",
+   "#6f8391",
+   "#4d6475",
+   "#2f4a5c",
+   "#1a2b37",
+   "#101c25"
+  ],
+  "diverging": [
+   "#a3412b",
+   "#d99a88",
+   "#f2ebe6",
+   "#e9eff2",
+   "#9fbccd",
+   "#2f6482"
+  ]
+ },
+ "usage": [
+  [
+   "White and porcelain grounds",
+   60,
+   "#ffffff"
+  ],
+  [
+   "Navy",
+   25,
+   "#101c25"
+  ],
+  [
+   "Steel neutrals",
+   10,
+   "#7893a4"
+  ],
+  [
+   "Signal green",
+   3,
+   "#b6d47b"
+  ],
+  [
+   "Heritage",
+   2,
+   "#d6cdb9"
+  ]
+ ],
+ "rules": [
+  "Signal green is an accent, never a ground. Use signal-300/400 only on navy; on white use signal-700 or darker.",
+  "Body text is navy-900 on white (17.3:1). Secondary text is steel-700 on white (6.5:1). Never set text in steel-400 or lighter on white.",
+  "Heritage colours belong to history, archive and heritage material; do not mix heritage and signal in one component.",
+  "Functional colours (success, warning, danger, info) are for interface states only, never decoration or photography.",
+  "Data visualization uses the categorical set in order; add the diverging scale only for signed values.",
+  "Photography: dominant tones should sit in the navy/steel blues, the heritage warm neutrals, or quiet greys. Saturated reds, oranges and magentas are tempered by the house grade. Greens and teals are welcome: they sit naturally beside signal green."
+ ],
+ "photo_harmony": {
+  "home_hues": [
+   [
+    225,
+    265,
+    "navy and steel blues"
+   ],
+   [
+    55,
+    95,
+    "heritage warm neutrals"
+   ],
+   [
+    100,
+    125,
+    "signal yellow-green"
+   ]
+  ],
+  "tempered_hues": [
+   [
+    0,
+    50,
+    "reds and oranges"
+   ],
+   [
+    300,
+    360,
+    "magentas and pinks"
+   ]
+  ]
+ },
+ "aliases": {
+  "ink": "#101c25",
+  "ink-raised": "#1a2b37",
+  "porcelain": "#e9eff2",
+  "signal": "#b6d47b",
+  "signal-deep": "#56751c",
+  "slate": "#4f606c",
+  "rule": "#cbd6dc",
+  "heritage": "#514d40",
+  "heritage-paper": "#eeeae0"
+ }
+}

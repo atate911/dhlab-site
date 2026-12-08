@@ -1,0 +1,3 @@
+# Editorial audit — 0.5
+
+Next priorities: restore longer organizational history and principles; expand RC-100, RC-200 and RC-400 variant descriptions; build distinct application-note and archive layouts; add real document revision tables; extend FAQ and glossary; inspect the publication and page reference graph for consistent definitions. Keep the front pages restrained. Avoid extending the page count without a distinct visitor need. Test navigation with unfamiliar readers. Preserve the full name Data Haven Labs, occasional The Data Haven Labs, historic The Data Haven Lab, and DHLAB only as compact identity and document prefix. Never establish the ultimate function of HAVEN. No public deployment without approval.

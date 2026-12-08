@@ -1,0 +1,4 @@
+# RC4 design and editorial acceptance
+Organization-first hierarchy: full institutional wordmark in a light global masthead; Data Haven Labs and Advanced Systems Development in the hero; HAVEN presented as an architecture to discover, not the identity of the institution. A familiar musical analogy and two entry paths establish curiosity without narrowing the business category. Abstract original local artwork; no hardware imagery on the homepage. Corporate typography, spacious editorial sections, contemporary cards and collapsible mobile navigation throughout. Existing technical and archival content remains available.
+
+Validation: 79 reachable content pages plus 404, static local links and fragments, 104 HTTP endpoints, JS syntax, 16 browser pages at 1280/390/320 widths and utility interactions. Browser tests use injected assets; live browser navigation, human response and public deployment unverified. No new content pages.

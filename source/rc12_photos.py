@@ -1,0 +1,206 @@
+"""RC12 pass: real photographs from Unsplash.
+
+Replaces the generated city and founding images, and returns photography to pages whose
+generated interiors were retired in RC11. Every photo was found through the Unsplash API,
+its download registered through the API's download endpoint, and saved into public/ as a
+16:9 1440x810 WebP. Credits are rendered on /image-credits/, linked from every footer.
+"""
+from html import escape as e
+from pathlib import Path
+import rc7_editorial
+
+PUBLIC = Path(__file__).resolve().parents[1] / 'public'
+UTM = '?utm_source=dhlab&utm_medium=referral'
+
+# key: (alt text, caption, photographer, Unsplash username, photo id)
+PHOTOS = {
+    'us-interchange': ('Aerial view of a multi-level highway interchange at night, its ramps lit in white', 'Highway interchange at night', 'Justin Zhu', 'justinabox', 'r3R6KYnG8pI'),
+    'us-pylons': ('Electricity transmission towers against an evening sky', 'Transmission towers at dusk', 'Casey Horner', 'mischievous_penguins', 'GWA6uxWSNaQ'),
+    'us-melbourne': ('Sandy beach with dunes and palms at Melbourne Beach, Florida', 'Melbourne Beach, Florida', 'Sam Keefe', 'skeefe', 'Z5OB5iX5L-k'),
+    'us-boston': ('Boston skyline at sunset from the Charles River Esplanade', 'Charles River Esplanade, Boston', 'G Schwan', 'gschwan', 'ngBo99atXqc'),
+    'us-little-rock': ('Downtown Little Rock with its historic tower and church spire', 'Downtown Little Rock', 'Artina Blackmon', 'art_in_artina', 'Fq-HbTafNKo'),
+    'us-jacksonville': ('The Jacksonville skyline at night, reflected in the St. Johns River', 'St. Johns River, Jacksonville', 'Richard Sagredo', 'sagredophotography', 'Oc6qoX6zMUY'),
+    'us-portland': ('Portland from the hills, with Mount Hood on the horizon', 'Portland, with Mount Hood', 'Trang Nguyen', 'trangpdx', 'w1X8gY5dcH4'),
+    'us-vintage': ('A beige CRT monitor on a desktop computer', 'Early desktop computer', 'Niklas König', 'nottwentyseven', 'CkvEbt2U-70'),
+    'us-drafting': ('Drafting table with rolled drawings and instruments', 'Drafting table', 'Gallen-Kallelan Museo', 'gallenkallelan', 'KFRS0B2q05I'),
+    'us-circuit': ('Close-up of a dark blue printed circuit board', 'Printed circuit board', 'Vishnu Mohanan', 'vishnumaiea', 'pfR18JNEMv8'),
+    'us-railyard': ('Aerial view of a rail yard with parallel tracks and trains', 'Rail yard', 'Raymond Kotewicz', 'raymondkotewicz', 'ixT3EbEidyg'),
+    'us-oscilloscope': ('Time-base controls on an analogue oscilloscope', 'Oscilloscope time-base controls', 'Bonnie Kittle', 'bonniekdesign', 'RhMA1Oh-r_g'),
+    'us-oscillograph': ('Front panel of a dual-beam oscillograph', 'Dual-beam oscillograph', 'K8', '_k8_', '5tuU44e_2e0'),
+    'us-insulators': ('Insulators and connections on a power transformer', 'Transformer insulators', 'American Public Power Association', 'publicpowerorg', 'dR3Fb6dBEc0'),
+    'us-confluence': ('Aerial view of two streams joining', 'Confluence', 'Marco Canepa', 'snarco93', 'E7bBkE8uA60'),
+    'us-cabinets': ('Rows of labelled filing cabinet drawers', 'Card index cabinets', 'MIKE STOLL', 'bmpskier', 'wKfAiJTgyK8'),
+    'us-warehouse': ('Long aisle of labelled storage shelving', 'Inventory storage', 'Lance Chang', 'carmendis', 'h3pVxOIpnzk'),
+    'us-stacks': ('Wooden library stacks of old bound volumes', 'Library stacks', 'Annie Spratt', 'anniespratt', 'GWCvnsMtiBg'),
+    'us-patchpanel': ('Numbered network patch panel with blue and grey cables', 'Network patch panel', 'Jordan Harrison', 'jouwdan', '40XgDxBfYXM'),
+    'us-gearwheel': ('Large cast-iron gear wheel against a weathered metal plate', 'Gear wheel', 'Wilhelm Gunkel', 'wilhelmgunkel', 'PI40qW0MhgA'),
+    'us-topomap': ('Topographic map with contour lines and spot heights', 'Topographic map', 'Etienne Girardet', 'etiennegirardet', 'PtpRmtsh6A0'),
+    'us-citymodel': ('White architectural model of a city and harbour', 'Architectural city model', 'Karori Production', 'tomonogi', '9hD0NVqY3g0'),
+    'us-cranes': ('Tower cranes silhouetted against an evening sky', 'Tower cranes at dusk', 'Nicolas Beuret', 'galerieseven', '8i19Rm2EFUM'),
+    'us-switch': ('Railway points with yellow switch levers beside the track', 'Railway points', 'pavel ondera', 'pavelba', 'HwmUiC1vPUE'),
+    'us-fields': ('Aerial view of patchwork fields with wind turbines', 'Fields and wind turbines', 'Mark König', 'markkoenig', 'WIxAt-XyXO0'),
+    'us-clouds': ('Aerial view of fields and wind turbines seen through broken cloud', 'Fields through cloud', 'Thomas Richter', 'thomasrichter', 'B09tL5bSQJk'),
+    'us-pipes': ('Black-and-white photograph of flanged pipes against a brick wall', 'Pipework', 'Lucas van Oort', 'switch_dtp_fotografie', 'Cm_APC_oD-w'),
+    'us-caliper': ('Close-up of a vernier caliper scale on a drawing', 'Vernier caliper', 'Aswin Anand', 'aswin_anand', '0Hmh461Goog'),
+    'us-weights': ('Old cast-iron one and two kilogram weights', 'Cast-iron weights', 'Yusuf Onuk', 'onkysf', 'sPhj5TKZSUs'),
+    'us-connectors': ('Weathered panel of round audio connectors of several kinds', 'Connector panel', 'Sebastien Dottin', 'tain0s', 'lfsxQ8gHE74'),
+    'us-road': ('Aerial view of a road winding through dense forest', 'Winding road', 'Justin Ackison', 'itsackison', '0AtGAMQcoFM'),
+    'us-spillway': ('Black-and-white aerial view of water pouring over a curved dam spillway', 'Dam spillway', 'Zack Dutra', 'zdutra', 'fdiMjsQjhQQ'),
+    'us-rolls': ('Stack of rolled drawings and brown paper sheets', 'Rolled drawings', 'Wilhelm Gunkel', 'wilhelmgunkel', 'hwtvJzHsR6E'),
+    'us-rotary': ('Black-and-white photograph of labelled rotary switches on a worn panel', 'Rotary switches', 'Gabor Koszegi', 'gabor_koszegi', 'HlRNEzm7T38'),
+    'us-curvetrack': ('Two railway tracks curving side by side on fresh ballast', 'Curving railway track', 'Zane G. Porter', 'zanecollective', 'iuK11GD9Q-U'),
+    'us-spaceframe': ('Underside of a white steel space-frame roof, a lattice of connected nodes', 'Space-frame roof', 'Nick Fewings', 'jannerboy62', 'yIbnj4mTBPE'),
+    'us-xjoint': ('Steel beams meeting at a bolted X-shaped joint against a pale sky', 'Steel joint', 'Ian Mustafa', 'ianmustafa', 'icRnKh7J2Hw'),
+    'us-mailrack': ('Dark wooden pigeonhole rack holding a few envelopes', 'Mail rack', 'Leon Overweel', 'leonoverweel', 'Gp_pkdXXcKM'),
+    'us-calculations': ('Graph paper covered in handwritten calculations, with a pocket watch, eraser and pencil', 'Calculations', 'Luka Savcic', 'luka2231', 'evixqxe715k'),
+    'us-tunnel': ('A figure walking out of a dark tunnel into fog', 'Tunnel', 'Chris Buckwald', 'scorpkris', 'RXWgx93tz8w'),
+    'us-arches': ('Black-and-white photograph of a vast hall with tall arched windows and a single seated figure', 'Arched hall', 'Fer Troulik', 'fertroulik', 'YYJBqJxATXA'),
+    'us-hallway': ('Black-and-white photograph of a long steel-framed hallway with a distant walker', 'Long hallway', 'Fer Troulik', 'fertroulik', 'PD6MURYQX44'),
+    'us-drafthands': ('Hands drafting on a drawing beside a scale rule and a rolled plan', 'Drafting', 'Daniel McCullough', 'd_mccullough', '-FPFq_trr2Y'),
+    'us-controlroom': ('Black-and-white photograph of a control console beneath two wall-mounted network maps', 'Control room', 'Debbie Whittam', 'nopenotpam', 'tDc7zZ93cr8'),
+    'us-oregonmap': ('Nineteenth-century engraved map of Oregon showing rivers and topography', 'Map of Oregon', 'The New York Public Library', 'nypl', 'IXdPXX9h6GI'),
+    'us-level': ('A spirit level vial with its bubble centred', 'Spirit level', 'Spencer Liao', 'spencerliao', 'WTmLL-sBZEs'),
+    'us-coupling': ('Coupling and safety chain between two railway cars', 'Railway coupling', 'Tim Johnson', 'mangofantasy', 'MlpVwIvHyGM'),
+    'us-twinstacks': ('Two identical smokestacks rising above an industrial building', 'Twin smokestacks', 'Pavel Egorov', 'pavel3g', 'eizO0Ly2wlg'),
+    'us-rotunda': ('Black-and-white photograph of a vast curved concrete passage with two small figures', 'Curved passage', 'Lute', 'milestogobeforeisleep', 'CZH-Crxa_E4'),
+    'us-facade': ('Curved facade of a building in horizontal bands of glass and louvres', 'Banded facade', 'Lysander Yuen', 'lysanderyuen', 's-MjjcDpr-k'),
+    'us-braided': ('Aerial view of glacial river channels dividing and rejoining across a plain', 'Braided river', 'Danny Rienecker', 'danny_rienecker', 'LSauIsrXas8'),
+    'us-typecase': ('Metal printing type sorted in a wooden type case', 'Type case', 'Kristian Strand', 'kristianstrand', 'p8gzCnZf39k'),
+}
+
+# The generated images these replace, wherever earlier passes placed them.
+REPLACES = {
+    'founding': 'us-vintage', 'melbourne': 'us-melbourne', 'boston': 'us-boston',
+    'little-rock': 'us-little-rock', 'jacksonville': 'us-jacksonville', 'portland': 'us-portland',
+}
+
+HEROES = {
+    'organization': 'us-drafting',
+    'organization/structure': 'us-spaceframe',
+    'organization/principles': 'us-level',
+    'technology': 'us-pylons',
+    'applications': 'us-railyard',
+    'applications/in-practice': 'us-warehouse',
+    'development': 'us-oscilloscope',
+    'resources': 'us-stacks',
+    'perspectives': 'us-calculations',
+    # RC13 visual pass
+    'technology/haven/substrate': 'us-circuit',
+    'organization/framework': 'us-xjoint',
+    'organization/correspondence': 'us-mailrack',
+    'organization/heritage': 'us-oregonmap',
+    'resources/archive': 'us-cabinets',
+    # RC13: narrative pages that had no photograph
+    'perspectives/compatibility': 'us-patchpanel',
+    'perspectives/local-optimization': 'us-gearwheel',
+    'perspectives/redundancy': 'us-twinstacks',
+    'perspectives/simplification': 'us-topomap',
+    'perspectives/system-model': 'us-citymodel',
+    'perspectives/technical-completion': 'us-cranes',
+    'applications/adaptive': 'us-switch',
+    'applications/distributed': 'us-fields',
+    'applications/environments': 'us-clouds',
+    'applications/infrastructure': 'us-pipes',
+    'development/methodology': 'us-caliper',
+    'development/validation': 'us-weights',
+    'organization/updates': 'us-typecase',
+    'organization/capabilities': 'us-controlroom',
+    'technology/at-a-glance': 'us-facade',
+    'technology/interoperability': 'us-connectors',
+    'technology/roadmap': 'us-road',
+    'technology/limitations': 'us-spillway',
+    'development/integration': 'us-coupling',
+    'development/deliverables': 'us-rolls',
+    'development/configuration': 'us-rotary',
+    'development/transition-reference': 'us-curvetrack',
+}
+SECTIONS = {
+    ('organization/capabilities', 'Systems architecture'): 'us-drafthands',
+    ('organization/capabilities', 'Technical development'): 'us-oscillograph',
+    ('organization/capabilities', 'Applied integration'): 'us-insulators',
+    ('organization/convergence', 'What it means today'): 'us-braided',
+    ('organization/heritage', 'The Convergence Initiative'): 'us-confluence',
+}
+# Breakout bands: a wide 21:9 photograph that leaves the text column, placed before the section with this index.
+INTERLUDES = {
+    'technology/haven': ('us-rotunda', 1),
+    'applications/in-practice': ('us-hallway', 2),
+    'perspectives/technical-completion': ('us-tunnel', 3),
+}
+
+# Focal points (CSS object-position) so 4:3 page heads, 21:9 phone banners and 4:5 homepage
+# panels all keep the subject in frame. Photos not listed are centred.
+FOCUS = {
+    'us-weights': '50% 72%', 'us-gearwheel': '50% 72%', 'us-xjoint': '50% 22%',
+    'us-oscilloscope': '62% 50%', 'us-pylons': '38% 50%',
+    'us-switch': '32% 60%', 'us-calculations': '42% 42%',
+    'us-cranes': '45% 50%', 'us-drafting': '45% 55%',
+}
+
+
+def focus_style(key):
+    return f' style="object-position:{FOCUS[key]}"' if key in FOCUS else ''
+
+
+# Homepage: hero, heritage band and the three "Areas of development" cards.
+HOME = {'hero': 'us-interchange', 'heritage': 'us-melbourne', 'heritage_inset': 'us-vintage',
+        'work': ['us-pylons', 'us-oscilloscope', 'us-railyard']}
+
+_used = {}
+
+
+def apply_rc12(P):
+    for key, (alt, caption, *_rest) in PHOTOS.items():
+        assert (PUBLIC / f'photo-{key}.webp').exists(), key
+        rc7_editorial.PHOTOS[key] = (alt, caption)
+    for path, d in P.items():
+        if d.get('hero') in REPLACES:
+            d['hero'] = REPLACES[d['hero']]
+        for h, k in list(d.get('photos', {}).items()):
+            if k in REPLACES:
+                d['photos'][h] = REPLACES[k]
+    for path, key in HEROES.items():
+        P[path]['hero'] = key
+    for (path, heading), key in SECTIONS.items():
+        assert heading in [h for h, _ in P[path]['sections']], (path, heading)
+        P[path].setdefault('photos', {})[heading] = key
+
+    leftover = {k for d in P.values() for k in [d.get('hero'), d.get('closing_photo'), *d.get('photos', {}).values()] if k and k not in PHOTOS}
+    assert not leftover, leftover
+
+    P['image-credits'] = dict(
+        title='Image credits',
+        deck='Sources for photographs used on this website.',
+        sections=[('Photographs', 'Photographs are reproduced from Unsplash under the Unsplash License and have been cropped and resized for this website.'),
+                  ('Diagrams and illustrations', 'Architectural diagrams, configuration schematics and reference-family visualizations are produced by Data Haven Labs.')],
+        links=[])
+
+    _used.clear()
+    for path, d in P.items():
+        for k in [d.get('hero'), *d.get('photos', {}).values()]:
+            if k:
+                _used.setdefault(k, []).append(d['title'])
+    for k, path in (('us-arches', 'organization'),):   # photographs placed by the key-page layouts
+        _used.setdefault(k, []).append(P[path]['title'])
+    for path, (k, _) in INTERLUDES.items():
+        _used.setdefault(k, []).append(P[path]['title'])
+    for k in [HOME['hero'], HOME['heritage'], HOME['heritage_inset'], *HOME['work']]:
+        _used.setdefault(k, []).insert(0, 'Homepage')
+
+
+def img(key, priority=False):
+    alt, caption, *_ = PHOTOS[key]
+    load = 'fetchpriority="high"' if priority else 'loading="lazy"'
+    return f'<img src="/assets/photo-{key}.webp" alt="{e(alt)}" width="1440" height="810" {load}>', caption
+
+
+def credits_html():
+    ext = ' <span aria-hidden="true">↗</span>'
+    rows = []
+    for k, (alt, cap, name, user, pid) in PHOTOS.items():
+        who = f'<a href="https://unsplash.com/@{e(user)}{UTM}">{e(name)}{ext}</a>' if user else e(name)
+        rows.append(f'<tr><td>{e(cap)}</td><td>Photo by {who} on <a href="https://unsplash.com/{UTM}">Unsplash{ext}</a> '
+                    f'(<a href="https://unsplash.com/photos/{e(pid)}{UTM}">original{ext}</a>)</td>'
+                    f'<td>{e(", ".join(dict.fromkeys(_used.get(k, []))))}</td></tr>')
+    return ('<div class="tablewrap"><table><thead><tr><th>Subject</th><th>Credit</th><th>Used on</th></tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table></div><p><a rel="license" href="https://unsplash.com/license">Unsplash License{ext}</a></p>')

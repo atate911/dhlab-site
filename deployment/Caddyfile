@@ -1,0 +1,30 @@
+# Reference copy of what install-dhlab.sh writes for Caddy at /etc/caddy/sites/dhlab.caddy, imported from /etc/caddy/Caddyfile, for a public HTTPS site.
+# The script is the supported way to install; it also handles the HTTP-only first step, the certificate,
+# noindex/password options and validation. Use this file only to review or to configure by hand.
+# Caddy obtains and renews the certificate itself.
+www.dhlab.us {
+    root * /var/www/dhlab/current
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy strict-origin-when-cross-origin
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+
+    }
+    @assets path /assets/*
+    header @assets Cache-Control "public, max-age=604800"
+    file_server
+    handle_errors {
+        @missing expression {err.status_code} == 404
+        handle @missing {
+            rewrite * /404.html
+            file_server
+        }
+    }
+}
+dhlab.us {
+    redir https://www.dhlab.us{uri} permanent
+}

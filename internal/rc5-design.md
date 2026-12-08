@@ -1,0 +1,2 @@
+# RC5 design rationale (private)
+The prior visual approach relied on giant abstract imagery and generic promotional modules. Replace the hero with an actual explanatory figure and recognizable institutional navigation, direct headings and an existing dated update. The example is mathematical, not experimental or a claim of product performance. Preserve the narrative and technical network. Do not treat the new visual presentation as validated until visitor testing. RC4 is a baseline outside this archive.

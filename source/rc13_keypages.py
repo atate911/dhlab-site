@@ -1,0 +1,316 @@
+"""RC13 key pages: About Data Haven Labs, What we do, HAVEN at a glance.
+
+These are the likely first clicks from the homepage, so each is designed rather than generated from the
+section template (brief: internal/rc13-key-pages.md). Each page has structured content rendered into
+bespoke modules, plus plain-text sections for site search (search_sections).
+"""
+import re
+from html import escape as e
+
+KEY_PAGES = {'organization', 'organization/capabilities', 'technology/at-a-glance'}
+
+
+def _l(text):
+    """Inline [label](path) links to anchors."""
+    def sub(m):
+        return f'<a href="/{m.group(2)}/">{e(m.group(1))}</a>'
+    out, pos = [], 0
+    for m in re.finditer(r'\[([^\]]+)\]\(([a-z0-9/-]+)\)', text):
+        out.append(e(text[pos:m.start()])); out.append(sub(m)); pos = m.end()
+    out.append(e(text[pos:]))
+    return ''.join(out)
+
+
+def _plain(text):
+    return re.sub(r'\[([^\]]+)\]\(([a-z0-9/-]+)\)', r'\1', text)
+
+
+def _pic(key, sizes='(max-width: 900px) 100vw, 50vw'):
+    from rc10_home import _pic as pic
+    return pic(key, sizes)
+
+
+def intro(statement, body, links):
+    ls = ''.join(f'<li><a href="/{p}/">{e(t)}</a></li>' for t, p in links)
+    return (f'<section class="kp-intro"><p class="kp-statement">{e(statement)}</p>'
+            f'<div class="kp-intro-body">{"".join(f"<p>{_l(b)}</p>" for b in body)}<ul class="kp-links">{ls}</ul></div></section>')
+
+
+def figures():
+    items = [('Founded', '1998', 'A small team in Melbourne, Florida, and the early web.'),
+             ('Cities', '5', 'Melbourne, Boston, Little Rock, Jacksonville and Portland.'),
+             ('Disciplines', '8', 'Aviation, healthcare, transportation, imaging and more.'),
+             ('HAVEN', 'Gen 04', 'Our current architecture, with four reference families.')]
+    cells = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd><p>{c}</p></div>' for a, b, c in items)
+    return f'<section class="kp-figures"><dl class="hx-figures">{cells}</dl></section>'
+
+
+def heading(h, sub=None, link=None):
+    lk = f'<a href="/{link[1]}/">{e(link[0])}</a>' if link else ''
+    sb = f'<p>{_l(sub)}</p>' if sub else ''
+    sid = re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
+    return f'<div class="kp-head"><div><h2 id="{sid}">{e(h)}</h2>{sb}</div>{lk}</div>'
+
+
+def paths(items, title='Where to go next'):
+    cards = ''.join(f'<a class="kp-path" href="/{p}/"><figure>{media}</figure><div><h3>{e(t)}</h3><p>{e(d)}</p></div></a>'
+                    for t, d, p, media in items)
+    return f'<section class="kp-paths">{heading(title)}<div class="kp-path-grid">{cards}</div></section>'
+
+
+def quote(text, cite=None, link=None):
+    c = f'<footer>{_l(cite)}</footer>' if cite else ''
+    return f'<section class="kp-quote"><blockquote><p>{e(text)}</p>{c}</blockquote></section>'
+
+
+def steps(items, aria, codes=False):
+    lis = ''.join(f'<li><span class="kp-step-n" aria-hidden="true">{i + 1}</span><h3>{e(t)}</h3><p>{_l(d)}</p>'
+                  f'{"<p class=kp-codes>" + "".join(f"<span>{e(c)}</span>" for c in cs) + "</p>" if (codes and cs) else ""}</li>'
+                  for i, (t, d, cs) in enumerate(items))
+    return f'<ol class="kp-steps" aria-label="{e(aria)}">{lis}</ol>'
+
+
+def img_media(src, alt=''):
+    return f'<img src="/assets/{src}" alt="{e(alt)}" loading="lazy">'
+
+
+def photo_media(key):
+    return _pic(key, '(max-width: 900px) 100vw, 25vw')
+
+
+# ================================================================ About Data Haven Labs
+ABOUT_ROUTE = [
+    ('us-melbourne', 'Melbourne, Florida', '1998', 'A small team and the early web, working beyond geography.'),
+    ('us-boston', 'Boston, Massachusetts', None, 'New intellectual traditions, and a fresh look at what the early work meant.'),
+    ('us-little-rock', 'Little Rock, Arkansas', None, 'Practical demands: what is possible is not always what is useful.'),
+    ('us-jacksonville', 'Jacksonville, Florida', None, 'Back in Florida, with separate areas of work starting to connect.'),
+    ('us-portland', 'Portland, Oregon', None, 'A more collective consideration of everything that came before.'),
+]
+
+ABOUT_DOMAINS = [
+    ('SA', 'Systems Architecture', 'Defines the relationships the technology has to support, and which distinctions hold across every configuration.'),
+    ('TD', 'Technical Development', 'Turns those distinctions into arrangements that can be evaluated, and keeps requirements reconciled as they move.'),
+    ('AI', 'Applied Integration', 'Takes developed capability into the environments it was meant for, and finds out where it needs more work.'),
+]
+
+ABOUT_PRINCIPLES = [
+    ('Understand the relationship', 'A faster component rarely makes a faster system on its own. More often it moves the bottleneck somewhere less visible.'),
+    ('Preserve intent', 'Before anything is replaced, find out what it was there to do. The purpose can outlast the part, provided someone wrote it down.'),
+    ('Distinguish capability from value', 'Capability only matters in the conditions where it can make a difference.'),
+    ('Make change possible', 'A railway can renew every rail and keep its route. Close one station and the route changes without a single rail being touched.'),
+]
+
+
+def about(breakout):
+    route = ''.join(f'<li><figure>{_pic(k, "(max-width: 900px) 50vw, 20vw")}</figure><h3>{e(c)}{f" <span>{y}</span>" if y else ""}</h3><p>{e(t)}</p></li>'
+                    for k, c, y, t in ABOUT_ROUTE)
+    doms = ''.join(f'<div class="kp-domain"><span class="kp-mono" aria-hidden="true">{c}</span><h3>{e(n)}</h3><p>{e(t)}</p></div>' for c, n, t in ABOUT_DOMAINS)
+    prin = ''.join(f'<div><h3>{e(h)}</h3><p>{e(t)}</p></div>' for h, t in ABOUT_PRINCIPLES)
+    return ''.join([
+        intro('We help organizations improve the systems they already have.',
+              ['Data Haven Labs works where equipment, information and expertise have to keep working together while something changes. For more than twenty-five years our teams have developed the architecture, methods and reference configurations for that moment, when starting over is expensive and getting it wrong is more expensive still.'],
+              [('What we do', 'organization/capabilities'), ('HAVEN at a glance', 'technology/at-a-glance')]),
+        figures(),
+        f'<section class="kp-route">{heading("Our story, briefly", "Five cities, eight disciplines and one question: what can people do together once distance stops getting in the way?", ("Read the full story", "organization/heritage"))}<ol class="kp-route-list">{route}</ol>'
+        f'<p class="kp-route-end">The <a href="/organization/convergence/">Convergence Initiative</a> brought that experience into a single development program. HAVEN followed in 2012, and its fourth generation in 2023.</p></section>',
+        breakout,
+        f'<section class="kp-org">{heading("How we are organized", "Three technical domains, each responsible for its own work and for the way that work meets the others.", ("Organizational structure", "organization/structure"))}'
+        f'<div class="kp-domains">{doms}</div><div class="kp-process" aria-hidden="true"><span>Definition</span><span>Development</span><span>Application</span></div>'
+        f'<p class="kp-support">Technical Standards &amp; Continuity keeps our conventions consistent, and Configuration &amp; Records Management keeps the records straight. Where a matter extends across the domains, the Office of Institutional Coordination determines which domain it belongs to, including whether it belongs to one.</p></section>',
+        f'<section class="kp-principles">{heading("What we believe", None, ("All four principles", "organization/principles"))}<div class="kp-principle-grid">{prin}</div></section>',
+        paths([('What we do', 'Three areas of development, one common architecture.', 'organization/capabilities', photo_media('us-controlroom')),
+               ('HAVEN at a glance', 'The architecture at the heart of our work, in two minutes.', 'technology/at-a-glance', img_media('haven-layer-none.svg')),
+               ('Our heritage', 'From Florida’s Space Coast to the Pacific Northwest.', 'organization/heritage', photo_media('us-oregonmap')),
+               ('Recent developments', 'News from across the organization and the architecture.', 'organization/updates', photo_media('us-typecase'))]),
+    ])
+
+
+ABOUT_SEARCH = [
+    ('We help organizations improve the systems they already have', 'Data Haven Labs works where equipment, information and expertise have to keep working together while something changes, developing architecture, methods and reference configurations.'),
+    ('Our story, briefly', 'Melbourne, Florida, 1998; Boston; Little Rock; Jacksonville; Portland. The Convergence Initiative, then HAVEN in 2012 and its fourth generation in 2023.'),
+    ('How we are organized', 'Systems Architecture, Technical Development and Applied Integration, supported by Technical Standards & Continuity, Configuration & Records Management and the Office of Institutional Coordination.'),
+    ('What we believe', 'Understand the relationship. Preserve intent. Distinguish capability from value. Make change possible.'),
+]
+
+
+# ================================================================ What we do
+CAPS = [
+    ('us-drafthands', 'Systems architecture', 'Find the dependencies before changing the design.',
+     'Replace one component and the components around it notice. Our architects map those dependencies first: the relationships a system relies on, the ones nobody wrote down, and the ones that only matter on a bad day. Decisions about what can change are then made with the whole system in view.',
+     ['Which relationships does this system actually depend on?', 'What can change without changing anything else?', 'Where does responsibility for a connection sit?'],
+     ('Explore the HAVEN layers', 'technology/haven')),
+    ('us-oscillograph', 'Technical development', 'Set the requirements and decide how to test them.',
+     'Requirements, reference selection and acceptance each get their own stage, and evidence is recorded as it matures. It keeps testing honest: a result only counts if it answers the requirement that prompted it, under the conditions that matter.',
+     ['Which requirement is this test really answering?', 'When is a result evidence, and evidence of what?', 'How far along are we, on each dimension?'],
+     ('See how development runs', 'development')),
+    ('us-insulators', 'Applied integration', 'Retain useful infrastructure where possible.',
+     'If something already works, we start there. Integration is treated as a continuing relationship rather than an event: what the new part inherits, what the old part still provides, and who keeps the agreement current once the project team has gone home.',
+     ['What should we keep, and why?', 'What does the new part inherit from the old one?', 'Who maintains the agreement after handover?'],
+     ('Read the infrastructure example', 'applications/infrastructure')),
+]
+
+PROGRAMME = [
+    ('Characterize the environment', 'Decide how much the arrangement will change, and how much its conditions of use will. The answer places the environment in one of four classes, or records that it cannot yet be placed.', ['OE-A', 'OE-B', 'OE-C', 'OE-D', 'OE-X']),
+    ('Select a reference', 'Choose the reference family built for that kind of change, then the variant that keeps the distinction you need.', ['RC-100', 'RC-200', 'RC-300', 'RC-400']),
+    ('Develop and evaluate', 'Build the arrangement and record the evidence as it matures, from characterized to established. Evidence states are not percentages of completion.', ['E0', 'E1', 'E2', 'E3', 'E4']),
+    ('Integrate and sustain', 'Establish the relationship in its environment, then keep it maintained: the stage most programmes forget to plan for.', ['IL-1', 'IL-2', 'IL-3', 'IL-4', 'IL-5']),
+]
+
+SECTORS = [
+    ('Aviation', 'When information arrives can matter as much as what it says.'),
+    ('Healthcare', 'Records that mean one thing apart can mean something new together.'),
+    ('Emergency services', 'Independent capabilities have to work together, unrehearsed.'),
+    ('Transportation', 'Continuity across places that are run separately.'),
+    ('Digital communications', 'A message can arrive intact and still be misread.'),
+    ('Imaging and analysis', 'The gap between information and what it shows.'),
+    ('Education', 'Access to knowledge, and the harder work of understanding it.'),
+    ('Artificial intelligence', 'Capability that depends on the conditions it is used in.'),
+]
+
+MATRIX = [  # (class, structural, contextual, family, gloss)
+    ('OE-A', 'Limited', 'Limited', 'RC-100', 'Steady', 'The arrangement and its conditions both hold.'),
+    ('OE-B', 'Extended', 'Limited', 'RC-200', 'Growing', 'The arrangement grows; the purpose holds.'),
+    ('OE-C', 'Limited', 'Extended', 'RC-300', 'Shifting', 'Same arrangement, changing requirements.'),
+    ('OE-D', 'Extended', 'Extended', 'RC-300 / RC-400', 'Moving', 'Both are changing at once.'),
+]
+
+
+def capabilities():
+    chapters = []
+    for i, (key, title, lead, body, qs, link) in enumerate(CAPS):
+        q = ''.join(f'<li>{e(x)}</li>' for x in qs)
+        sid = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+        chapters.append(f'<section class="kp-chapter{" flip" if i % 2 else ""}"><figure class="kp-chapter-media reveal">{_pic(key)}</figure>'
+                        f'<div class="kp-chapter-text"><h2 id="{sid}">{e(title)}</h2><p class="kp-lead">{e(lead)}</p><p>{e(body)}</p>'
+                        f'<h3>Questions we ask</h3><ul class="kp-questions">{q}</ul><a class="kp-more" href="/{link[1]}/">{e(link[0])}</a></div></section>')
+    cells = ''.join(f'<a class="kp-cell" href="/technology/configurations/{"rc-" + fam[3:6]}/"><strong>{e(name)}</strong><span>{e(g)}</span><em>Start with {e(fam)}</em><small>{c}</small></a>'
+                    for c, s, x, fam, name, g in MATRIX)
+    sectors = ''.join(f'<li><h3>{e(n)}</h3><p>{e(t)}</p></li>' for n, t in SECTORS)
+    return ''.join([
+        intro('Most systems don’t need replacing. They need understanding.',
+              ['Change one part of a complex system and the rest of it notices. Our work starts there, with the dependencies nobody wrote down, the requirements that quietly moved, and the decisions that are still holding everything together.',
+               'Three areas of development share one architecture, [HAVEN](technology/at-a-glance), so a question answered in one never has to be answered again in another.'],
+              [('HAVEN at a glance', 'technology/at-a-glance'), ('Our principles', 'organization/principles')]),
+        ''.join(chapters),
+        f'<section class="kp-sectors">{heading("Where our experience comes from", "Eight disciplines, five cities and more than twenty-five years of work.", ("Our heritage", "organization/heritage"))}'
+        f'<ul class="kp-sector-grid">{sectors}</ul>'
+        f'<p class="kp-finding">Across all eight, one thing predicted the right architecture more reliably than the industry did: how the environment changes. So that is how we classify the work.</p></section>',
+        f'<section class="kp-matrix">{heading("Where the work applies", "Two kinds of change, four kinds of environment. Each suggests where to start.", ("Operational environments", "applications/environments"))}'
+        f'<div class="kp-matrix-wrap"><div class="kp-axis-y"><span>Contextual variability</span><em>Limited → Extended</em></div>'
+        f'<div class="kp-grid">{cells}</div><div class="kp-axis-x"><span>Structural variability</span><em>Limited → Extended</em></div></div>'
+        f'<p class="kp-note">Not sure which describes yours? Some environments can’t be placed yet, and the <a href="/technology/configurations/assess/">assessment</a> keeps that uncertainty on record rather than guessing.</p></section>',
+        f'<section class="kp-programme">{heading("How a programme of work unfolds", "Four stages, each with its own record.", ("Engineering methodology", "development/methodology"))}{steps(PROGRAMME, "Programme stages")}</section>',
+        f'<section class="kp-feature"><a href="/applications/in-practice/"><figure>{_pic("us-warehouse")}</figure><div><span>In practice</span><h2>Two teams, two equipment lists, both correct.</h2>'
+        f'<p>One tracks equipment by serial number, the other by where it is used. Merge them and you still won’t know which records describe the same object, or whose job it is to settle a disagreement.</p><b>Follow the example</b></div></a></section>',
+        quote('A faster component rarely makes a faster system on its own.', 'From [Principles that precede implementation](organization/principles)'),
+        f'<section class="kp-deliver">{heading("What you receive")}'
+        f'<div class="kp-deliver-grid"><div><h3>An architectural record</h3><p>The relationships that must be retained, described so they can be assessed without repeating the work.</p></div>'
+        f'<div><h3>A configuration</h3><p>An arrangement that expresses those relationships, selected from a reference family.</p></div>'
+        f'<div><h3>A realization</h3><p>The arrangement considered in the environment it was intended for, under its conditions of use.</p></div></div>'
+        f'<p class="kp-note">Which of these you would actually receive depends on the stage at which an output is accepted. <a href="/development/deliverables/">Technical deliverables</a> explains the three acceptance decisions.</p></section>',
+        f'<section class="kp-cta"><div><h2>Find your starting point</h2><p>Two questions about your environment suggest a reference family.</p></div>'
+        f'<div class="hx-actions"><a class="hx-button" href="/technology/configurations/assess/">Assess your environment</a><a class="hx-link" href="/technology/at-a-glance/">HAVEN at a glance</a></div></section>',
+    ])
+
+
+CAP_SEARCH = [
+    ('Most systems don’t need replacing. They need understanding.', 'Change one part of a complex system and the rest of it notices. Three areas of development share one architecture, HAVEN.'),
+] + [(t, f'{lead} {body} Questions we ask: {" ".join(qs)}') for _, t, lead, body, qs, _ in CAPS] + [
+    ('How a programme of work unfolds', ' '.join(f'{t}. {d}' for t, d, _ in PROGRAMME)),
+    ('Where our experience comes from', ' '.join(f'{n}: {t}' for n, t in SECTORS) + ' Across all eight, how the environment changes predicted the right architecture more reliably than the industry.'),
+    ('Where the work applies', ' '.join(f'{name} ({c}): {g} Start with {f}.' for c, _, _, f, name, g in MATRIX)),
+    ('What you receive', 'An architectural record, a configuration, a realization. Which you receive depends on the stage at which an output is accepted.'),
+]
+
+
+# ================================================================ HAVEN at a glance
+LAYERS = [
+    ('ae', 'AE', 'Application Environment', 'Where the arrangement does its job: the uses, users and conditions it serves.', 'technology/haven'),
+    ('arl', 'ARL', 'Adaptive Realization Layer', 'Separates a change in the arrangement from a change in the circumstances that make it useful.', 'technology/haven/arl'),
+    ('scl', 'SCL', 'Systems Continuity Layer', 'Decides what a comparison must preserve: structure, relationships, representation or significance in use.', 'technology/haven/scl'),
+    ('ric', 'RIC', 'Relational Integration Core', 'Keeps relationships on their own record, apart from the elements that carry them.', 'technology/haven/ric'),
+    ('fs', 'FS', 'Foundational Substrate', 'The underlying environment through which relationships are expressed: physical, logical or both.', 'technology/haven/substrate'),
+]
+
+QUESTIONS = [
+    ('Which relationships can be carried forward?', 'Integration. When an element is replaced, its relationships are considered separately, so not everything connected to it becomes a new problem.', []),
+    ('Which of them survived?', 'Continuity. A change can preserve relationships while altering structure, or the reverse. The comparison says which, at which level.', []),
+    ('Which of them still matter?', 'Realization. A relationship that survived intact can still have become irrelevant, because the requirements moved.', []),
+]
+
+BENEFITS = [
+    ('Change without starting over', 'Replace a part, extend a boundary or meet a new requirement while the relationships that matter carry forward.', 'technology/haven', 'How the layers do it'),
+    ('Keep what already works', 'Retained infrastructure stays in the picture, described alongside whatever eventually replaces it.', 'applications/infrastructure', 'The infrastructure example'),
+    ('Know what a change changed', 'Every transition is compared at a stated level, so “nothing changed” always says what was checked.', 'technology/haven/scl', 'Systems Continuity Layer'),
+]
+
+FAMILIES = [
+    ('100', 'Foundational', 'When the environment is stable and the reference should stay direct.'),
+    ('200', 'Extended integration', 'When an existing arrangement has outgrown its boundary.'),
+    ('300', 'Adaptive realization', 'When requirements change during development, or after.'),
+    ('400', 'Multi-context', 'When one arrangement serves several environments, each for its own reasons.'),
+]
+
+QA = [
+    ('Is HAVEN hardware or software?', 'It can be either, or both. The difference starts to matter when a configuration is realized, rather than when its relationships are first defined.', 'technology/haven/substrate', 'Foundational substrate'),
+    ('Is HAVEN installed?', 'To the extent that its relationships are realized. Whether a particular realization counts as an installation is a question about acceptance rather than architecture.', 'development/deliverables', 'Technical deliverables'),
+    ('What changed in Generation 04?', 'The separation of integration, continuity and realization became explicit. Earlier representations remain applicable where their scope does not depend on it.', 'resources/revisions', 'Revision register'),
+]
+
+
+def at_a_glance(doc_card):
+    btns = ''.join(f'<li><button type="button" class="kp-layer" data-layer="{k}" aria-pressed="false"><strong>{c}</strong><span>{e(n)}</span></button>'
+                   f'<div class="kp-layer-detail" id="layer-{k}" hidden><p>{e(d)}</p><a href="/{p}/">{"About the " + e(n) if p != "technology/haven" else "How the layers work together"}</a></div></li>'
+                   for k, c, n, d, p in LAYERS)
+    fams = ''.join(f'<a class="kp-family" href="/technology/configurations/rc-{n}/"><figure><img src="/assets/rc-{n}-render.webp" alt="RC-{n} generalized assembly" width="724" height="543" loading="lazy"></figure>'
+                   f'<h3>RC-{n}<span>{e(t)}</span></h3><p>{e(w)}</p></a>' for n, t, w in FAMILIES)
+    qa = ''.join(f'<div><h3>{e(q)}</h3><p>{e(a)} <a href="/{p}/">{e(lbl)}</a></p></div>' for q, a, p, lbl in QA)
+    bens = ''.join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p><a href="/{p}/">{e(lbl)}</a></div>' for t, d, p, lbl in BENEFITS)
+    return ''.join([
+        intro('HAVEN keeps a relationship separate from the way it happens to be recorded.',
+              ['Move a piece of equipment to another room and its location changes, but it is still the same equipment, doing the same job, connected to the same things. If the room number is part of its identifier, though, every record that uses that identifier suddenly needs attention.',
+               'Most systems mix the two up. HAVEN is designed not to.'],
+              [('How the layers work together', 'technology/haven'), ('See it in practice', 'applications/in-practice')]),
+        '<figure class="kp-figure kp-identity"><img src="/assets/haven-identity.svg" alt="Before and after a pump moves from room 204 to room 311: a link keyed to its old record breaks, while the relationship kept on its own record survives." width="980" height="336" loading="lazy"><figcaption>A record changes; the relationship does not.</figcaption></figure>',
+        f'<section class="kp-benefits">{heading("What HAVEN makes possible")}<div class="kp-benefit-grid">{bens}</div></section>',
+        f'<section class="kp-explorer">{heading("Five layers", "Select a layer to see where it sits and what it is responsible for.")}'
+        f'<div class="kp-explorer-grid"><ul class="kp-layer-list">{btns}</ul>'
+        f'<figure class="kp-explorer-figure"><img id="layer-figure" src="/assets/haven-layer-none.svg" alt="HAVEN five-layer model" width="1000" height="760"><figcaption id="layer-caption">The generalized HAVEN model, generation 04.</figcaption></figure></div></section>',
+        f'<section class="kp-programme">{heading("Three questions every change raises", "Replace an element just as the requirements change, and three decisions arrive at once. HAVEN gives each its own layer.", ("The RC-300 family handles all three", "technology/configurations/rc-300"))}{steps(QUESTIONS, "Questions raised by a change")}</section>',
+        f'<section class="kp-families">{heading("Four reference families", "Each is built for a different kind of change. They aren’t small, medium, large and extra large.", ("Compare them side by side", "technology/configurations/compare"))}<div class="kp-family-grid">{fams}</div></section>',
+        f'<section class="kp-qa">{heading("Common questions", None, ("More frequently referenced topics", "resources/faq"))}<div class="kp-qa-grid">{qa}</div></section>',
+        f'<section class="kp-sentence"><h2 id="haven-in-one-sentence">HAVEN in one sentence</h2><p>HAVEN is the architecture our reference families express, and the reference families are the expressions of HAVEN that we document.</p>'
+        f'<p class="kp-note">The complete account, with the controlled terminology, is the <a href="/resources/architecture-reference/">General Architecture Overview</a>.</p></section>',
+        f'<section class="kp-docs">{heading("The definitive account")}{doc_card}</section>',
+        paths([('HAVEN in practice', 'A familiar problem, seen through an architectural lens.', 'applications/in-practice', photo_media('us-warehouse')),
+               ('Inside the architecture', 'How the five layers work together, in detail.', 'technology/haven', photo_media('us-rotunda')),
+               ('What we do', 'Three areas of development built on HAVEN.', 'organization/capabilities', photo_media('us-controlroom')),
+               ('Assess your environment', 'Two questions suggest a starting family.', 'technology/configurations/assess', photo_media('us-level'))], 'Keep exploring'),
+    ])
+
+
+GLANCE_SEARCH = [
+    ('HAVEN keeps a relationship separate from the way it happens to be recorded', 'Move a piece of equipment to another room and its location changes, but it is still the same equipment. If the room number is part of its identifier, every record that uses it needs attention.'),
+    ('What HAVEN makes possible', ' '.join(f'{t}: {d}' for t, d, _, _ in BENEFITS)),
+    ('Five layers', ' '.join(f'{c} {n}: {d}' for _, c, n, d, _ in LAYERS)),
+    ('Three questions every change raises', ' '.join(f'{q} {a}' for q, a, _ in QUESTIONS)),
+    ('Four reference families', ' '.join(f'RC-{n} {t}: {w}' for n, t, w in FAMILIES)),
+    ('HAVEN in one sentence', 'HAVEN is the architecture our reference families express, and the reference families are the expressions of HAVEN that we document.'),
+] + [(q, a) for q, a, _, _ in QA]
+
+
+def apply(P):
+    """Set search text for the key pages (rendering happens in build.py via render())."""
+    P['organization']['sections'] = ABOUT_SEARCH
+    P['organization/capabilities']['sections'] = CAP_SEARCH
+    P['technology/at-a-glance']['sections'] = GLANCE_SEARCH
+    P['organization/capabilities']['deck'] = 'Three areas of development, one common architecture.'
+    P['technology/at-a-glance']['deck'] = 'The architecture behind everything we do.'
+
+
+def render(path, breakout_html, doc_card_html):
+    if path == 'organization':
+        return about(breakout_html)
+    if path == 'organization/capabilities':
+        return capabilities()
+    return at_a_glance(doc_card_html)

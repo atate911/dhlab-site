@@ -1,0 +1,8 @@
+# generated: python3 source/portable.py
+site-portable/
+# build and tool leftovers
+__pycache__/
+*.pyc
+tests/.links.js
+*.zip
+.DS_Store
