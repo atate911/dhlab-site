@@ -32,7 +32,7 @@ PHOTOS = {
     'us-cabinets': ('Rows of labelled filing cabinet drawers', 'Card index cabinets', 'MIKE STOLL', 'bmpskier', 'wKfAiJTgyK8'),
     'us-warehouse': ('Long aisle of labelled storage shelving', 'Inventory storage', 'Lance Chang', 'carmendis', 'h3pVxOIpnzk'),
     'us-stacks': ('Wooden library stacks of old bound volumes', 'Library stacks', 'Annie Spratt', 'anniespratt', 'GWCvnsMtiBg'),
-    'us-patchpanel': ('Numbered network patch panel with blue and grey cables', 'Network patch panel', 'Jordan Harrison', 'jouwdan', '40XgDxBfYXM'),
+    'us-patchpanel': ('Numbered network patch panel with blue and gray cables', 'Network patch panel', 'Jordan Harrison', 'jouwdan', '40XgDxBfYXM'),
     'us-gearwheel': ('Large cast-iron gear wheel against a weathered metal plate', 'Gear wheel', 'Wilhelm Gunkel', 'wilhelmgunkel', 'PI40qW0MhgA'),
     'us-topomap': ('Topographic map with contour lines and spot heights', 'Topographic map', 'Etienne Girardet', 'etiennegirardet', 'PtpRmtsh6A0'),
     'us-citymodel': ('White architectural model of a city and harbour', 'Architectural city model', 'Karori Production', 'tomonogi', '9hD0NVqY3g0'),
@@ -59,7 +59,7 @@ PHOTOS = {
     'us-drafthands': ('Hands drafting on a drawing beside a scale rule and a rolled plan', 'Drafting', 'Daniel McCullough', 'd_mccullough', '-FPFq_trr2Y'),
     'us-controlroom': ('Black-and-white photograph of a control console beneath two wall-mounted network maps', 'Control room', 'Debbie Whittam', 'nopenotpam', 'tDc7zZ93cr8'),
     'us-oregonmap': ('Nineteenth-century engraved map of Oregon showing rivers and topography', 'Map of Oregon', 'The New York Public Library', 'nypl', 'IXdPXX9h6GI'),
-    'us-level': ('A spirit level vial with its bubble centred', 'Spirit level', 'Spencer Liao', 'spencerliao', 'WTmLL-sBZEs'),
+    'us-level': ('A spirit level vial with its bubble centered', 'Spirit level', 'Spencer Liao', 'spencerliao', 'WTmLL-sBZEs'),
     'us-coupling': ('Coupling and safety chain between two railway cars', 'Railway coupling', 'Tim Johnson', 'mangofantasy', 'MlpVwIvHyGM'),
     'us-twinstacks': ('Two identical smokestacks rising above an industrial building', 'Twin smokestacks', 'Pavel Egorov', 'pavel3g', 'eizO0Ly2wlg'),
     'us-rotunda': ('Black-and-white photograph of a vast curved concrete passage with two small figures', 'Curved passage', 'Lute', 'milestogobeforeisleep', 'CZH-Crxa_E4'),
@@ -88,19 +88,22 @@ PHOTOS = {
     'us-powerstrip': ('A power strip with every socket free, its cable coiled beside it', 'Power strip', 'David Thielen', 'david_thielen', 'Nw8bwn1Kd6o'),
     'us-dish': ('Black-and-white photograph of a lattice radio dish from below', 'Radio dish', 'Tim van der Kuip', 'timmykp', 'sE95ZRwJo5U'),
     'us-stamp': ('A wooden rubber stamp resting on an open printed document', 'Rubber stamp', 'Markus Spiske', 'markusspiske', '7PMGUqYQpYc'),
-    'us-marbles': ('A dense mix of coloured glass marbles seen from above', 'Marbles', 'Alexander Schimmeck', 'alschim', '1D9iXuOi_2s'),
+    'us-marbles': ('A dense mix of colored glass marbles seen from above', 'Marbles', 'Alexander Schimmeck', 'alschim', '1D9iXuOi_2s'),
     'us-keys': ('A ring of old keys hanging from a nail on a wooden wall', 'Keys', 'Silas Köhler', 'silas_crioco', 'C1P4wHhQbjM'),
     'us-crossing': ('Tram rails crossing one another in a cobbled street', 'Rail crossing', 'Natalia Y.', 'foxfox', 'f6j5Dol1H_I'),
     'us-fieldfence': ('Aerial view of two fields divided by a line of trees and a fence', 'Field boundary', 'Bernd Dittrich', 'hdbernd', 'ZyOF2IP2BwY'),
     'us-magnifier': ('The edge of a magnifying glass over an old printed street map', 'Magnifier on map', 'Jakob Braun', 'jakobustrop', '-nAbnTIuy2E'),
     'us-extension': ('An old brick building with a glass box cantilevered from its side', 'Glass extension', 'fabio menduni', 'fabiogsr', 'cgGcw-MT8_U'),
     'us-fork': ('Aerial view of a road dividing into two in a forest', 'Road fork', 'Cody Moore', 'cody7brandon', 'UY_U5tXFbFU'),
-    'us-buriedcable': ('A yellow warning label on a grey post: caution, buried cable', 'Buried cable sign', 'Samuel Girven', 'sgir_v', 'Fmb3v-fwNe0'),
+    'us-buriedcable': ('A yellow warning label on a gray post: caution, buried cable', 'Buried cable sign', 'Samuel Girven', 'sgir_v', 'Fmb3v-fwNe0'),
     'us-worldclocks': ('A row of wall clocks set to different time zones above city name plates', 'World clocks', 'Vince Veras', 'vinceveras', 'G1lR5-cMdAQ'),
     'us-wiring': ('Tangled wires and junction boxes on an orange wall', 'Wiring', 'Elimende Inagella', 'elimendeinagella', 'Yrc4lmlOzPY'),
     'us-tape': ('Macro photograph of a measuring tape at the five-unit mark', 'Measuring tape', 'Anne Nygård', 'polarmermaid', 'FTc0e1zLwzU'),
     'us-noticeboard': ('An empty glass-fronted noticeboard on a painted block wall', 'Noticeboard', 'Beau Carpenter', 'btcarpenter', '8turhACJu4Y'),
     'us-floorplan': ('A building floor plan with a drafting pencil, scale rule and tape', 'Floor plan', 'Lucas Kepner', 'lucaskphoto', 'Yn8D5B8C-eY'),
+    'us-bell': ('A brass service bell on a desk', 'Service bell', 'Jonathan Cosens Photography', 'jcosens', 'ZiMY3tT7y5Q'),
+    'us-organ': ('The pipes of an organ in rows of different lengths, lit against a black background', 'Organ pipes', 'Prometheus 🔥', 'iamateapot', '0iGBwkgjHFM'),
+    'us-timetable': ('Close-up of a printed railway timetable with departure times and stations', 'Timetable', 'Julia Taubitz', 'justmejuliee', 'bZZ4RKOMVC4'),
 }
 
 # The generated images these replace, wherever earlier passes placed them.
@@ -164,7 +167,7 @@ INTERLUDES = {
 }
 
 # Focal points (CSS object-position) so 4:3 page heads, 21:9 phone banners and 4:5 homepage
-# panels all keep the subject in frame. Photos not listed are centred.
+# panels all keep the subject in frame. Photos not listed are centered.
 FOCUS = {
     'us-weights': '50% 72%', 'us-gearwheel': '50% 72%', 'us-xjoint': '50% 22%',
     'us-oscilloscope': '62% 50%', 'us-pylons': '38% 50%', 'us-gauge': '29% 40%', 'us-thermometer': '70% 50%',

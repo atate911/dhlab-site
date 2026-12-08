@@ -139,7 +139,7 @@ ABOUT_SEARCH = [
 # ================================================================ What we do
 CAPS = [
     ('us-drafthands', 'Systems architecture', 'Find the dependencies before changing the design.',
-     'Before a design changes, our architects map what each part relies on and what relies on it, including behaviour that only appears under load or during a fault. Decisions about what can change are then made with the whole system in view.',
+     'Before a design changes, our architects map what each part relies on and what relies on it, including behavior that only appears under load or during a fault. Decisions about what can change are then made with the whole system in view.',
      ['Which relationships does this system actually depend on?', 'What can change without changing anything else?', 'Where does responsibility for a connection sit?'],
      ('Explore the HAVEN layers', 'technology/haven')),
     ('us-oscillograph', 'Technical development', 'Set the requirements and decide how to test them.',
@@ -202,7 +202,7 @@ def capabilities():
         f'<div class="kp-matrix-wrap"><div class="kp-axis-y"><span>Contextual variability</span><em>Limited → Extended</em></div>'
         f'<div class="kp-grid">{cells}</div><div class="kp-axis-x"><span>Structural variability</span><em>Limited → Extended</em></div></div>'
         f'<p class="kp-note">Not sure which describes yours? Some environments can’t be placed yet, and the <a href="/technology/configurations/assess/">assessment</a> keeps that uncertainty on record rather than guessing.</p></section>',
-        f'<section class="kp-programme">{heading("How a programme of work unfolds", "Four stages of the work itself, each with its own record.", ("How an engagement runs", "development/engagement"))}{steps(PROGRAMME, "Programme stages")}</section>',
+        f'<section class="kp-programme">{heading("How a program of work unfolds", "Four stages of the work itself, each with its own record.", ("How an engagement runs", "development/engagement"))}{steps(PROGRAMME, "Programme stages")}</section>',
         f'<section class="kp-feature"><a href="/applications/in-practice/"><figure>{_pic("us-gauge")}</figure><div><span>In practice</span><h2>A better sensor, and a valve that would not settle.</h2>'
         f'<p>A pumping station fitted a more accurate pressure transmitter. It passed every test it was given. Within a week the control valve it fed was moving almost continuously, and nothing was broken.</p><b>Follow the investigation</b></div></a></section>',
         quote('Abstraction is good at removing incidental constraints. It cannot remove a dependency simply by leaving it out of the picture.', 'From [Technical limitations](technology/limitations)'),
@@ -220,7 +220,7 @@ CAP_SEARCH = [
     ('Change one part of a complex system and the rest of it notices', 'Our work starts with that reaction and the dependencies behind it: physical, timing, and the way an operator reads a gauge. Three areas of development share one architecture, HAVEN.'),
     ('In practice: a better sensor, and a valve that would not settle', 'A pumping station fitted a more accurate pressure transmitter. Within a week the control valve it fed was moving almost continuously.'),
 ] + [(t, f'{lead} {body} Questions we ask: {" ".join(qs)}') for _, t, lead, body, qs, _ in CAPS] + [
-    ('How a programme of work unfolds', ' '.join(f'{t}. {d}' for t, d, _ in PROGRAMME)),
+    ('How a program of work unfolds', ' '.join(f'{t}. {d}' for t, d, _ in PROGRAMME)),
     ('Where our experience comes from', ' '.join(f'{n}: {t}' for n, t in SECTORS) + ' Across all eight, how the environment changes predicted the right architecture more reliably than the industry.'),
     ('Where the work applies', ' '.join(f'{name} ({c}): {g} Start with {f}.' for c, _, _, f, name, g in MATRIX)),
     ('What you receive', 'An architectural record, a configuration, a realization. Which you receive depends on the stage at which an output is accepted.'),
@@ -278,7 +278,7 @@ FAMILIES = [
 ]
 
 QA = [
-    ('Where does HAVEN fit in a programme of work?', 'From the first characterization of an environment to the maintenance of what is handed over. Many engagements use only part of it, and can stop after any stage.', 'development/engagement', 'Working with us'),
+    ('Where does HAVEN fit in a program of work?', 'From the first characterization of an environment to the maintenance of what is handed over. Many engagements use only part of it, and can stop after any stage.', 'development/engagement', 'Working with us'),
     ('Does HAVEN replace existing systems?', 'No. It describes them, including what a replacement would have to keep. Equipment from other suppliers is described in the same terms as anything we develop.', 'applications/infrastructure', 'Infrastructure continuity'),
     ('What changed in Generation 04?', 'The separation of integration, continuity and realization became explicit. Earlier representations remain applicable where their scope does not depend on it.', 'resources/revisions', 'Revision register'),
 ]

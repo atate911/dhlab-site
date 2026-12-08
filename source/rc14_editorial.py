@@ -92,7 +92,7 @@ IN_PRACTICE = [
     ('What had changed', 'Nothing on the drawings. The old transmitter had been slow, and its slowness had been doing a job: it smoothed out the small pressure pulses from the pumps before the controller saw them. The controller had been tuned years earlier around that smoothed signal.\n\nThe new transmitter passed every pulse straight through, and the controller answered each one exactly as it had been set up to. Every component was working as specified, which is why the cause took a week to find.'),
     ('Four levels, one replacement', 'Read at the four levels the [Systems Continuity Layer](technology/haven/scl) distinguishes, the replacement changed two things and left two alone. Checked for structure and representation, it was equivalent: a like-for-like part on an unchanged drawing. The question that mattered was the relationship, and a connection on a drawing does not record what either end expects of the other. That is the job of the [Relational Integration Core](technology/haven/ric).'),
     ('What the record would have said', 'One line: the controller depends on a measurement filtered over roughly a second. With that relationship on record, the replacement would have been assessed against it, and the remedy, a damping setting on the new transmitter, would have been part of the installation.\n\nThe remedy took minutes. Finding the relationship took a week, and in most systems it is never written down until something like this happens.'),
-    ('The same pattern elsewhere', 'A demand forecast that performed well in one region loses accuracy in another without a line of it changing, because the data it depends on behaves differently there. A position report that was exact when it was sent can mislead whoever receives it late, without becoming incorrect. A rail line can keep every metre of track and lose the connection that made it useful when the timetable at a junction moves.\n\nIn each case the part that was touched last is working correctly, and replacing it again would not help.'),
+    ('The same pattern elsewhere', 'A demand forecast that performed well in one region loses accuracy in another without a line of it changing, because the data it depends on behaves differently there. A position report that was exact when it was sent can mislead whoever receives it late, without becoming incorrect. A rail line can keep every mile of track and lose the connection that made it useful when the timetable at a junction moves.\n\nIn each case the part that was touched last is working correctly, and replacing it again would not help.'),
     ('Where to start', 'Whether an environment like this needs a reference family at all depends on how much it is expected to change. The [configuration assessment](technology/configurations/assess) asks two questions about that, and a third about what has to survive. [Technical deliverables](development/deliverables) describes what is handed over at the end.'),
 ]
 
@@ -179,6 +179,7 @@ PERSPECTIVE_UNITS = {
     'perspectives/redundancy': 'Applied Integration',
     'perspectives/compatibility': 'Applied Integration',
     'perspectives/technical-completion': 'Technical Standards & Continuity',
+    'perspectives/simplification': 'Office of Institutional Coordination',
 }
 
 
@@ -239,6 +240,19 @@ HERITAGE_RENAMES = {
 }
 
 
+MILESTONES = [
+    ('1998', 'Founded in Melbourne, Florida', 'A small team, then called The Data Haven Lab, starts working on what the early commercial web makes possible.'),
+    ('2000s', 'Four more cities', 'Boston, Little Rock, Jacksonville and Portland, and eight disciplines between them.'),
+    ('2008', 'The Convergence Initiative', 'Its first year produces no architecture, only a list of terms used in different senses. The organization takes its current name.'),
+    ('2012', 'HAVEN, first generation', 'A common architecture for capabilities that had been developed separately.'),
+    ('2015', 'Second generation', 'The elements of an arrangement are distinguished from the relationships that give them significance.'),
+    ('2017', 'The continuity question', 'Two positions on what survives a change, and no agreed way to choose between them.'),
+    ('2019', 'The Architectural Reconciliation', 'The third generation retains elements of both positions. [The 2019 record](resources/archive/reconciliation) sets them side by side.'),
+    ('2022', 'Unclassified records classified', 'Records that were never classified are distinguished from records classified as unclassified. [DHLAB-IM-027](resources/archive/im-027).'),
+    ('2023', 'Fourth generation', 'Integration, continuity and realization become separate layers.'),
+    ('2026', 'Revision 4.2', 'The [General Architecture Overview](resources/architecture-reference) is revised.'),
+]
+
 def apply_rc14(P):
     # ---------------------------------------------------------------- new and rewritten pages
     P['development/engagement'] = dict(ENGAGEMENT)
@@ -298,8 +312,8 @@ def apply_rc14(P):
         'If the resource becomes a bottleneck, delays elsewhere can exceed the local benefit, and the system as a whole gets slower.')
     sub(P, lo, 'Local capacity has increased; system throughput has not.', 'Sustained throughput stays at 60. The only thing the upgrade has produced is a queue.')
     sub(P, 'perspectives/redundancy', 'Two parallel components, each', 'Redundancy is probably the most over-counted quantity in engineering. Two parallel components, each')
-    sub(P, 'applications/infrastructure', 'An unchanged interface can hide a change in behaviour, and a redesigned one can carry its meaning through intact. Keeping the interface and keeping the behaviour are different goals, as [the system and its representation](perspectives/system-model) explores.',
-        'An unchanged interface can hide a change in behaviour; a redesigned one can carry its meaning through intact. Decide which of the two the transition has to keep before deciding what to replace. [The system and its representation](perspectives/system-model) explores the gap.')
+    sub(P, 'applications/infrastructure', 'An unchanged interface can hide a change in behavior, and a redesigned one can carry its meaning through intact. Keeping the interface and keeping the behavior are different goals, as [the system and its representation](perspectives/system-model) explores.',
+        'An unchanged interface can hide a change in behavior; a redesigned one can carry its meaning through intact. Decide which of the two the transition has to keep before deciding what to replace. [The system and its representation](perspectives/system-model) explores the gap.')
 
     # ---------------------------------------------------------------- heritage: concrete episodes, less generic prose
     h = 'organization/heritage'
@@ -307,7 +321,7 @@ def apply_rc14(P):
         edit(P, h, heading, text)
     edit(P, h, 'Different industries. Shared possibilities.', None)
     sub(P, h, ' Over time, what appeared to be a diversification of activities was increasingly understood as the emergence of a more unified understanding.', '')
-    edit(P, h, 'A single source of possibility', 'Machine learning entered our work the way most technologies have: as a component whose behaviour depends on the conditions it is used in. A model trained under one set of conditions and used under another is the clearest current example of a problem HAVEN already had a layer for, and RC-300 is the family usually selected for it.')
+    edit(P, h, 'A single source of possibility', 'Machine learning entered our work the way most technologies have: as a component whose behavior depends on the conditions it is used in. A model trained under one set of conditions and used under another is the clearest current example of a problem HAVEN already had a layer for, and RC-300 is the family usually selected for it.')
     edit(P, h, 'The next chapter', 'The first generation of HAVEN appeared fourteen years after we were founded, and the fourth twenty-five years after. The question the founders asked in 1998 was about distance. The one we work on now is about change, and the [Convergence Initiative](organization/convergence) is where the second took over from the first.')
     for old, new in HERITAGE_RENAMES.items():
         edit(P, h, old, None, new)
@@ -332,7 +346,7 @@ def apply_rc14(P):
 
     # ---------------------------------------------------------------- fewer "X is not Y" headings in a row
     for path, old, new in [('technology/haven/ric', 'Connections are not relationships', 'What a connection leaves out'),
-                           ('technology/haven/scl', 'A drawing is not the installation', 'Same schematic, different behaviour'),
+                           ('technology/haven/scl', 'A drawing is not the installation', 'Same schematic, different behavior'),
                            ('organization/framework', 'A position is not a procedure', 'Positions and procedures'),
                            ('development/configuration', 'The reference is not the arrangement', 'Reference and arrangement'),
                            ('technology/interoperability', 'Connected is not the same as useful', 'The Celsius problem')]:
@@ -360,7 +374,7 @@ def apply_rc14(P):
         'The Office of Institutional Coordination handles anything that crosses domain lines. It was established when the [Convergence Initiative](organization/convergence) closed, to answer one of the questions the Initiative had left open.')
 
     # ---------------------------------------------------------------- one late reframe, at archive depth (understanding dips near capitulation)
-    P['resources/archive/terminology-history']['sections'].insert(0, ('HAVEN', 'In Generation 02 records the name refers to the common reference record that the architecture maintained, not to the architecture itself. A Generation 02 statement that a configuration is “in HAVEN” means that its relationships were entered in the common reference; it says nothing about how the configuration was built. The architectural sense became the only sense in Generation 03, and current documents use no other. Retrospective accounts, including [our heritage](organization/heritage), use the current sense throughout.'))
+    P['resources/archive/terminology-history']['sections'].insert(0, ('HAVEN', 'In Generation 02 records the name refers to the common reference record that the architecture maintained, not to the architecture itself. A Generation 02 statement that a configuration is “in HAVEN” means that its relationships were entered in the common reference; it says nothing about how the configuration was built. The architectural sense became the only sense in Generation 03, and current documents use no other. Retrospective accounts, including [our heritage](organization/heritage) and the milestones in [our story](organization/history), use the current sense throughout.'))
 
     # ================================================================ review against the Prime Directive and the timeline
     # Pacing: strong legitimacy triggers must not be reachable in two clicks from the homepage's first-click cards.
@@ -431,7 +445,7 @@ def apply_rc14(P):
         'organization/convergence': {'Vocabulary first': 'us-cardfile'},
         'technology/haven/substrate': {'What the medium cannot carry': 'us-papermap'},
         'technology/haven/ric': {'One connection, two expectations': 'us-switchboard'},
-        'technology/haven/scl': {'Same schematic, different behaviour': 'us-cabletray'},
+        'technology/haven/scl': {'Same schematic, different behavior': 'us-cabletray'},
         'technology/haven/arl': {'When the environment changes': 'us-parkingmeter'},
         'technology/interoperability': {'The Celsius problem': 'us-thermometer'},
         'technology/limitations': {'Limits of resolution': 'us-coastline'},
@@ -454,6 +468,9 @@ def apply_rc14(P):
         'perspectives/technical-completion': {'A verification example': 'us-tape'},
         'applications/distributed': {'Who maintains the common record?': 'us-noticeboard'},
         'development/methodology': {'Start with the requirement': 'us-floorplan'},
+        'organization/correspondence': {'Correspondence about an engagement': 'us-bell'},
+        'development/maturity': {'Reading an uneven profile': 'us-organ'},
+        'perspectives/simplification': {'What a shorter description can do': 'us-timetable'},
     }
     P['development/maturity']['hero'] = 'us-seedlings'
     for path, photos in SECTION_PHOTOS.items():
@@ -477,6 +494,21 @@ def apply_rc14(P):
     faq = P['resources/faq']['sections']
     i = next(k for k, (h, _) in enumerate(faq) if h == 'Are all frequently referenced topics represented here?')
     faq.insert(i, ('Is a copy of a reference also a reference?', 'A copy of a reference is a reference to the extent that it is identical to it. Where a copy and the reference differ, the reference applies, including where the copy is more recent. Printed copies are uncontrolled from the moment they are printed.'))
+
+    # ================================================================ simplification: the numbers shown (the hub promises them)
+    # Sincere arithmetic whose result is mildly absurd: the summary grows to three pages and is, by the position, correct.
+    add(P, 'perspectives/simplification', 'The 2021 briefing summary',
+        'A one-page summary of the twelve-page [General Architecture Overview](resources/architecture-reference) was prepared for a briefing in 2021. '
+        'It left out the distinction between a configuration and its realization, which was accurate for the briefing and would have been misleading almost anywhere else.\n\n'
+        'The note stating when the summary could be relied on ran to two pages. The briefing had asked for one page and received three: still a quarter of the original and, by the position below, the correct length.',
+        after='When simplification changes the answer')
+
+    # ================================================================ milestones (Our story): the short version, with two quiet oddities
+    # The FAQ answer on "The Lab and The Labs" links here, so the singular name and the change to the plural are recorded.
+    # 2017 is named for the continuity question, not the "2017 review" that methodology presupposes: the year rings a bell
+    # and the entry does not resolve it. 2022 is a records event presented as a company milestone.
+    P['organization/history']['sections'].append(('Milestones', 'The record in brief. [Our heritage](organization/heritage) tells the longer story.'))
+    P['organization/history']['milestones'] = {'Milestones': MILESTONES}
 
     # ---------------------------------------------------------------- page metadata used by build.py
     for path, ask in ASK.items():

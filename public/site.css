@@ -944,3 +944,11 @@ article > h2.faq-group + details{border-top:0}
 @media (min-width:1000px){.seam-align .page-head .rc7-photo{overflow:hidden}.seam-align .page-head .rc7-photo img{scale:1.12;translate:0 var(--seam-dy,0)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.global-header,footer,aside,.skip{display:none}.page-head{background:none!important;color:#000}.page-head h1,.page-head .lead{color:#000}.interior .layout{display:block}}
+/* RC14 milestones (Our story) */
+.milestones{list-style:none;margin:24px 0 8px;padding:0;border-top:2px solid var(--ink)}
+.milestones li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 24px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.milestones .ms-year{font-size:var(--fs-lead);font-weight:var(--fw-bold);font-stretch:var(--fx-display);line-height:1.2;color:var(--steel-500);font-variant-numeric:tabular-nums}
+.milestones h3{margin:0 0 4px;font-size:var(--fs-body);font-weight:var(--fw-semibold);font-stretch:var(--fx-title);line-height:1.35}
+.milestones p{margin:0;font-size:var(--fs-small);line-height:var(--lh-ui)}
+@media (max-width:600px){.milestones li{grid-template-columns:64px minmax(0,1fr);gap:0 14px}}
+.index-note{color:var(--slate);font-size:var(--fs-small);line-height:var(--lh-ui);max-width:62ch;margin:0 0 24px}

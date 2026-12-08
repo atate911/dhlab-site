@@ -164,7 +164,7 @@ SECTIONS = {
 'applications/infrastructure': [
  ('Keep the useful parts', "Swapping out a component is usually easier than swapping out everything that has grown to depend on it. That's why we inventory dependencies before equipment. The dependencies tell you more about a transition."),
  ('Run the references in parallel', "Describe what you're keeping and what you're moving to as two separate arrangements. Then pick out the relationships you'll need only during migration, and the ones that have to make it through. The [transition reference](development/transition-reference) shows the method."),
- ('What should survive?', "An unchanged interface can hide a change in behaviour, and a redesigned one can carry its meaning through intact. Keeping the interface and keeping the behaviour are different goals, as [the system and its representation](perspectives/system-model) explores."),
+ ('What should survive?', "An unchanged interface can hide a change in behavior, and a redesigned one can carry its meaning through intact. Keeping the interface and keeping the behavior are different goals, as [the system and its representation](perspectives/system-model) explores."),
  ('Where does the old environment end?', "If the dependencies you're keeping belong to the extension, start with [RC-200](technology/configurations/rc-200). If the old environment deserves its own description, look at [RC-400](technology/configurations/rc-400). The age of the installation doesn't settle it. The relationships the transition has to preserve do."),
 ],
 # ---------------------------------------------------------------- Development
@@ -181,7 +181,7 @@ SECTIONS = {
 ],
 'development/integration': [
  ('Establish, then preserve', "Connecting two elements happens once. Keeping their relationship healthy goes on for as long as both are in service. Our integration lifecycle runs from initiation through representation, establishment and reconciliation to maintenance (IL-1 to IL-5), with IL-0 marking the point before it all begins."),
- ('A practical distinction', "A replacement can leave the original connection in place and still change the behaviour that made it worth having. The [configuration transition reference](development/transition-reference) walks through an example, and the [continuity layer](technology/haven/scl) helps decide what has to be kept."),
+ ('A practical distinction', "A replacement can leave the original connection in place and still change the behavior that made it worth having. The [configuration transition reference](development/transition-reference) walks through an example, and the [continuity layer](technology/haven/scl) helps decide what has to be kept."),
  ('The next stage', "A working connection tells you the participants can talk. Whether they can use the connection as intended is a decision for [validation](development/validation), not something the integration record can settle alone."),
  ('A useful handover', "If both participants can change a shared identifier, who has the final word when their records disagree? Agree on that before calling a relationship maintained. [Technical deliverables](development/deliverables) covers the difference between handover and acceptance into use."),
 ],
