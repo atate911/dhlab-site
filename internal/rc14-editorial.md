@@ -326,3 +326,35 @@ A fresh read of the visitor path, then small changes where a page was thin or a 
   relationships next to what looks like hardware, which is the FAQ's "Is HAVEN hardware or software?" asked visually.
 - The pages that send visitors to the assessment no longer say it "keeps the uncertainty on record": the page stores
   nothing, and the sentence could be read as if it did. It "returns it as a result rather than guessing".
+- **Recent developments** gains "08 December 2026 · Configuration applicability clarified", describing the assessment
+  change. Its last sentence is true and pedantic at once: "Assessments made before the change are not affected, because
+  none were recorded." A site that records its own revisions is also one more self-referential record.
+
+## Photographs that earn their keep
+
+Project owner: *"make sure the photos actually earn their keep on the web pages, so they don't just look like square
+pictures gratuitously stuck into a page."* Measured before the change: all 31 in-page photographs were the same
+391 × 220 box, beside text squeezed to half the measure, alternating left and right whatever the subject. That
+sameness is what read as stuck in.
+
+**The rule.** An in-page photograph shows the thing its passage uses as the example (the timetable beside "a train
+timetable omits the track geometry", the dual-scale thermometer beside "send 20 degrees Celsius to a system that reads
+Fahrenheit"), or it is one of the few deliberate literal devices (the service bell, the fork in the road). Otherwise it
+goes. Where a photograph was nearly the example, the passage now names it in one clause:
+- Structure: "two neighbors can each own a field and neither own the fence".
+- Principles: "A crane rated for forty tonnes lifts nothing in an empty hall."
+
+**Removed:** the floor plan (requirement sources), tangled wiring (change classes), tram crossing (two kinds of
+change), organ pipes (maturity), magnifier (scope of a review), switchboard (sampling rates) and the radio dish (a
+Fahrenheit/Celsius example it does not show). **Moved:** the world clocks, from AN-034 to the opening of the HAVEN
+page, whose first paragraph is "carry the same clock across a time zone and it is wrong the moment it arrives".
+
+**Art direction** (`ART` in `rc14_editorial.py`, rendered by `art_figure` in `build.py`), one treatment per job:
+- **Plate:** a band across the reading measure, under the heading, cropped to the named detail. It gets shallower as
+  its passage gets shorter (3.6:1 under 260 characters, 3:1 under 480), so a photograph never outweighs its text.
+- **Detail:** for upright objects (thermometer, keys, bell, buried-cable sign, a glass extension on old brick).
+  - On wide screens it is a slim strip in its own column, exactly as tall as the heading and text beside it, so the
+    prose keeps its full measure and short passages leave no gap.
+  - On phones it floats beside the sentence with the text running round it.
+
+Prose always keeps its full measure. The image credits now list only photographs the built pages show.

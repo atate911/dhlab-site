@@ -237,6 +237,8 @@ def credits_html():
     ext = ' <span aria-hidden="true">↗</span>'
     rows = []
     for k, (alt, cap, name, user, pid) in PHOTOS.items():
+        if _used and k not in _used:
+            continue   # credit only the photographs the built pages show
         who = f'<a href="https://unsplash.com/@{e(user)}{UTM}">{e(name)}{ext}</a>' if user else e(name)
         rows.append(f'<tr><td>{e(cap)}</td><td>Photo by {who} on <a href="https://unsplash.com/{UTM}">Unsplash{ext}</a> '
                     f'(<a href="https://unsplash.com/photos/{e(pid)}{UTM}">original{ext}</a>)</td>'

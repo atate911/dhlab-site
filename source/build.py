@@ -49,15 +49,25 @@ apply_rc12(P)
 apply_decks(P)
 from rc13_keypages import apply as kp_apply, render as kp_render, KEY_PAGES
 kp_apply(P)
-from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS
+from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS, ART
 apply_rc14(P)
 P['development/engagement']['stages']={'Stages and records':ENGAGEMENT_STAGES}
 P['applications/in-practice']['tables']={'Four levels, one replacement':(['Level','After the replacement','Why'],IN_PRACTICE_LEVELS)}
 for d in P.values(): d["links"] = list(dict.fromkeys(d["links"]))
 # RC14: "Referenced in" on controlled references, from the real link graph (sections and related links).
+def art_figure(key,text=''):
+ """An in-page photograph art-directed for its passage (see ART in rc14_editorial). A plate gets shallower as its
+ passage gets shorter, so the photograph never outweighs the text it illustrates."""
+ from rc10_home import _pic
+ kind,ar,fx,fy=ART[key]
+ n=len(re.sub(r'\]\([^)]*\)',']',text))
+ if kind=='plate' and text: ar=max(ar,3.6 if n<260 else 3.0 if n<480 else ar)
+ img=re.sub(r' style="[^"]*"','',_pic(key,'(max-width: 900px) 100vw, 640px' if kind=='plate' else '(max-width: 600px) 42vw, 260px'))
+ return f'<figure class="ph ph-{kind}" style="--ar:{ar};--arm:{min(ar,2.2)};--fx:{fx}%;--fy:{fy}%">{img}</figure>'
 CITED={}
 for _src,_d in P.items():
- for _tgt in dict.fromkeys(re.findall(r'\]\(([a-z0-9/-]+)\)',' '.join(t for _,t in _d['sections']))+_d['links']):
+ _txt=' '.join(t for _,t in _d['sections'])+' '+' '.join(w for _rows in _d.get('milestones',{}).values() for *_,w in _rows)
+ for _tgt in dict.fromkeys(re.findall(r'\]\(([a-z0-9/-]+)\)',_txt)+_d['links']+_d.get('cites',[])):
   if _tgt!=_src: CITED.setdefault(_tgt,[]).append(_src)
 def cited_block(path):
  if not path.startswith('resources/') or path in ('resources','resources/faq','resources/revisions','resources/archive') or len(CITED.get(path,[]))<2: return ''
@@ -142,7 +152,7 @@ for path,d in P.items():
   r=d['variant']; _fam=d["family"]
   _vimg=family_img(_fam) if _fam!='300' else f'<img src="/assets/rc-300.svg" alt="RC-300 family schematic" loading="lazy">'
   body+=f'<div class="spec-sheet"><figure>{_vimg}<figcaption>Family {"figure" if _fam!="300" else "reference geometry"}, RC-{_fam}; the arrangement specific to this variant is not represented.</figcaption></figure>'+table(['Parameter','Designation'],zip(['Reference','Environment','Substrate','Continuity','Pathway','Boundary'],r[1:]))+'</div>'
- if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2><p>{e(d["sections"][0][1])}</p></section>'; body+='<figure><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="HAVEN five-layer architectural model" width="1000" height="760"></a><figcaption><span>FIG. 02 — Generalized representation. Implementation-specific elements omitted. <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
+ if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2>{art_figure(d["photos"][d["sections"][0][0]],d["sections"][0][1]) if d["sections"][0][0] in d.get("photos",{}) else ""}<p>{e(d["sections"][0][1])}</p></section>'; body+='<figure><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="HAVEN five-layer architectural model" width="1000" height="760"></a><figcaption><span>FIG. 02 — Generalized representation. Implementation-specific elements omitted. <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
  if path=='technology/configurations': body+=modelcards()
  if path.startswith('technology/configurations/rc-'):
   m=next(m for m in MODELS if path.endswith(m[0])); body+=f'<div class="spec-sheet"><figure><a class="fig-zoom" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">{family_img(m[0],lazy=False)}</a><figcaption><span>{e(family_caption(m[0]))} <a class="fig-open" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Parameter','Designation'],zip(['Architecture','Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'],['HAVEN / Gen 04',*m[2:]]))+'</div>'
@@ -197,14 +207,16 @@ for path,d in P.items():
   if path=='resources/faq': body+=f'<details><summary>{e(h)}</summary><p>{prose_links(t)}{ref}</p></details>'
   else:
    hasphoto=h in d.get('photos',{})
-   split=d.get('feature') and hasphoto
+   _art=ART.get(d['photos'][h]) if hasphoto else None
+   split=d.get('feature') and hasphoto and not _art
    if path in INTERLUDES and i==INTERLUDES[path][1]:
     from rc13_layout import breakout
     body+=breakout(INTERLUDES[path][0])
-   body+=f'<section class="prose {"rc9-photo-section" if split else ""}">'
+   body+=f'<section class="prose {"rc9-photo-section" if split else ""}{" has-detail" if _art and _art[0]=="detail" else ""}">'
    if split: body+=photo(d['photos'][h])+'<div>'
    body+=f'<h2 id="{sid}">{e(h)}</h2>'; toc.append((sid,h))
-   if hasphoto and not split: body+=photo(d['photos'][h])
+   if _art: body+=art_figure(d['photos'][h],t)
+   elif hasphoto and not split: body+=photo(d['photos'][h])
    body+=''.join(f'<p>{prose_links(par)}{ref if j==len(t.split(chr(10)*2))-1 else ""}</p>' for j,par in enumerate(t.split('\n\n')))+ ('</div>' if split else '')
    if h in d.get('tables',{}): body+=table(*d['tables'][h])
    if h in d.get('milestones',{}): body+='<ol class="milestones">'+''.join(f'<li><span class="ms-year">{e(y)}</span><div><h3>{e(n)}</h3><p>{prose_links(w)}</p></div></li>' for y,n,w in d['milestones'][h])+'</ol>'
@@ -234,7 +246,10 @@ for path,d in P.items():
  body+='</article></div></div>'; write(path,shell(path,d['title'],body))
 write('search',shell('search','Search','<section class="wrap band"><h1>Search technical information</h1><div id="search" class="utility"><label for="query">Search the site</label><input id="query" type="search" placeholder="Document identifier, topic, designation…" ><div class="search-suggest" role="group" aria-label="Suggested searches"><span>Try</span><button type="button" data-q="HAVEN">HAVEN</button><button type="button" data-q="RC-300">RC-300</button><button type="button" data-q="continuity">Continuity</button><button type="button" data-q="interoperability">Interoperability</button><button type="button" data-q="1998">1998</button></div><div id="results" aria-live="polite"></div></div><p class="index-note">Search returns the pages that contain every term entered, most relevant first. A page that does not contain a term is not returned for it.</p></section>'))
 write('sitemap',shell('sitemap','Site index','<section class="wrap band"><h1>Site index</h1><p class="index-note">Every published page, under the section it belongs to. The index is compiled from the pages themselves, so it is as current as they are.</p>'+''.join(f'<h2>{section_label(n)}</h2><div class="indexlinks">'+''.join(link(p,arrow=False) for p in P if p==n or p.startswith(n+'/'))+'</div>' for n in NAV)+'</section>'))
-(OUT/'404.html').write_text(shell('404','Page not found','<section class="wrap band"><h1>Page not found</h1><p class="lead">The requested address does not correspond to an available record. That an address does not correspond to a record is not, by itself, evidence that the record does not exist.</p><ul class="plain-links"><li><a href="/">Return to the homepage</a></li><li><a href="/search/">Search technical information</a></li><li><a href="/sitemap/">Browse the site index</a></li></ul></section>'), encoding='utf-8')
+from rc14_editorial import NOT_FOUND_PHOTO
+from rc10_home import _pic as _nfpic
+_nf=f'<figure class="nf-photo">{_nfpic(NOT_FOUND_PHOTO,"(max-width: 900px) 100vw, 40vw")}</figure>' if NOT_FOUND_PHOTO else ''
+(OUT/'404.html').write_text(shell('404','Page not found','<section class="wrap band'+(' nf-grid' if _nf else '')+'"><div><h1>Page not found</h1><p class="lead">The requested address does not correspond to an available record. That an address does not correspond to a record is not, by itself, evidence that the record does not exist.</p><ul class="plain-links"><li><a href="/">Return to the homepage</a></li><li><a href="/search/">Search technical information</a></li><li><a href="/sitemap/">Browse the site index</a></li></ul></div>'+_nf+'</section>'), encoding='utf-8')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\n')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+SITE_ORIGIN+url(p)+'</loc></url>' for p in ['',*P,'sitemap'])+'</urlset>')
 # RC14: "Used on" in the image credits comes from the pages as built, so photographs placed by the designed

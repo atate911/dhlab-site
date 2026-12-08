@@ -961,3 +961,22 @@ article > h2.faq-group + details{border-top:0}
 .cmp-figs figcaption{margin-top:8px;font-size:var(--fs-micro);line-height:var(--lh-ui);color:var(--slate)}
 .cmp-figs figcaption strong{display:block;color:var(--ink);font-weight:var(--fw-semibold)}
 @media (max-width:560px){.cmp-figs{grid-template-columns:1fr}}
+.nf-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.nf-photo{margin:0}.nf-photo img{display:block;width:100%;height:auto}
+@media (max-width:800px){.nf-grid{grid-template-columns:1fr}}
+/* RC14 in-page photographs, art-directed for their passage (ART in rc14_editorial.py) */
+.ph{margin:0}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;object-position:var(--fx) var(--fy);background:var(--porcelain)}
+.ph-plate{margin:4px 0 22px}
+.ph-detail{float:right;width:34%;margin:4px 0 10px 16px}
+.prose.has-detail::after{content:"";display:table;clear:both}
+@media (max-width:600px){.ph-plate img{aspect-ratio:var(--arm)}}
+/* Wide screens: the detail is a slim strip in its own column, exactly as tall as the heading and text beside it,
+   so the prose keeps its full measure and short passages leave no gap. */
+@media (min-width:901px){
+  .prose.has-detail{display:grid;grid-template-columns:minmax(0,var(--measure)) clamp(112px,17%,148px);column-gap:24px;max-width:none}
+  .prose.has-detail > *{grid-column:1}
+  .prose.has-detail > .ph-detail{grid-column:2;grid-row:1 / span 12;float:none;width:auto;margin:6px 0 4px;position:relative;min-height:180px}
+  .prose.has-detail > .ph-detail img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .prose.has-detail::after{content:none}
+}

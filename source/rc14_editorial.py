@@ -18,6 +18,8 @@ so an upstream edit cannot silently undo this pass.
 # Ambiguous design: on three split heads the photograph's own horizontal (a facade ledge, a mortar course, the edge of
 # a 1998 monitor's screen) is aligned to the navy/white seam at the 1440px design width. Plausibly meticulous, plausibly
 # overdesigned; never broken. Values are vertical nudges as a percentage of the photo's height (scale 1.12 applied).
+NOT_FOUND_PHOTO = None   # set to a photo key to show one beside the 404 text
+
 SEAM_ALIGN = {'technology/at-a-glance': '1.86%', 'applications/in-practice': '-0.10%', 'organization/history': '1.86%'}
 
 
@@ -253,6 +255,24 @@ MILESTONES = [
     ('2026', 'Revision 4.2', 'The [General Architecture Overview](resources/architecture-reference) is revised.'),
 ]
 
+# --------------------------------------------------------------------------- photographs that earn their keep
+# Every in-page photograph shows the thing its passage uses as the example, or is one of the few deliberate literal
+# devices (bell, fork). Each is art-directed for its job instead of sitting in one uniform box beside the text:
+#   plate   a band across the reading measure, under the heading, cropped to the named detail (aspect, focus x, focus y)
+#   detail  an upright or small crop set beside the sentence, with the text running round it
+ART = {
+    'us-traffic': ('plate', 3, 50, 50), 'us-notebook': ('plate', 3, 50, 40), 'us-cranehall': ('plate', 2.4, 50, 30),
+    'us-rails': ('plate', 3, 50, 50), 'us-coastline': ('plate', 2.4, 50, 50), 'us-papermap': ('plate', 2.4, 50, 80),
+    'us-cabletray': ('plate', 2.4, 50, 35), 'us-parkingmeter': ('plate', 2.4, 50, 55), 'us-valvesign': ('plate', 3, 50, 50),
+    'us-marbles': ('plate', 3, 50, 50), 'us-stamp': ('plate', 2.4, 60, 50), 'us-fieldfence': ('plate', 3, 50, 50),
+    'us-powerstrip': ('plate', 2.4, 40, 25), 'us-timetable': ('plate', 2.4, 50, 45), 'us-pcb': ('plate', 2.4, 50, 50),
+    'us-tape': ('plate', 4, 50, 60), 'us-fork': ('plate', 2.4, 50, 100), 'us-worldclocks': ('plate', 3, 50, 40),
+    'us-thermometer': ('detail', 0.6, 100, 50), 'us-noticeboard': ('plate', 2.4, 50, 50), 'us-extension': ('detail', 0.6, 50, 50),
+    'us-buriedcable': ('detail', 0.6, 22, 50), 'us-keys': ('detail', 0.6, 78, 50), 'us-dish': ('plate', 2.4, 50, 40),
+    'us-bell': ('detail', 0.6, 50, 55),
+}
+
+
 def apply_rc14(P):
     # ---------------------------------------------------------------- new and rewritten pages
     P['development/engagement'] = dict(ENGAGEMENT)
@@ -356,6 +376,7 @@ def apply_rc14(P):
         'Finding the relationship took a week. Relationships like it are rarely written down until something like this happens.')
 
     P['technology/at-a-glance']['deck'] = 'The architecture behind our work.'
+    P['organization/updates']['sections'].insert(0, ('08 December 2026 · Configuration applicability clarified', 'The [assessment](technology/configurations/assess) now returns OE-X, with no family selected, when either kind of variability is not yet known. It previously suggested RC-400 as a starting point. Assessments made before the change are not affected, because none were recorded.'))
     P['organization/updates']['sections'].insert(0, ('01 December 2026 · Engagement guidance published', 'A new page, [Working with Data Haven Labs](development/engagement), describes each stage of an engagement, the record it produces, and the points at which an engagement can stop.'))
 
     # ---------------------------------------------------------------- partial resolutions instead of bare deferrals
@@ -444,7 +465,6 @@ def apply_rc14(P):
                                     'Distinguish capability from value': 'us-cranehall', 'Make change possible': 'us-rails'},
         'organization/convergence': {'Vocabulary first': 'us-cardfile'},
         'technology/haven/substrate': {'What the medium cannot carry': 'us-papermap'},
-        'technology/haven/ric': {'One connection, two expectations': 'us-switchboard'},
         'technology/haven/scl': {'Same schematic, different behavior': 'us-cabletray'},
         'technology/haven/arl': {'When the environment changes': 'us-parkingmeter'},
         'technology/interoperability': {'The Celsius problem': 'us-thermometer'},
@@ -452,24 +472,18 @@ def apply_rc14(P):
         'applications/in-practice': {'What the record would have said': 'us-valvesign'},
         'perspectives/system-model': {'A useful counterexample': 'us-pcb'},
         'perspectives/redundancy': {'A common dependency': 'us-powerstrip'},
-        'perspectives/compatibility': {'An example in telemetry': 'us-dish'},
         'development/deliverables': {'What arrives with an accepted output': 'us-stamp'},
         'development/validation': {'Better in every part, worse overall': 'us-marbles'},
         'development/integration': {'A useful handover': 'us-keys'},
-        'applications/environments': {'Two kinds of change': 'us-crossing'},
         'organization/structure': {'Who owns a relationship?': 'us-fieldfence'},
-        'organization/framework': {'Scope of a review': 'us-magnifier'},
         'applications/infrastructure': {'Where does the old environment end?': 'us-extension'},
         'technology/roadmap': {'An open question': 'us-fork'},
         'organization/heritage': {'Beyond geography': 'us-dial'},
         'development/transition-reference': {'A dependency outside the drawing': 'us-buriedcable'},
-        'applications/adaptive': {'Separate the changes': 'us-worldclocks'},
-        'development/configuration': {'Recording a change': 'us-wiring'},
+        'technology/haven': {'What must survive a change?': 'us-worldclocks'},
         'perspectives/technical-completion': {'A verification example': 'us-tape'},
         'applications/distributed': {'Who maintains the common record?': 'us-noticeboard'},
-        'development/methodology': {'Start with the requirement': 'us-floorplan'},
         'organization/correspondence': {'Correspondence about an engagement': 'us-bell'},
-        'development/maturity': {'Reading an uneven profile': 'us-organ'},
         'perspectives/simplification': {'What a shorter description can do': 'us-timetable'},
     }
     P['development/maturity']['hero'] = 'us-seedlings'
@@ -495,7 +509,14 @@ def apply_rc14(P):
     i = next(k for k, (h, _) in enumerate(faq) if h == 'Are all frequently referenced topics represented here?')
     faq.insert(i, ('Is a copy of a reference also a reference?', 'A copy of a reference is a reference to the extent that it is identical to it. Where a copy and the reference differ, the reference applies, including where the copy is more recent. Printed copies are uncontrolled from the moment they are printed.'))
 
+    # ================================================================ photographs: the passage names what the photo shows
+    sub(P, 'organization/structure', 'still find that nobody owns the way it fits together.',
+        'still find that nobody owns the way it fits together, in the way two neighbors can each own a field and neither own the fence.')
+    sub(P, 'organization/principles', 'Capability only matters in the conditions where it can make a difference.',
+        'Capability only matters in the conditions where it can make a difference. A crane rated for forty tonnes lifts nothing in an empty hall.')
+
     # ================================================================ assessment: the OE-X outcome, and no repeated disclaimer
+    P['technology/configurations/assess']['cites'] = ['resources/archive/rc-000']   # the OE-X result links it from site.js
     sub(P, 'technology/configurations/assess', 'It does not establish suitability.',
         'It does not establish suitability. If either answer is not yet known, the result is OE-X and no family is selected.')
     sub(P, 'technology/configurations/assess', 'The result identifies a reference family for the choices entered, not an operating recommendation. ', '')
