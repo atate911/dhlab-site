@@ -19,12 +19,12 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 MASTERS, PUBLIC = ROOT / 'source' / 'photo-masters', ROOT / 'public'
 
-HERITAGE = {'us-boston', 'us-little-rock', 'us-jacksonville', 'us-portland', 'us-melbourne',
+HERITAGE = {'us-dial', 'us-boston', 'us-little-rock', 'us-jacksonville', 'us-portland', 'us-melbourne',
             'us-confluence', 'us-vintage', 'us-oregonmap', 'us-cabinets'}
 
 # Technical perspectives: a branded duotone series (navy shadows to porcelain, signal green in the top
 # highlights), so the essays read as one editorial series. Stops are colour-map tokens.
-DUOTONE = {'us-tunnel', 'us-calculations', 'us-patchpanel', 'us-gearwheel', 'us-twinstacks', 'us-topomap', 'us-citymodel', 'us-cranes'}
+DUOTONE = {'us-tape', 'us-containers', 'us-pcb', 'us-powerstrip', 'us-dish', 'us-tunnel', 'us-calculations', 'us-patchpanel', 'us-gearwheel', 'us-twinstacks', 'us-topomap', 'us-citymodel', 'us-cranes'}
 DUO_STOPS = [(0.00, '#070e14'), (0.30, '#1a2b37'), (0.58, '#4d6475'), (0.84, '#b9c4cc'), (1.00, '#e7f6ce')]
 
 

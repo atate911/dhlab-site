@@ -1,0 +1,289 @@
+# RC14: editorial and psychological refinement
+
+Sources: the RC13 design review ("Strategic Design & Editorial Refinement Brief"), the two intended-experience
+charts (the second, "Mission objective", supersedes the first), and the Prime Directive (Operation Data Haven).
+Code: `source/rc14_editorial.py` (page text), `source/rc14_figures.py` (family figures), revisions in
+`source/rc13_keypages.py`, `source/rc10_home.py`, `source/build.py`, `public/site.css`, `source/documents.py`.
+
+## Governing test
+
+Every change was checked against the Prime Directive's question: *does this increase the likelihood that the
+visitor voluntarily capitulates at a greater level of unresolved intellectual tension?* A change that improves
+corporate communication but resolves the mystery fails it. So does a change that adds confusion at the cost of
+credibility, curiosity or motivation.
+
+## The target curve, and where each part of it lives
+
+Target: the mission-objective chart. Curiosity, motivation and *ambiguity of legitimacy* climb in phase and peak
+together at about minute 10. Then motivation collapses (capitulation) while curiosity and ambiguity stay near their
+maxima. Knowledge rises steadily to about 90%. Actual understanding plateaus near a quarter from minute 3 and *drops*
+just before capitulation. The chart is a design hypothesis, not a measurement; timing assumes roughly a minute per page.
+
+Two consequences shape the deep end of the site:
+- The orange line is ambiguity, not suspicion. The deepest material must strengthen the case for both readings, an
+  unusually rigorous enterprise and an elaborate fabrication, rather than tipping the visitor toward "fake".
+  Peculiar records therefore sit beside precise, consistent and verifiable material (real physics, revision
+  histories, cross-references, "Referenced in" counts).
+- Each ambiguity spike should raise curiosity and motivation, not depress them. A spike is followed by an
+  explanation that is good enough to restore confidence locally, and the next spike starts higher.
+
+| Minutes | Target | Where it is produced | What resolves it locally |
+|---|---|---|---|
+| 0–2 | Curiosity to ~75%, motivation to ~50%; ambiguity near zero; understanding rises with knowledge | Homepage, About, What we do, HAVEN at a glance. Clear, real ideas: the control-loop example, the four levels, the change table. The only oddity is the Office of Institutional Coordination line on About. | n/a |
+| ~3 | Understanding plateaus near a quarter; a small dip in curiosity | The four levels are understood, and the visitor forms a hypothesis about the company | n/a |
+| ~4 | First ambiguity spike (~30%); curiosity and motivation peak just after | Second and third clicks: SCL "a system can fail a continuity assessment without having changed at all"; the change table's faster-sensor row; RC-300 "you won't find a photograph"; deliverables "fail equivalence and pass acceptance for the same reason" | ARL's 30/40/20 ms explanation; the sensor investigation; the RC-300 reason (one photograph would be read as the family); the transition reference |
+| ~7 | Second, higher spike (~65%); curiosity near 100% just after | Correspondence ("this website does not take inquiries"); FAQ "Is HAVEN installed?"; the circular sentence on implementation versus architecture; RC-400 "recorded in none alone"; Lab vs Labs; RC-330 unassigned | Simpson's paradox, Braess's paradox, coastline resolution, the redundancy calculation, and the Convergence open questions, which tie three separate parts of the canon together |
+| ~8 | Ambiguity dips to ~50%; motivation holds above 80% | The canon proves consistent: four meanings of "continuity" at Convergence become the four levels of 2019, and an open question explains why the Office exists | |
+| 9–10 | Ambiguity to ~100%; curiosity and motivation peak together; understanding drops | Archive and controlled references: IM-019, RC-000, STD-900, retained terminology. The late reframe: the Historical terminology supplement records that Generation 02 used "HAVEN" for the common reference record, not the architecture, so the term the visitor anchored on shifts under them. "Referenced in" lists show how much remains unread. | Deliberately little: the reconciliation record is plausible institutional history, and IM-019 is interpretable if read slowly, which keeps ambiguity from resolving into certainty |
+| after 10 | Motivation collapses; curiosity and ambiguity stay high | The visitor's choice | Nothing: no ending page, no reveal, no device that prolongs the visit |
+
+## The capitulation mechanism
+
+The joke depends on timing: ambiguity of legitimacy and intellectual curiosity must peak *at the moment of*
+capitulation. If curiosity peaks after the visitor gives up, the experience is frustration. If it peaks earlier,
+the visitor drifts away bored. So the deep end has a specific job: make the cost of the next answer jump at the
+moment the answer seems most worth having, and give the visitor no exit that resolves either question.
+
+At archive depth, three things now arrive together:
+- **The answer is distributed.** "Referenced in" shows that the record in front of the visitor is cited by up to
+  24 others. Understanding it properly means reading the corpus, and the corpus is visibly real and consistent,
+  which keeps legitimacy ambiguous rather than settled.
+- **The ground shifts.** The terminology supplement's HAVEN note takes away part of what the visitor understood, at
+  the moment they were closest to understanding it. Actual understanding dips just before capitulation.
+- **The exits loop.** STD-900's precedence rule, IM-019's retention without determination, and RC-000's
+  designation for the absence of a configuration are interpretable but self-referential. Each answer points to
+  another determination that has not been made.
+
+Nothing here prompts, delays or flatters the visitor: the decision to stop stays entirely theirs.
+Test question for any change at depth: *does it raise the perceived value of the answer and the cost of reaching
+it at the same time?*
+
+## Brief priorities and what changed
+
+1. **Early identity questions.** The homepage no longer shows "What does Data Haven Labs actually develop?". It is replaced by the worked example and the new engagement page. "Is HAVEN hardware or software?" and "Is HAVEN installed?" moved from HAVEN at a glance and the HAVEN page to the FAQ. The circular "HAVEN in one sentence" moved to the FAQ answer on implementation versus architecture; at a glance now has a substantive sentence. The homepage hero and its strongest lines are unchanged.
+2. **Premature categorization.** The examples had converged on identity and records (address and person, equipment moved between rooms, two equipment lists, flight numbers, patients). Each accessible page now teaches a different principle:
+   - Homepage: control systems (a faster climate control oscillates).
+   - HAVEN at a glance: the four levels HAVEN already defines (C0 structure, C1 relationships, C2 representation, C3 significance), in a change table with three changes: renumbering, a faster sensor, a forecast reused in a new region.
+   - HAVEN in practice: rewritten as a real instrumentation episode, in which a better transmitter removes smoothing that the controller depended on.
+   - HAVEN page: a clock repaired gear by gear versus carried across a time zone. This also removes a bridge.
+   - Identity survives as one row of the change table and in the Generation 01 record, which makes HAVEN's history read as a widening of scope.
+3. **Intermediate cognitive dissonance.** Real-principle double takes, placed irregularly: Simpson's paradox (validation), Braess's paradox (RC-200), coastline resolution (limitations), the faster-sensor row, and the RC-400 context map. Each one resolves.
+4. **Contextual links.** Related-page cards now say what each page answers (the `ASK` lines); formal titles are kept. Five bare "X explains why" deferrals became partial resolutions. All five trajectories in brief 7.3 are linked end to end (checked by script).
+5. **Engagement pathway.** New page, Working with Data Haven Labs: eight stages with the domain that leads each and the record it produces, what to bring, where an engagement can stop, supported references, what we do not do, and correspondence. Institutional correspondence now states its purpose plainly ("this website is a technical reference, and it does not take inquiries"). There is no form, contact mechanism, customer, testimonial, certification or price.
+6. **Editorial fingerprints.** Signposting is removed: "Here's a counterintuitive one", "Here is where it gets interesting", "It is a fair question", "Absolutely", "That's fine, provided…", "Maybe less than you think", "takes it from there". The automated count fell from 12 to 0 outside the FAQ. Other changes:
+   - Weak antitheses rewritten, including "Same foundation, different answers", the double antithesis in TP-004 and "Most systems don't need replacing".
+   - Unsupported absolutes removed ("Most systems mix the two up", "never has to be answered again").
+   - Five "X is not Y" headings varied.
+   - Perspectives now name their domain and take positions ("Redundancy is probably the most over-counted quantity in engineering").
+7. **Configuration imagery.** Four similar enclosures read as a hardware catalogue. Now RC-100 is an undimensioned reference drawing, RC-200 a boundary diagram, RC-300 keeps the render (the only physical object, interrogated on its own page) and RC-400 a context map, all in one frame grammar.
+8. **History.** Each city now has a consequential episode tied to something the organization still believes:
+   - Melbourne: changes arriving intact and out of order; the revision register.
+   - Boston: infrastructure outliving its assumptions; Preserve intent.
+   - Little Rock: a capability waiting for twice-daily data; capability versus value, and the ARL.
+   - Jacksonville: a tidal river gauge; significance in use.
+   - Portland: retiring what no longer serves; the Convergence Initiative.
+
+   Convergence gains "Vocabulary first" and three recorded open questions.
+9. **Visual refinement.**
+   - Phone heads on cinematic pages: first content now about 440 px down instead of 590.
+   - The HAVEN model and family figures open at full size.
+   - The homepage text is visible from first paint; only the photograph settles.
+10. **Consistency.**
+    - The assessment is described as "two questions place your environment; a third checks the fit", matching its three inputs.
+    - The FAQ is grouped (organization, HAVEN, working with us, configurations and records) with overlaps removed.
+    - The RC-300 photograph statement now carries a defensible reason.
+    - The 2026 PDFs are regenerated in the house typeface. IM-019 (2020) and IM-027 (2022) keep the identity of their publication period on purpose.
+    - Image credits list usage from the built pages.
+
+The Prime Directive adds **"Referenced in"**: a block on controlled references and archive records, built from the real link graph (STD-310 is referenced from 24 pages). It supports escalation and the visitor's awareness that much remains unread. It is accurate rather than invented.
+
+## Decisions to revisit after visitor testing
+
+- If testers settle on "an instrumentation or controls consultancy", reduce the sensor's prominence (it now appears on three key pages).
+- If the correspondence line ("does not take inquiries") triggers disbelief too early, move it below the domain guidance.
+- If the second suspicion peak arrives before minute five, move the circular FAQ sentence lower in the HAVEN group.
+- If nobody reaches the archive, add one archive reference to the Convergence page's related cards (currently only via the text).
+
+## Checks
+
+`python3 source/build.py`, `python3 -I tests/verify_release.py` (86 pages),
+`NODE_PATH=$(npm root -g) python3 tests/check_links.py`, `node --check site/assets/site.js`. A browser run through nginx
+with the production CSP checked all sitemap pages at desktop, iPhone SE and 320 px: no console errors and no blocked resources.
+
+## Review against the Prime Directive and the timeline (second pass)
+
+Every page was read in click-depth order, and the main-content link graph was measured (navigation and footer
+excluded). The graph is wide and shallow: 62 of 86 pages are within two clicks of the homepage. So the timeline is
+set less by depth than by what each page puts first and which links it makes prominent.
+
+**Pacing (the curve's first two minutes must stay nearly free of ambiguity)**
+- "This website does not take inquiries" headed the correspondence page, two clicks from the homepage's "Working with
+  us" card: a peak-two trigger arriving at minute two. The line moved to the end of the page and now reads "This
+  website is maintained as a technical reference…". The question it raises (how does anyone contact them?) still
+  arises, but later and more quietly.
+- The Resources landing offered the documentation framework (STD-900) and the archive as related cards, one click
+  from the homepage. They were replaced with the standards and the configuration reference. The strongest recursion
+  (STD-900, archive, RC-000, designation register, the HAVEN terminology note) is now at least three clicks deep.
+- Publication lists now separate current references from "Retained memoranda". The two memos stay reachable in two
+  clicks as a deliberate choice, and each opens with credible background before its recursion.
+
+**Credibility on first-click pages**
+- The Technology landing (30 inbound links) was generic. It now states the four-level idea, publishes its limits
+  ("Where it stops") and points to continuing development.
+- The Perspectives landing now says what the essays do (a real example, the numbers shown, a practical consequence)
+  and suggests where to start.
+- The Architecture Overview (the homepage's "Technical update") restated the old identity-based distinction. It now
+  matches the four levels and says what revision 4.2 changed, section by section.
+- The Compare page's opening sentence was rewritten in plain language.
+
+**Repetition and precision**
+- The ARL page used the 30/40/20 ms example twice. The second copy is now a flow meter adequate for accounting and
+  not for dosing (same accuracy, different use).
+- The Principles deck lost an absolute ("every decision we make").
+- A mislabelled link ("development framework" pointing to the Development landing) now points to the engagement
+  page, which shows where the domains meet.
+
+**Escalation toward capitulation**
+- The terminology register gained a HAVEN entry pointing to the historical usage note.
+- The roadmap (previously one inbound link) gained an "open question": whether the reference record and the
+  architecture should share a name, raised at each revision and still open. It is linked from the Technology landing
+  and the limitations page. A visitor reaching it late meets a question the organization itself has not settled, one
+  that undercuts the term they have been relying on.
+
+**Left as it is, deliberately**
+- About's Office of Institutional Coordination line: the only first-minute seed, and gentle.
+- The FAQ at two clicks (linked from HAVEN at a glance). FAQ answers are mostly sincere and useful; its stranger
+  items (installed, the circular sentence, Lab and Labs, RC-330) suit a visitor who goes looking for answers.
+- The terminology register's "Operational" definition (circular, at two clicks from Resources). A glossary is rarely
+  read early, and when it is, the oddity is small.
+
+## Visual, formatting and purpose pass (third pass)
+
+Method: a DOM audit of every page (head mode, headings, section lengths, captions, broken images), full-page
+screenshots of all 87 pages at desktop and phone widths laid out on contact sheets by template group, and a
+page-by-page purpose inventory (`rc14-page-inventory.md`, each page's role on the curve).
+
+Findings and changes:
+- **Section landings were the least designed, most visited pages.** Technology, Applications, Development and
+  Perspectives are now hubs (`source/rc14_hubs.py`): a serif statement with a short introduction, then every page in
+  the section in groups. Each card shows the page's own photograph, layer figure or family figure, plus its "what it
+  answers" line. The hub shows how much there is before the visitor chooses. Pages without imagery get a typographic
+  tile with their code (RC-100 to RC-400, OE-A to OE-X, RMC[6:4:2]).
+- **Engagement stages** were a four-column table, cramped on phones; they are now a numbered stage list with "Led
+  by" and "Record" for each stage.
+- **Application notes shared one review record** (E1 · Preliminary · Context-dependent) word for word. Each now has
+  its own characterization state, selected reference, acceptance basis and open item, plus its note number in the strip.
+- **Variant pages** showed the old isometric stack; they now inherit their family's figure (RC-300 variants keep the
+  family schematic, so the render remains the only photographic object).
+- **Layer pages** now share one head treatment (the substrate page had a photograph; the others did not).
+- Head modes are otherwise consistent by section: cinematic (landings), plain (technology), spec (configurations),
+  split (company, development, applications, perspectives), document (references, standards; sepia for the archive).
+
+### Presupposed reference
+
+A device to use sparingly: a confident sentence that refers to something as if it had been established
+("Our work starts with that reaction…"). It produces a beat of "which reaction?" without any visible error. In use:
+- **What we do:** "that reaction" (first click, very light).
+- **Validation:** "the Data Haven reference model" (never defined).
+- **Methodology:** "the one that prompted the 2017 review", which faintly echoes the reconciliation record's 2017
+  background three clicks away.
+
+Rules: never twice on one page, never in the first sentence a visitor reads, and preferably where the canon offers a
+distant echo that a persistent reader can find.
+
+## Ambiguous design
+
+The visual counterpart of the editorial devices. The test, in the project owner's words, is a visitor who is already
+suspicious thinking: *"Is that picture a joke? I don't think so, but it could be."* Each device must be:
+
+- **an established corporate convention**, executed with slightly too much commitment;
+- **invisible to a credulous visitor** (ordinary good design) and **ambiguous to a suspicious one**. Devices on early
+  pages lie dormant and are activated retroactively once suspicion exists;
+- **never broken, illegible or obstructive** (Principle 9): nothing here costs usability;
+- **never a punchline**: if a device reads as intentionally funny without suspicion, remove it.
+
+In use:
+
+| Device | Where | Why it is ambiguous |
+|---|---|---|
+| Context-free architectural photograph on the page meant to explain everything at a glance | HAVEN at a glance (blinds and facade) | Premium-brand convention; carries no information on the one page whose job is information |
+| Photograph structure aligned to the header seam at the design width | HAVEN at a glance (facade ledge), HAVEN in practice (mortar course), Our story (edge of a 1998 monitor's screen) | `SEAM_ALIGN` in `rc14_editorial.py`; exact at 1440 px, a few pixels off elsewhere. Meticulous, or overdesigned in an unhelpful way? |
+| Literal stock imagery, growing more on-the-nose with depth | Roadmap (winding road), Limitations (spillway), Applicability (spirit level), Validation (weights, on the page about weighted evaluation), Redundancy (two identical smokestacks), System and representation (white city model), Interoperability (mismatched connectors), Correspondence (pigeonholes), Archive (filing cabinets) | Real corporate sites choose images this way; a suspicious reader starts to see puns |
+| "By the numbers" band counting the organization's own taxonomy | Technology hub: 5 layers, 4 levels, 4 families, 11 variants ("RC-330 is unassigned") | The format of an achievement, with the content of a table of contents |
+| Figures that state what they leave out | RC-100 drawing (dimensions omitted, "Scale n/a"), FIG. 02 ("implementation-specific elements omitted") with no FIG. 01 on the site, variant figures ("not represented") | Normal technical caution, applied until it becomes the content |
+| Technical notation used as decoration | Hub tiles (RMC[6:4:2], OE-A to OE-X) | Data typography as art, unexplained where it appears |
+| Photos recoloured toward the brand accent | Perspectives duotone series | Common editorial branding, slightly too consistent |
+| Heritage mark on archive records | "THE DATA HAVEN LAB" stamp (singular) | A period identity that matches the Lab/Labs FAQ answer |
+
+Considered and not used: a tiny "Illustrative image." caption under the HAVEN at a glance photograph. It is plausible
+legal caution and very effective on a suspicious reader, but it reintroduces photo captions, which were removed at the
+owner's request. It is available if wanted.
+
+## Pedantic over-explanation
+
+The editorial counterpart of literal imagery, suggested by the project owner: *"That is so simple and obvious, why does
+it sound so pedantic and overexplained?"* Document-control culture really does define the obvious at length, so in
+the right places pedantry reads as rigour to a credulous visitor and as farce to a suspicious one.
+
+Rules:
+- the subject must be genuinely trivial, and the treatment formally correct and consistent with the canon;
+- only where formality is normal: glossary, FAQ, register notes, error pages, standards;
+- depth 2 or more, and never more than one per page;
+- never where it would cost usability. The search empty state, for example, stays plainly helpful.
+
+In use:
+- **Terminology:**
+  - "Date": the date on which a record is recorded as having been issued, which may differ from the date it was.
+  - "Revision": every revision was a draft until it was issued, and remains a revision after it is superseded.
+  - "Unchanged": does not establish that nothing changed; recorded with the level at which it was made.
+- **FAQ:** "Is a copy of a reference also a reference?" (… "Printed copies are uncontrolled from the moment they are printed.")
+- **404:** "That an address does not correspond to a record is not, by itself, evidence that the record does not exist."
+- **Already present:**
+  - The revision register's "Dates recorded only to the year are maintained at that precision".
+  - The archive's "the absence of a record does not establish that the consideration it would have recorded was absent".
+
+## Photographs, round two
+
+33 photographs were added (section photos beside the passages they illustrate, two full-width breaks, one header), all
+in the house grade (heritage tone for the rotary dial on the heritage page; duotone for the six on perspectives pages):
+
+- **Principles:** traffic, a handwritten notebook, an idle crane hall, rails.
+- **Convergence:** a card file.
+- **Layer pages:**
+  - Substrate: a paper map on a dashboard.
+  - RIC: a switchboard.
+  - SCL: cable trays.
+  - ARL: a parking meter reading "time expired".
+- **Technology pages:**
+  - Interoperability: a Celsius/Fahrenheit thermometer.
+  - Limitations: a coastline, beside the coastline paradox.
+  - Roadmap: a fork in a road.
+- **HAVEN in practice:** a "CONTROL VALVE" sign.
+- **Application notes:**
+  - AN-021: an empty noticeboard, for who maintains the common record.
+  - AN-034: world clocks.
+  - AN-046: an old brick building with a glass extension.
+- **Environments:** a rail crossing.
+- **Development pages:**
+  - Engagement: a boardroom (break).
+  - Methodology: a floor plan.
+  - Validation: mixed marbles, for Simpson's paradox.
+  - Maturity: seedlings (header).
+  - Integration: keys, for handover.
+  - Configuration: tangled wiring.
+  - Deliverables: a rubber stamp.
+  - AN-052: a "CAUTION BURIED CABLE" sign, for the dependency outside the drawing.
+- **Company pages:**
+  - Structure: a field boundary.
+  - Framework: a magnifier on a map.
+  - Heritage: a rotary dial for "dial-up".
+- **Perspectives:**
+  - Local optimization: a container yard (break).
+  - Redundancy: a power strip.
+  - Compatibility: a radio dish.
+  - System and representation: a circuit board.
+  - Technical completion: a tape measure.
+
+Pages with section photos use the alternating photo-beside-text layout, so short passages are not dwarfed. Rejected
+in review: a meter and a tag carrying manufacturer or attraction branding, ledgers with legible personal names, and
+a container photo with shipping-line logos. Every credit is checked against the download records.

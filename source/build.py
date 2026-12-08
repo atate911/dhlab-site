@@ -49,7 +49,20 @@ apply_rc12(P)
 apply_decks(P)
 from rc13_keypages import apply as kp_apply, render as kp_render, KEY_PAGES
 kp_apply(P)
+from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS
+apply_rc14(P)
+P['development/engagement']['stages']={'Stages and records':ENGAGEMENT_STAGES}
+P['applications/in-practice']['tables']={'Four levels, one replacement':(['Level','After the replacement','Why'],IN_PRACTICE_LEVELS)}
 for d in P.values(): d["links"] = list(dict.fromkeys(d["links"]))
+# RC14: "Referenced in" on controlled references, from the real link graph (sections and related links).
+CITED={}
+for _src,_d in P.items():
+ for _tgt in dict.fromkeys(re.findall(r'\]\(([a-z0-9/-]+)\)',' '.join(t for _,t in _d['sections']))+_d['links']):
+  if _tgt!=_src: CITED.setdefault(_tgt,[]).append(_src)
+def cited_block(path):
+ if not path.startswith('resources/') or path in ('resources','resources/faq','resources/revisions','resources/archive') or len(CITED.get(path,[]))<2: return ''
+ srcs=sorted(CITED[path],key=lambda q:(q.split('/')[0]!='resources',P[q]['title']))
+ return f'<section class="cited-by"><h2>Referenced in</h2><p>{len(srcs)} pages and records refer to this one.</p><ul>'+''.join(f'<li>{link(q)}</li>' for q in srcs)+'</ul></section>'
 generate()
 # The release PDFs are the published documents; the regenerated copies differ only in metadata.
 for _pdf in (Path(__file__).resolve().parent/'release-pdfs').glob('DHLAB-*.pdf'): shutil.copy(_pdf, Path(__file__).resolve().parents[1]/'public'/_pdf.name)
@@ -60,6 +73,8 @@ from rc13_diagrams import write_haven_svgs, network_svg, identity_svg
 write_haven_svgs()  # after make_assets, which writes the original diagram
 (Path(__file__).resolve().parents[1]/'public'/'relational-field.svg').write_text(network_svg())
 (Path(__file__).resolve().parents[1]/'public'/'haven-identity.svg').write_text(identity_svg())
+from rc14_figures import write_family_figures, family_img, family_caption, family_src
+write_family_figures()
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'site'; OUT.mkdir(exist_ok=True)
 SITE_ORIGIN=os.environ.get('SITE_ORIGIN','https://www.dhlab.us')  # canonical origin for links, sitemap and robots
 NAV=['organization','technology','applications','development','resources','perspectives']
@@ -69,7 +84,7 @@ def link(p,label=None,arrow=False): return f'<a href="{url(p)}">{e(label or P[p]
 SECTION_ACTIONS={'organization':'Learn more','technology':'View the technical detail','applications':'See the scenario','development':'See the process','resources':'Open the reference','perspectives':'Read the article'}
 CARD_ACTIONS={
  'technology/haven':'See how the layers work together', 'applications':'Explore practical scenarios', 'technology/configurations':'Find your starting configuration', 'technology/configurations/compare':'Compare the four families', 'technology/configurations/assess':'Assess your environment', 'resources/architecture-reference':'Read the architecture reference', 'resources':'Explore the technical library', 'resources/terminology':'Look up technical terms', 'development/deliverables':'Explore the outputs of development', 'development/transition-reference':'Follow a worked transition', 'applications/infrastructure':'See what can be retained', 'applications/adaptive':'Explore changing requirements', 'applications/distributed':'See how independent environments interact', 'perspectives/redundancy':'See the reliability calculation', 'perspectives/compatibility':'Explore the difference in meaning', 'perspectives/system-model':'See what a model leaves out', 'resources/archive/reconciliation':'Trace the continuity disagreement', 'resources/standards/310':'Compare two representations'}
-def cards(paths): return '<div class="cards">'+''.join(f'<a class="card" href="{url(p)}"><small>{e(section_label(p.split("/")[0]))}</small><h3>{e(P[p]["title"])}</h3><p>{e(P[p]["deck"])}</p></a>' for p in paths)+'</div>'
+def cards(paths): return '<div class="cards">'+''.join(f'<a class="card" href="{url(p)}"><small>{e(section_label(p.split("/")[0]))}</small><h3>{e(P[p]["title"])}</h3><p>{e(P[p].get("ask") or P[p]["deck"])}</p></a>' for p in paths)+'</div>'  # RC14: say what the page answers
 
 def table(headers,rows): return '<div class="tablewrap"><table><thead><tr>'+''.join(f'<th>{e(str(h))}</th>' for h in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join((f'<td class="nw">{e(str(v))}</td>' if len(str(v))<=12 and '-' in str(v) else f'<td>{e(str(v))}</td>') for v in r)+'</tr>' for r in rows)+'</tbody></table></div>'
 def diagram(n=5):
@@ -79,7 +94,7 @@ def diagram(n=5):
   for j in range(1,6): s+=f'<path d="M{105+j*35} {95-j*13.83} l227 79 M{105+j*37.83} {95+j*13.16} l210 -83" opacity=".45"/>'
   s+='</g>'
  return s+'<text x="22" y="22" fill="#9cb0bd" font-family="monospace" font-size="10">HAVEN / GENERALIZED REPRESENTATION</text><text x="618" y="377" text-anchor="end" fill="#9cb0bd" font-family="monospace" font-size="10">GEN 04 / REF 001</text></svg>'
-def modelcards(): return '<div class="cards models">'+''.join(f'<a class="card" href="/technology/configurations/rc-{m[0]}/"><img src="/assets/rc-{m[0]}-render.webp" alt="RC-{m[0]} generalized assembly" width="724" height="543"><small>Generation 04</small><h3>RC-{m[0]}</h3><p>{m[1]}</p></a>' for i,m in enumerate(MODELS))+'</div>'
+def modelcards(): return '<div class="cards models">'+''.join(f'<a class="card" href="/technology/configurations/rc-{m[0]}/">{family_img(m[0])}<small>Generation 04</small><h3>RC-{m[0]}</h3><p>{m[1]}</p></a>' for i,m in enumerate(MODELS))+'</div>'
 def shell(path,title,body,home=False):
  desc = "Data Haven Labs — advanced systems development. Explore our approach to architecture, integration and realization, and discover the fourth generation of HAVEN." if home else P.get(path,{}).get("deck",title+" — Data Haven Labs")
  robots = '<meta name="robots" content="noindex,follow">' if path in ("search","404") else ''
@@ -107,23 +122,30 @@ for path,d in P.items():
  if mode=='doc':
   _cells=doc_control(d['deck'])
   if _cells: head=head.replace('<p class="lead">'+e(d['deck'])+'</p>',_cells)
- essay=path in ESSAY or path in KEY_PAGES
- body=f'<div class="interior kind-{e(d.get("kind","general"))} {"has-hero" if herofig else "no-hero"} head-{mode} {"layout-essay essay-"+path.split("/")[-1] if essay else ""} {"rc9-feature" if d.get("feature") else ""}"><header class="page-head">{head_media}<div class="wrap"><div class="page-head-text">{head}</div>{herofig}</div></header><div class="wrap layout"><aside><div class="aside-sticky"><details class="section-nav" open><summary>In this section</summary>'+''.join(f'<a class="{"selected" if p==path else ""}" href="{url(p)}">{e(P[p]["title"])}</a>' for p in side)+'</details><!--TOC--></div></aside><article class="'+e(d.get('kind','general'))+'">'
+ from rc14_hubs import HUBS, render_hub
+ essay=path in ESSAY or path in KEY_PAGES or path in HUBS
+ from rc14_editorial import SEAM_ALIGN
+ _seam=' seam-align' if (path in SEAM_ALIGN and herofig) else ''
+ _seamstyle=f' style="--seam-dy:{SEAM_ALIGN[path]}"' if _seam else ''
+ body=f'<div class="interior{_seam} kind-{e(d.get("kind","general"))} {"has-hero" if herofig else "no-hero"} head-{mode} {"layout-essay essay-"+path.split("/")[-1] if essay else ""} {"rc9-feature" if d.get("feature") else ""}"{_seamstyle}><header class="page-head">{head_media}<div class="wrap"><div class="page-head-text">{head}</div>{herofig}</div></header><div class="wrap layout"><aside><div class="aside-sticky"><details class="section-nav" open><summary>In this section</summary>'+''.join(f'<a class="{"selected" if p==path else ""}" href="{url(p)}">{e(P[p]["title"])}</a>' for p in side)+'</details><!--TOC--></div></aside><article class="'+e(d.get('kind','general'))+'">'
  if path in LAYER_PAGES: body+=layer_figure(path)
  _rec=[r for r in DOCS if r[4]==path and path not in ('resources','resources/revisions','resources/archive')]
  if _rec:
   code,title,rev,date,record,_=_rec[0]; body+=doc_card(code,title,rev,date,max(1,round(os.path.getsize(ROOT/'public'/f'DHLAB-{code}.pdf')/1024)))
  if d.get('kind')=='bulletin':
-  body+='<div class="record-strip"><strong>Application engineering</strong><span>Generation 04</span><span>Reference scenario</span></div>'+table(['Review stage','Record'],[['Characterization','E1'],['Configuration selection','Preliminary'],['Acceptance basis','Context-dependent']])
+  _code=(re.search(r'\bAN-\d{3}',d['deck']+' '+d['title']) or [None])[0]
+  body+='<div class="record-strip"><strong>Application engineering</strong>'+(f'<span>Application note {_code}</span>' if _code else '')+'<span>Generation 04</span></div>'+table(['Review stage','Record'],d.get('review',[['Characterization','E1'],['Configuration selection','Preliminary'],['Acceptance basis','Context-dependent']]))
  if d.get('kind')=='archive': body+='<div class="archive-stamp"><img src="/assets/heritage-mark.svg" alt="" width="40" height="40">THE DATA HAVEN LAB<br><small>Historical and retained records / CRM</small></div>'
- if d.get('kind')=='journal': body+='<div class="record-strip"><strong>Technical perspectives</strong><span>Systems &amp; methodology</span></div>'
+ if d.get('kind')=='journal': body+='<div class="record-strip"><strong>Technical perspectives</strong><span>Systems &amp; methodology</span>'+(f'<span>From {e(d["unit"])}</span>' if d.get('unit') else '')+'</div>'
  if d.get('kind')=='standard' and mode!='doc': body+='<div class="record-strip"><strong>Controlled technical reference</strong><span>Generation 04</span></div>'
  if 'variant' in d:
-  r=d['variant']; body+=f'<div class="spec-sheet"><figure><img src="/assets/rc-{d["family"]}.svg" alt="Parent configuration family schematic"><figcaption>Family reference geometry; variant-specific arrangement not represented.</figcaption></figure>'+table(['Parameter','Designation'],zip(['Reference','Environment','Substrate','Continuity','Pathway','Boundary'],r[1:]))+'</div>'
- if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2><p>{e(d["sections"][0][1])}</p></section>'; body+='<figure><img src="/assets/haven-architecture.svg" alt="HAVEN five-layer architectural model" width="1000" height="760"><figcaption>FIG. 02 — Generalized representation. Implementation-specific elements omitted.</figcaption></figure>'+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
+  r=d['variant']; _fam=d["family"]
+  _vimg=family_img(_fam) if _fam!='300' else f'<img src="/assets/rc-300.svg" alt="RC-300 family schematic" loading="lazy">'
+  body+=f'<div class="spec-sheet"><figure>{_vimg}<figcaption>Family {"figure" if _fam!="300" else "reference geometry"}, RC-{_fam}; the arrangement specific to this variant is not represented.</figcaption></figure>'+table(['Parameter','Designation'],zip(['Reference','Environment','Substrate','Continuity','Pathway','Boundary'],r[1:]))+'</div>'
+ if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2><p>{e(d["sections"][0][1])}</p></section>'; body+='<figure><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="HAVEN five-layer architectural model" width="1000" height="760"></a><figcaption><span>FIG. 02 — Generalized representation. Implementation-specific elements omitted. <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
  if path=='technology/configurations': body+=modelcards()
  if path.startswith('technology/configurations/rc-'):
-  m=next(m for m in MODELS if path.endswith(m[0])); body+=f'<div class="spec-sheet"><figure><img src="/assets/rc-{m[0]}-render.webp" alt="Generalized RC-{m[0]} assembly" width="724" height="543"><figcaption>Representative family visualization; arrangement varies by realization.</figcaption></figure>'+table(['Parameter','Designation'],zip(['Architecture','Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'],['HAVEN / Gen 04',*m[2:]]))+'</div>'
+  m=next(m for m in MODELS if path.endswith(m[0])); body+=f'<div class="spec-sheet"><figure><a class="fig-zoom" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">{family_img(m[0],lazy=False)}</a><figcaption><span>{e(family_caption(m[0]))} <a class="fig-open" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Parameter','Designation'],zip(['Architecture','Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'],['HAVEN / Gen 04',*m[2:]]))+'</div>'
  if 'variants' in d:
   body+= '<h2>Variant schedule</h2>'+table(['Designation','Reference','Environment','Substrate','Continuity','Pathway','Boundary'],[['RC-'+r[0],*r[1:]] for r in d['variants']])+'<div class="variant-links">'+''.join(link('technology/configurations/variant-'+r[0],'RC-'+r[0]+' specification') for r in d['variants'])+'</div>'
  if path=='technology/configurations/compare': body+='<div id="compare" class="utility"><noscript>Enable JavaScript to compare reference families.</noscript></div>'
@@ -165,9 +187,10 @@ for path,d in P.items():
   sid=re.sub(r'[^a-z0-9]+','-',h.lower()).strip('-') or f'section-{i}'
   while sid in RESERVED or sid in [x for x,_ in toc]: sid+='-2'
   target=d.get('answer_links',{}).get(h); ref=(' <span class="term-reference">'+link(target)+'</span>') if target else ''
-  if path in KEY_PAGES: continue
+  if path in KEY_PAGES or path in HUBS: continue
   if essay:
    essay_items.append((sid,h,t,d.get('photos',{}).get(h))); toc.append((sid,h)); continue
+  if path=='resources/faq' and h.startswith('§ '): body+=f'<h2 class="faq-group" id="{sid}">{e(h[2:])}</h2>'; continue
   if path=='resources/faq': body+=f'<details><summary>{e(h)}</summary><p>{prose_links(t)}{ref}</p></details>'
   else:
    hasphoto=h in d.get('photos',{})
@@ -179,11 +202,16 @@ for path,d in P.items():
    if split: body+=photo(d['photos'][h])+'<div>'
    body+=f'<h2 id="{sid}">{e(h)}</h2>'; toc.append((sid,h))
    if hasphoto and not split: body+=photo(d['photos'][h])
-   body+=''.join(f'<p>{prose_links(par)}{ref if j==len(t.split(chr(10)*2))-1 else ""}</p>' for j,par in enumerate(t.split('\n\n')))+ ('</div>' if split else '')+'</section>' 
+   body+=''.join(f'<p>{prose_links(par)}{ref if j==len(t.split(chr(10)*2))-1 else ""}</p>' for j,par in enumerate(t.split('\n\n')))+ ('</div>' if split else '')
+   if h in d.get('tables',{}): body+=table(*d['tables'][h])
+   if h in d.get('stages',{}): body+='<ol class="stages">'+''.join(f'<li><span class="stage-n" aria-hidden="true">{i:02d}</span><h3>{e(n)}</h3><p>{e(w)}</p><dl><div><dt>Led by</dt><dd>{e(who)}</dd></div><div><dt>Record</dt><dd>{e(rec)}</dd></div></dl></li>' for i,(n,w,who,rec) in enumerate(d['stages'][h],1))+'</ol>'
+   body+='</section>' 
  if path in KEY_PAGES:
   from rc13_layout import breakout as _bo
   _ar=[r for r in DOCS if r[0]=='AR-001'][0]
   body+=kp_render(path,_bo('us-arches'),doc_card(_ar[0],_ar[1],_ar[2],_ar[3],max(1,round(os.path.getsize(ROOT/'public'/'DHLAB-AR-001.pdf')/1024))))
+ elif path in HUBS:
+  body+=render_hub(path,P,section_label)
  elif essay:
   from rc13_layout import render_essay
   body+=render_essay(path,essay_items,prose_links)
@@ -191,22 +219,36 @@ for path,d in P.items():
  if d.get('closing_photo'): body+=photo(d['closing_photo'])
  if path in ['resources','resources/revisions','resources/archive']:
   relevant=[r for r in DOCS if path in ['resources','resources/revisions'] or (path=='resources/archive' and r[0].startswith('IM')) or path==r[4]]
-  body+='<section class="publication-list"><h2>Published technical references</h2>'+''.join(f'<div class="publication"><img class="pub-cover" src="/assets/cover-DHLAB-{code}.webp" alt="" width="64" height="83" loading="lazy"><small>DHLAB-{code} / REV {rev} / {date}</small><h3>{e(title)}</h3><p><a href="/{record}/">Document record</a><a href="/assets/DHLAB-{code}.pdf" download>Download PDF</a></p></div>' for code,title,rev,date,record,_ in relevant)+'</section>'
+  _pub=lambda rows: ''.join(f'<div class="publication"><img class="pub-cover" src="/assets/cover-DHLAB-{code}.webp" alt="" width="64" height="83" loading="lazy"><small>DHLAB-{code} / REV {rev} / {date}</small><h3>{e(title)}</h3><p><a href="/{record}/">Document record</a><a href="/assets/DHLAB-{code}.pdf" download>Download PDF</a></p></div>' for code,title,rev,date,record,_ in rows)
+  _cur=[r for r in relevant if not r[0].startswith('IM')]; _ret=[r for r in relevant if r[0].startswith('IM')]  # RC14: retained memoranda listed apart from current references
+  body+='<section class="publication-list">'+('<h2>Published technical references</h2>'+_pub(_cur) if _cur else '')+(('<h2>Retained memoranda</h2>' if _cur else '<h2>Published technical references</h2>')+_pub(_ret) if _ret else '')+'</section>'
  if d.get("reading_refs"):
   body+='<section class="reading-reference"><h2>Interpretive references</h2>'+''.join(f'<p>{e(note)} {link(target)}</p>' for target,note in d["reading_refs"]) + '</section>'
  if path=='image-credits': body+=credits_html()
- if d['links'] and path not in KEY_PAGES: body+='<section class="related"><h2>Related pages</h2>'+cards(d['links'])+'</section>'
+ body+=cited_block(path)
+ if d['links'] and path not in KEY_PAGES and path not in HUBS: body+='<section class="related"><h2>Related pages</h2>'+cards(d['links'])+'</section>'
  body+='</article></div></div>'; write(path,shell(path,d['title'],body))
 write('search',shell('search','Search','<section class="wrap band"><h1>Search technical information</h1><div id="search" class="utility"><label for="query">Search the site</label><input id="query" type="search" placeholder="Document identifier, topic, designation…" ><div class="search-suggest" role="group" aria-label="Suggested searches"><span>Try</span><button type="button" data-q="HAVEN">HAVEN</button><button type="button" data-q="RC-300">RC-300</button><button type="button" data-q="continuity">Continuity</button><button type="button" data-q="interoperability">Interoperability</button><button type="button" data-q="1998">1998</button></div><div id="results" aria-live="polite"></div></div></section>'))
 write('sitemap',shell('sitemap','Site index','<section class="wrap band"><h1>Site index</h1>'+''.join(f'<h2>{section_label(n)}</h2><div class="indexlinks">'+''.join(link(p,arrow=False) for p in P if p==n or p.startswith(n+'/'))+'</div>' for n in NAV)+'</section>'))
-(OUT/'404.html').write_text(shell('404','Page not found','<section class="wrap band"><h1>Page not found</h1><p class="lead">The requested address does not correspond to an available record.</p><ul class="plain-links"><li><a href="/">Return to the homepage</a></li><li><a href="/search/">Search technical information</a></li><li><a href="/sitemap/">Browse the site index</a></li></ul></section>'), encoding='utf-8')
+(OUT/'404.html').write_text(shell('404','Page not found','<section class="wrap band"><h1>Page not found</h1><p class="lead">The requested address does not correspond to an available record. That an address does not correspond to a record is not, by itself, evidence that the record does not exist.</p><ul class="plain-links"><li><a href="/">Return to the homepage</a></li><li><a href="/search/">Search technical information</a></li><li><a href="/sitemap/">Browse the site index</a></li></ul></section>'), encoding='utf-8')
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\n')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+SITE_ORIGIN+url(p)+'</loc></url>' for p in ['',*P,'sitemap'])+'</urlset>')
+# RC14: "Used on" in the image credits comes from the pages as built, so photographs placed by the designed
+# key pages and by later passes are always listed.
+import rc12_photos
+_titles={}; _usage={}
+for _f in sorted(OUT.rglob('index.html')):
+ _h=_f.read_text(); _p=str(_f.parent.relative_to(OUT)).replace('.','')
+ _t='Homepage' if _f.parent==OUT else re.search(r'<title>(.*?) \| Data Haven Labs</title>',_h)[1]
+ for _k in dict.fromkeys(re.findall(r'/assets/photo-(us-[a-z-]+?)(?:-sm)?\.webp',_h)): _usage.setdefault(_k,[]).append(_t)
+rc12_photos._used.clear(); rc12_photos._used.update({k:sorted(v,key=lambda t:(t!='Homepage',t)) for k,v in _usage.items()})
+_cf=OUT/'image-credits'/'index.html'; _ch=_cf.read_text(); _a=_ch.index('<div class="tablewrap"><table><thead><tr><th>Subject</th>'); _b=_ch.index('</p>',_ch.index('Unsplash License',_a))+4
+_cf.write_text(_ch[:_a]+credits_html()+_ch[_b:])
 assets=OUT/'assets'; assets.mkdir(exist_ok=True)
 for f in assets.iterdir():
  if f.name!='data.js' and not (ROOT/'public'/f.name).exists(): f.unlink()  # retired assets
 for f in (ROOT/'public').iterdir(): shutil.copy(f,assets/f.name)
-(assets/'data.js').write_text('window.DH_DATA='+json.dumps({'pages':[{'path':url(p),'title':d['title'],'deck':d['deck'],'sections':[(h,__import__('re').sub(r'\[([^\]]+)\]\([a-z0-9/-]+\)',r'\1',t)) for h,t in d['sections']]} for p,d in P.items()],'models':MODELS},ensure_ascii=False)+';')
+(assets/'data.js').write_text('window.DH_DATA='+json.dumps({'pages':[{'path':url(p),'title':d['title'],'deck':d['deck'],'sections':[(h,__import__('re').sub(r'\[([^\]]+)\]\([a-z0-9/-]+\)',r'\1',t)) for h,t in d['sections'] if not h.startswith('§ ')]} for p,d in P.items()],'models':MODELS},ensure_ascii=False)+';')
 # Verify all local hyperlinks point to an existing file or page.
 from html.parser import HTMLParser
 class Parser(HTMLParser):

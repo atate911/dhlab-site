@@ -15,3 +15,22 @@ Revise early jargon or repetitive deferral if readers abandon the site before cu
 ## RC2 observations
 
 Ask what first made them want to click, whether they noticed any peculiar statement that made them follow a link to check it, and whether the linked explanation was satisfying. Let the participant recall these moments without suggesting that a particular sentence is a joke. Record whether the first screen earned a voluntary first click and whether the early examples felt accessible. Do not measure success by forcing persistence.
+
+## RC14 protocol (design brief 14.3, Prime Directive)
+
+Introduce the site with as little framing as possible ("someone sent me this company's site; I'd be interested in what you make of it"). Do not ask whether the organization is genuine before or during exploration: it primes suspicion. Let the participant stop whenever they choose; the moment they stop is the result.
+
+Afterwards, ask in this order:
+1. In a sentence, what does Data Haven Labs do? What did you think it did after the first page?
+2. Did your interpretation change? What changed it?
+3. Which pages or ideas were genuinely interesting?
+4. Was there a first moment when something seemed peculiar? What was it? Did a later page make it seem more reasonable?
+5. At the moment you stopped, on 0–100 scales: how curious were you, how much did you still want to keep going, and how sure were you that the organization was real? Ask for one more estimate of the same at the first page.
+6. Did you stop because you felt you understood, or because it no longer seemed worth the effort?
+7. How much of the site do you think you had not seen?
+
+Then explain the fictional project. Note time spent and roughly how many pages were visited only if the participant tells you; do not record them secretly.
+
+The best result, per the mission objective: substantial knowledge, a confident answer to question 1 that is still wrong or partial, high curiosity and maximal uncertainty about legitimacy at the stopping point, the answer "it stopped being worth it" to question 6, and an awareness that much was left. Two failures to watch for: early disbelief (the site read as satire or AI text before curiosity developed) and early satisfaction (a settled, plausible category such as "a controls consultancy" or "an asset-records company").
+
+`rc14-editorial.md` lists the decisions to revisit depending on what testers report.

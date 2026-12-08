@@ -18,7 +18,7 @@ class Parser(HTMLParser):
   for key in ('href','src'):
    if key in a:self.links.append((tag,a[key]))
 files={('/'+str(f.relative_to(ROOT).parent).replace('.','',1) if f.parent==ROOT else '/'+str(f.relative_to(ROOT).parent)+'/'):f for f in ROOT.rglob('index.html')}
-assert len(files)==85
+assert len(files)==86  # RC14 added development/engagement
 links={}
 for path,f in list(files.items())+[('/404.html',ROOT/'404.html')]:
  p=Parser();txt=f.read_text();p.feed(txt);assert p.h1==1,(f,p.h1);assert len(p.ids)==len(set(p.ids)),f

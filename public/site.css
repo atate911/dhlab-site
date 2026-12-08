@@ -700,13 +700,9 @@ footer{background:var(--porcelain);border-top:1px solid var(--rule);padding:56px
 /* One orchestrated load moment: the photograph settles, the headline rises. */
 @media (prefers-reduced-motion:no-preference){
   .hx-hero-media img{animation:hx-settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-  .hx-hero h1 span,.hx-hero-copy p,.hx-actions{animation:hx-rise .9s cubic-bezier(.2,.7,.2,1) both}
-  .hx-hero h1 span:nth-child(2){animation-delay:.12s}
-  .hx-hero-copy p{animation-delay:.3s}
-  .hx-actions{animation-delay:.42s}
+  /* RC14: the headline, text and actions are visible from first paint; only the photograph settles. */
 }
 @keyframes hx-settle{from{transform:scale(1.08)}to{transform:none}}
-@keyframes hx-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 .hx-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,48px)}
 .hx-head h2,.hx-haven h2,.hx-end h2{font-size:var(--fs-section);line-height:1;font-stretch:var(--fx-display);font-weight:var(--fw-bold);letter-spacing:var(--tr-display)}
@@ -871,5 +867,80 @@ footer{background:var(--porcelain);border-top:1px solid var(--rule);padding:56px
   .brand{min-height:44px}
 }
 
+
+/* ---------------------------------------------------------------- RC14 */
+/* Change signature (HAVEN at a glance): three changes read at four levels */
+.kp-signature{padding:clamp(16px,2.6vw,32px)}
+.sig-wrap{overflow-x:auto}
+.sig{width:100%;border-collapse:collapse;font-size:var(--fs-small);line-height:var(--lh-ui)}
+.sig th,.sig td{padding:14px 14px 14px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.sig thead th{vertical-align:bottom;font-weight:var(--fw-semibold);font-stretch:var(--fx-title);border-bottom:2px solid var(--ink)}
+.sig small{display:block;margin-top:4px;font-size:var(--fs-micro);font-weight:var(--fw-regular);font-stretch:var(--fx-text);color:var(--slate);line-height:1.4}
+.sig tbody th{width:31%;font-weight:var(--fw-semibold);font-stretch:var(--fx-title);padding-right:24px}
+.sig tbody th small a{white-space:nowrap}
+.sig td{white-space:nowrap}
+.sig .sig-changed{font-weight:var(--fw-semibold);color:var(--ink)}
+.sig .sig-changed::before{content:"";display:inline-block;width:9px;height:9px;margin:0 9px 1px 0;border-radius:50%;background:var(--signal-deep)}
+.sig .sig-same{color:var(--steel-500)}
+.sig .sig-same::before{content:"";display:inline-block;width:9px;height:1.5px;margin:0 9px 4px 0;background:currentColor}
+.kp-signature figcaption{margin-top:18px}
+@media (max-width:720px){
+  .sig thead{display:none}
+  .sig,.sig tbody,.sig tr,.sig th,.sig td{display:block}
+  .sig tr{padding:16px 0 10px;border-bottom:1px solid var(--rule)}
+  .sig tbody th{width:auto;border:0;padding:0 0 8px}
+  .sig td{display:flex;justify-content:space-between;gap:16px;border:0;padding:5px 0;white-space:normal}
+  .sig td::before{content:attr(data-level)!important;display:block!important;width:auto!important;height:auto!important;margin:0!important;border-radius:0!important;background:none!important;color:var(--slate);font-weight:var(--fw-regular)}
+}
+/* FAQ groups */
+article > h2.faq-group{font-size:var(--fs-h2);margin:clamp(40px,5vw,60px) 0 6px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+article > h2.faq-group:first-of-type{margin-top:8px}
+article > h2.faq-group + details{border-top:0}
+/* Diagrams that open at full size */
+.fig-zoom{display:block;position:relative;cursor:zoom-in}
+.fig-open{display:inline-block;margin-left:10px;font-weight:var(--fw-medium);white-space:nowrap}
+/* Phones: get to the content sooner on cinematic heads */
+@media (max-width:600px){
+  .interior.head-cinematic .page-head{min-height:clamp(300px,50vh,420px)}
+  .interior.head-cinematic .page-head .wrap{padding-top:40px;padding-bottom:30px}
+}
+
+/* Small phones: publication links wrap; the environment matrix never exceeds the column */
+@media (max-width:400px){.publication p{flex-wrap:wrap;gap:6px 18px;white-space:normal}.kp-matrix-wrap{gap:10px 10px}.kp-grid{min-width:0}.kp-cell{min-width:0}}
+.cited-by{margin:clamp(36px,4vw,56px) 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.cited-by h2{font-size:var(--fs-body);font-weight:var(--fw-semibold);font-stretch:var(--fx-title);margin:0}
+.cited-by p{margin:4px 0 12px;color:var(--slate);font-size:var(--fs-small)}
+.cited-by ul{list-style:none;margin:0;padding:0;columns:2 240px;column-gap:32px;font-size:var(--fs-small);line-height:1.5}
+.cited-by li{break-inside:avoid;padding:3px 0}
+/* Engagement stages: a numbered sequence that stacks on phones */
+.stages{list-style:none;margin:24px 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.stages li{position:relative;padding:18px 0 18px 52px;border-bottom:1px solid var(--rule)}
+.stages .stage-n{position:absolute;left:0;top:18px;font-size:var(--fs-h2);font-weight:var(--fw-bold);font-stretch:var(--fx-display);line-height:1;color:var(--steel-500);font-variant-numeric:tabular-nums}
+.stages h3{margin:0 0 4px;font-size:var(--fs-body);font-weight:var(--fw-semibold);font-stretch:var(--fx-title)}
+.stages p{margin:0 0 10px;font-size:var(--fs-small);line-height:var(--lh-ui)}
+.stages dl{margin:0;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--fs-micro);color:var(--slate)}
+.stages dl div{display:flex;gap:6px}
+.stages dt{font-weight:var(--fw-semibold);color:var(--ink);white-space:nowrap}
+.stages dd{margin:0}
+@media (max-width:720px){.stages{grid-template-columns:1fr}}
+/* Section hubs (Technology, Applications, Development, Perspectives) */
+.hub-group{margin-top:clamp(48px,6vw,80px)!important}
+.hub-group h2{font-size:var(--fs-section);font-stretch:var(--fx-display);font-weight:var(--fw-bold);letter-spacing:var(--tr-display);line-height:1;margin:0 0 clamp(20px,2.6vw,32px);padding-top:18px;border-top:2px solid var(--ink)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px) clamp(16px,2vw,28px)}
+.hub-card{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.hub-card figure{margin:0 0 14px;aspect-ratio:16/10;overflow:hidden;background:var(--navy-900)}
+.hub-card figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hub-card figure img[src$=".svg"]{object-fit:contain;background:var(--navy-900)}
+.hub-card small{display:block;color:var(--slate);font-size:var(--fs-micro);margin-bottom:4px}
+.hub-card h3{margin:0 0 6px;font-size:var(--fs-body);font-weight:var(--fw-semibold);font-stretch:var(--fx-title);line-height:var(--lh-heading)}
+.hub-card p{margin:0;font-size:var(--fs-small);color:var(--slate);line-height:var(--lh-ui)}
+.hub-card:hover h3,.hub-card:focus-visible h3{text-decoration:underline;text-decoration-color:var(--signal-deep);text-underline-offset:3px}
+.hub-card:hover figure img{transform:scale(1.03)}
+.hub-tile{width:100%;height:100%;display:flex;align-items:flex-end;padding:16px;background:var(--navy-900);background-image:linear-gradient(var(--navy-800) 1px,transparent 1px),linear-gradient(90deg,var(--navy-800) 1px,transparent 1px);background-size:18px 18px}
+.hub-tile span{color:var(--porcelain);font-size:var(--fs-h2);font-weight:var(--fw-bold);font-stretch:var(--fx-display);letter-spacing:var(--tr-display)}
+@media (max-width:900px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.hub-grid{grid-template-columns:1fr}.hub-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}.hub-card figure{margin:0}}
+/* Ambiguous design: photograph structure aligned to the header seam at the design width (see rc14_editorial.SEAM_ALIGN) */
+@media (min-width:1000px){.seam-align .page-head .rc7-photo{overflow:hidden}.seam-align .page-head .rc7-photo img{scale:1.12;translate:0 var(--seam-dy,0)}}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.global-header,footer,aside,.skip{display:none}.page-head{background:none!important;color:#000}.page-head h1,.page-head .lead{color:#000}.interior .layout{display:block}}

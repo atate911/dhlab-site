@@ -1,7 +1,7 @@
-# Data Haven Labs — Release Candidate 13
+# Data Haven Labs — Release Candidate 14
 
 
-## Release contents (RC13 final)
+## Release contents (RC14)
 | Folder | What it is |
 |---|---|
 | `site/` | The production website. Serve it from a web server rooted at this folder (quick local test: `python3 -m http.server -d site 8000`). |
@@ -16,7 +16,7 @@
 
 **Credits:** photographs are from Unsplash, credited on /image-credits/. Fonts are under the SIL Open Font License (internal/font-licenses).
 
-A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 85 navigable pages, a custom 404 page, six technical PDF publications (35 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
+A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (34 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
 
 ## Preview now
 
@@ -188,3 +188,8 @@ Edit `source/brand/typography.py`, then run `python3 source/brand/typography.py`
 
 ## Key pages
 About, What we do and HAVEN at a glance are built from `source/rc13_keypages.py` (brief: internal/rc13-key-pages.md). Diagrams come from `source/rc13_diagrams.py` and regenerate on every build.
+
+## RC14: editorial and psychological refinement
+
+Guided by the RC13 design review, the intended-experience charts and the Prime Directive; rationale, the suspicion ladder and decisions to revisit are in `internal/rc14-editorial.md`, and the visitor-test protocol in `internal/visitor-test.md`. In short: no identity questions on the first pathways; each accessible page teaches a different engineering principle (control loops, the four levels C0–C3, an instrumentation episode, a clock), so HAVEN no longer reads as records management; a few real-principle double takes at intermediate depth (Simpson's paradox, Braess's paradox, coastline resolution), each resolved; related-page lines that say what a page answers; a new page, Working with Data Haven Labs (`development/engagement`); heritage rewritten around consequential episodes; four different family representations (RC-300 keeps the only physical render); signposting and repeated antitheses removed; "Referenced in" lists on controlled references; phone heads shorter; diagrams open at full size; homepage text visible from first paint; the 2026 PDFs set in the house typefaces (the 2020 and 2022 memoranda keep their period identity). Code: `source/rc14_editorial.py`, `source/rc14_figures.py`; PDF fonts are static instances in `source/fonts/` (SIL Open Font License).
+
