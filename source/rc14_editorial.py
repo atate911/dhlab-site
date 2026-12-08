@@ -18,7 +18,7 @@ so an upstream edit cannot silently undo this pass.
 # Ambiguous design: on three split heads the photograph's own horizontal (a facade ledge, a mortar course, the edge of
 # a 1998 monitor's screen) is aligned to the navy/white seam at the 1440px design width. Plausibly meticulous, plausibly
 # overdesigned; never broken. Values are vertical nudges as a percentage of the photo's height (scale 1.12 applied).
-NOT_FOUND_PHOTO = None   # set to a photo key to show one beside the 404 text
+NOT_FOUND_PHOTO = 'us-pigeonholes'   # an address without a record
 
 SEAM_ALIGN = {'technology/at-a-glance': '1.86%', 'applications/in-practice': '-0.10%', 'organization/history': '1.86%'}
 
@@ -266,11 +266,14 @@ ART = {
     'us-cabletray': ('plate', 2.4, 50, 35), 'us-parkingmeter': ('plate', 2.4, 50, 55), 'us-valvesign': ('plate', 3, 50, 50),
     'us-marbles': ('plate', 3, 50, 50), 'us-stamp': ('plate', 2.4, 60, 50), 'us-fieldfence': ('plate', 3, 50, 50),
     'us-powerstrip': ('plate', 2.4, 40, 25), 'us-timetable': ('plate', 2.4, 50, 45), 'us-pcb': ('plate', 2.4, 50, 50),
-    'us-tape': ('plate', 4, 50, 60), 'us-fork': ('plate', 2.4, 50, 100), 'us-worldclocks': ('plate', 3, 50, 40),
+    'us-tape': ('plate', 4, 50, 60), 'us-fork': ('plate', 2.4, 50, 100), 'us-worldclocks': ('pair', 3, 50, 40), 'us-records': ('plate', 3, 50, 45),
     'us-thermometer': ('detail', 0.6, 100, 50), 'us-noticeboard': ('plate', 2.4, 50, 50), 'us-extension': ('detail', 0.6, 50, 50),
     'us-buriedcable': ('detail', 0.6, 22, 50), 'us-keys': ('detail', 0.6, 78, 50), 'us-dish': ('plate', 2.4, 50, 40),
     'us-bell': ('detail', 0.6, 50, 55),
 }
+
+# A two-part example gets two photographs, in the order the sentence gives them.
+PAIR = {'us-worldclocks': ('us-gears', 50, 50)}   # replace every gear; carry the clock across a time zone
 
 
 def apply_rc14(P):
@@ -484,6 +487,7 @@ def apply_rc14(P):
         'perspectives/technical-completion': {'A verification example': 'us-tape'},
         'applications/distributed': {'Who maintains the common record?': 'us-noticeboard'},
         'organization/correspondence': {'Correspondence about an engagement': 'us-bell'},
+        'development/engagement': {'What we ask you to bring': 'us-records'},
         'perspectives/simplification': {'What a shorter description can do': 'us-timetable'},
     }
     P['development/maturity']['hero'] = 'us-seedlings'

@@ -103,6 +103,9 @@ PHOTOS = {
     'us-floorplan': ('A building floor plan with a drafting pencil, scale rule and tape', 'Floor plan', 'Lucas Kepner', 'lucaskphoto', 'Yn8D5B8C-eY'),
     'us-bell': ('A brass service bell on a desk', 'Service bell', 'Jonathan Cosens Photography', 'jcosens', 'ZiMY3tT7y5Q'),
     'us-organ': ('The pipes of an organ in rows of different lengths, lit against a black background', 'Organ pipes', 'Prometheus 🔥', 'iamateapot', '0iGBwkgjHFM'),
+    'us-records': ('Bundles of old paper records in folders tied with cloth tape', 'Records', 'Sear Greyson', 'seargreyson', 'K-ZsC7YdJ6Y'),
+    'us-pigeonholes': ('Black-and-white photograph of a grid of empty concrete pigeonholes', 'Pigeonholes', 'Toni Castillo', 'tonicastillo', 'foIFRLxwZIA'),
+    'us-gears': ('Loose brass and steel clock gears spread across a surface', 'Clock gears', 'Laura Ockel', 'viazavier', 'RZSrqJjhkeg'),
     'us-timetable': ('Close-up of a printed railway timetable with departure times and stations', 'Timetable', 'Julia Taubitz', 'justmejuliee', 'bZZ4RKOMVC4'),
 }
 

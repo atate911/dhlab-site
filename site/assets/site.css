@@ -980,3 +980,6 @@ article > h2.faq-group + details{border-top:0}
   .prose.has-detail > .ph-detail img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
   .prose.has-detail::after{content:none}
 }
+.ph-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 22px}
+.ph-pair span{display:block}
+@media (max-width:600px){.ph-pair img{aspect-ratio:var(--arm)}}

@@ -62,6 +62,11 @@ def art_figure(key,text=''):
  kind,ar,fx,fy=ART[key]
  n=len(re.sub(r'\]\([^)]*\)',']',text))
  if kind=='plate' and text: ar=max(ar,3.6 if n<260 else 3.0 if n<480 else ar)
+ if kind=='pair':
+  from rc14_editorial import PAIR
+  k2,fx2,fy2=PAIR[key]; im=lambda k:re.sub(r' style="[^"]*"','',_pic(k,'(max-width: 900px) 50vw, 320px'))
+  return (f'<figure class="ph ph-pair" style="--ar:{ar/2};--arm:{min(ar,2.2)/2}"><span style="--fx:{fx2}%;--fy:{fy2}%">{im(k2)}</span>'
+          f'<span style="--fx:{fx}%;--fy:{fy}%">{im(key)}</span></figure>')
  img=re.sub(r' style="[^"]*"','',_pic(key,'(max-width: 900px) 100vw, 640px' if kind=='plate' else '(max-width: 600px) 42vw, 260px'))
  return f'<figure class="ph ph-{kind}" style="--ar:{ar};--arm:{min(ar,2.2)};--fx:{fx}%;--fy:{fy}%">{img}</figure>'
 CITED={}

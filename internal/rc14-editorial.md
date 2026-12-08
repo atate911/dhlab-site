@@ -358,3 +358,12 @@ page, whose first paragraph is "carry the same clock across a time zone and it i
   - On phones it floats beside the sentence with the text running round it.
 
 Prose always keeps its full measure. The image credits now list only photographs the built pages show.
+
+**Second hour of images, under the same rule.** Nine searches; only three photographs passed:
+- **Pair:** loose clock gears with the world clocks for the HAVEN opening, in the order the sentence gives them
+  ("replace every gear", then "carry the same clock across a time zone").
+- **Engagement:** tied, worn record folders for "Drawings and records as they are, not as they should be".
+- **404:** a grid of empty pigeonholes beside "The requested address does not correspond to an available record".
+
+**Rejected on sight**, because the passage names none of them: a facade retention, a windsock, an adjustable wrench
+("adaptability"), nesting dolls ("levels"), a concrete foundation and a survey benchmark.
