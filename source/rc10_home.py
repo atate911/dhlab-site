@@ -1,4 +1,4 @@
-"""Public-facing corporate homepage (RC13 redesign).
+"""Public-facing corporate homepage (RC13 redesign; RC14: no identity question above the fold, control-systems example).
 
 A full-bleed photographic hero, a facts band, three image-led areas of work, the HAVEN
 architecture and interactive example on navy, a heritage band and the technical library.
@@ -46,8 +46,8 @@ def render_home(cards, link, updates, escape, re):
 </div>
 <div class="hx-feature"><div class="wrap hx-feature-grid">
  <a href="/resources/architecture-reference/"><span>Technical update</span><strong>HAVEN General Architecture Overview, revision 4.2</strong><small>November 2026</small></a>
- <a href="/perspectives/redundancy/"><span>Perspectives</span><strong>When two are less reliable than one</strong><small>Reliability engineering</small></a>
- <a href="/resources/faq/"><span>Frequently referenced</span><strong>What does Data Haven Labs actually develop?</strong><small>Answers to common questions</small></a>
+ <a href="/applications/in-practice/"><span>In practice</span><strong>A better sensor, and a valve that would not settle</strong><small>Instrumentation and control</small></a>
+ <a href="/development/engagement/"><span>Working with us</span><strong>How an engagement runs, from first conversation to handover</strong><small>Engagement process</small></a>
 </div></div>
 </section>
 
@@ -80,20 +80,20 @@ def render_home(cards, link, updates, escape, re):
    <div>
     <h2 id="hx-haven-title">HAVEN, generation 04</h2>
     <p class="hx-lede">A common foundation for different applications.</p>
-    <p>When someone moves house, their address changes and they stay the same person. Engineering has the same problem at scale: a relationship can outlive the way it was recorded. HAVEN keeps the two apart, across five layers and four reference families.</p>
+    <p>Tune a building’s climate control to respond faster and, past a certain point, the rooms get less comfortable: the heating overshoots, the cooling corrects, and the temperature swings. Every component is doing what it was told. The problem lives in how the components depend on one another, and that is where HAVEN starts, across five layers and four reference families.</p>
     <ul class="hx-links">
      <li><a href="/technology/haven/">Architecture and layers</a></li>
      <li><a href="/technology/configurations/">Reference configurations</a></li>
      <li><a href="/technology/configurations/compare/">Compare the four families</a></li>
     </ul>
    </div>
-   <figure class="hx-diagram"><img src="/assets/haven-architecture.svg" alt="Five-layer generalized HAVEN architecture" width="900" height="660" loading="lazy"><figcaption>Generalized architectural model, generation 04</figcaption></figure>
+   <figure class="hx-diagram"><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="Five-layer generalized HAVEN architecture" width="900" height="660" loading="lazy"></a><figcaption><span>Generalized architectural model, generation 04 <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>
   </div>
   <div class="hx-demo">
    <div>
     <h3>What changes when a connection is lost?</h3>
     <p>Twenty-four elements, one critical link. Cut it and the network splits in two. Then reroute, and bring it back together without adding a single element.</p>
-    <a class="hx-link" href="/applications/in-practice/">HAVEN in practice</a>
+    <a class="hx-link" href="/technology/haven/ric/">How the architecture treats a connection</a>
    </div>
    {demo}
   </div>
@@ -126,7 +126,7 @@ def render_home(cards, link, updates, escape, re):
 <section class="hx-end" aria-labelledby="hx-end-title">
  <div class="wrap">
   <h2 id="hx-end-title">Not sure where to begin?</h2>
-  <p>Answer two questions about your environment and see which reference family fits.</p>
+  <p>Two questions place your environment. A third, about what has to survive a change, checks which reference family fits.</p>
   <div class="hx-actions"><a class="hx-button" href="/technology/configurations/assess/">Assess your environment</a><a class="hx-link" href="/resources/">Technical resources</a></div>
  </div>
 </section>'''

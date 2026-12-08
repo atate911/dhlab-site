@@ -8,14 +8,25 @@ from reportlab.graphics.shapes import Drawing, Rect, String, Line
 from reportlab.lib.enums import TA_LEFT
 from xml.sax.saxutils import escape
 ROOT=Path(__file__).resolve().parents[1]
-NAVY=colors.HexColor('#14212B'); STEEL=colors.HexColor('#526F80'); GREEN=colors.HexColor('#B6D47B')
+NAVY=colors.HexColor('#101c25'); STEEL=colors.HexColor('#526F80'); GREEN=colors.HexColor('#B6D47B')
+# RC14: current publications use the house typefaces (static instances of Archivo cut from the web fonts, see
+# source/fonts). Helvetica remains the fallback if the instances are missing.
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont as _TTF
+_F=Path(__file__).resolve().parent/'fonts'
+try:
+ for _n in ('Archivo-Regular','Archivo-Medium','Archivo-Title','Archivo-Display'): pdfmetrics.registerFont(_TTF(_n,str(_F/f'{_n}.ttf')))
+ pdfmetrics.registerFontFamily('Archivo',normal='Archivo-Regular',bold='Archivo-Medium',italic='Archivo-Regular',boldItalic='Archivo-Medium')
+ F_BODY,F_MED,F_TITLE,F_DISPLAY='Archivo-Regular','Archivo-Medium','Archivo-Title','Archivo-Display'
+except Exception:
+ F_BODY,F_MED,F_TITLE,F_DISPLAY='Helvetica','Helvetica','Helvetica-Bold','Helvetica-Bold'
 DOCS=[('AR-001','HAVEN: General Architecture Overview','4.2','04 November 2026','resources/architecture-reference',['technology/haven','technology/haven/substrate','technology/haven/ric','technology/haven/scl','technology/haven/arl','technology/interoperability','technology/configurations','development/validation','technology/roadmap']),('RC-002','Generalized Reference Configuration','3.0','04 November 2026','resources/configuration-reference',['technology/configurations','technology/configurations/rc-100','technology/configurations/rc-200','technology/configurations/rc-300','technology/configurations/rc-400','applications/environments']),('MD-017','Continuity Assessment Methodology','2.1','17 August 2026','resources/continuity-methodology',['technology/haven/scl','development/validation','development/configuration']),('MD-025','Realization Maturity Classification','2.0','17 August 2026','development/maturity',['development/maturity','development/methodology','development/integration']),('IM-019','Reconciliation of Preliminary and Subsequent Frameworks','2.0','18 November 2020','resources/archive/im-019',['resources/archive/im-019']),('IM-027','Retrospective Classification of Unclassified Material','1.1','7 April 2022','resources/archive/im-027',['resources/archive/im-027'])]
 S=getSampleStyleSheet()
-S.add(ParagraphStyle(name='DocTitle',fontName='Helvetica-Bold',fontSize=32,leading=37,textColor=NAVY,spaceAfter=18))
-S.add(ParagraphStyle(name='Kicker',fontName='Helvetica',fontSize=9,leading=13,textColor=STEEL,spaceAfter=12))
-S.add(ParagraphStyle(name='SectionTitle',fontName='Helvetica-Bold',fontSize=19,leading=24,textColor=NAVY,spaceAfter=14))
-S['BodyText'].fontSize=11; S['BodyText'].leading=16; S['BodyText'].spaceAfter=12
-S['Heading2'].textColor=STEEL; S['Heading2'].spaceBefore=12
+S.add(ParagraphStyle(name='DocTitle',fontName=F_DISPLAY,fontSize=38,leading=40,textColor=NAVY,spaceAfter=18))
+S.add(ParagraphStyle(name='Kicker',fontName=F_MED,fontSize=8.5,leading=13,textColor=STEEL,spaceAfter=12))
+S.add(ParagraphStyle(name='SectionTitle',fontName=F_TITLE,fontSize=21,leading=25,textColor=NAVY,spaceAfter=14))
+S['Normal'].fontName=F_BODY; S['BodyText'].fontName=F_BODY; S['BodyText'].fontSize=10.5; S['BodyText'].leading=16; S['BodyText'].spaceAfter=12
+S['Heading2'].fontName=F_TITLE; S['Heading2'].fontSize=13; S['Heading2'].leading=17; S['Heading2'].textColor=STEEL; S['Heading2'].spaceBefore=12
 
 def para(t,style='BodyText'):
  # Convert authored web cross-references into linked PDF text; never expose source markup.
@@ -33,7 +44,7 @@ def grid(rows,widths):
 def figure():
  d=Drawing(460,220)
  for i,(code,name) in enumerate([('AE','Application environment'),('ARL','Adaptive Realization Layer'),('SCL','Systems Continuity Layer'),('RIC','Relational Integration Core'),('FS','Foundational substrate')]):
-  y=180-i*40; d.add(Rect(15,y,430,28,fillColor=colors.HexColor('#e8eef0') if i!=2 else GREEN,strokeColor=STEEL,strokeWidth=.6)); d.add(String(26,y+10,code,fontName='Helvetica-Bold',fontSize=10,fillColor=NAVY)); d.add(String(93,y+10,name,fontSize=10,fillColor=NAVY));
+  y=180-i*40; d.add(Rect(15,y,430,28,fillColor=colors.HexColor('#e8eef0') if i!=2 else GREEN,strokeColor=STEEL,strokeWidth=.6)); d.add(String(26,y+10,code,fontName=F_TITLE,fontSize=10,fillColor=NAVY)); d.add(String(93,y+10,name,fontName=F_BODY,fontSize=10,fillColor=NAVY));
   if i<4: d.add(Line(230,y,230,y-12,strokeColor=STEEL))
  return d
 
@@ -74,6 +85,6 @@ def generate():
    if other!=code: story.append(Paragraph(f'<link href="https://www.dhlab.us/{op}/" color="#526F80">DHLAB-{other} — {escape(ot)}</link>',S['BodyText']))
   story += [para('Revision record','Heading2'),grid([['Revision','Date','Disposition'],[rev,date,'Current reference']],[75,145,240]),para('End of document','Kicker')]
   def frame(c,d):
-   c.setFillColor(NAVY); c.rect(0,762,612,30,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont('Helvetica',8); c.drawString(72,773,'DATA HAVEN LABS'); c.drawRightString(540,773,ident+' / REV '+rev); c.setStrokeColor(STEEL); c.line(72,49,540,49); c.setFillColor(STEEL); c.drawString(72,34,'Technical reference  /  dhlab.us'); c.drawRightString(540,34,str(d.page))
+   c.setFillColor(NAVY); c.rect(0,762,612,30,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont(F_MED,8); c.drawString(72,773,'DATA HAVEN LABS'); c.drawRightString(540,773,ident+' / REV '+rev); c.setStrokeColor(STEEL); c.line(72,49,540,49); c.setFillColor(STEEL); c.setFont(F_BODY,8); c.drawString(72,34,'Technical reference  /  www.dhlab.us'); c.drawRightString(540,34,str(d.page))
   SimpleDocTemplate(str(dest/(ident+'.pdf')),pagesize=(612,792),leftMargin=72,rightMargin=72,topMargin=52,bottomMargin=64,title=title,author='Data Haven Labs').build(story,onFirstPage=frame,onLaterPages=frame)
 if __name__=='__main__': generate()

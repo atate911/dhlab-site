@@ -22,7 +22,7 @@ PHOTOS = {
     'us-jacksonville': ('The Jacksonville skyline at night, reflected in the St. Johns River', 'St. Johns River, Jacksonville', 'Richard Sagredo', 'sagredophotography', 'Oc6qoX6zMUY'),
     'us-portland': ('Portland from the hills, with Mount Hood on the horizon', 'Portland, with Mount Hood', 'Trang Nguyen', 'trangpdx', 'w1X8gY5dcH4'),
     'us-vintage': ('A beige CRT monitor on a desktop computer', 'Early desktop computer', 'Niklas König', 'nottwentyseven', 'CkvEbt2U-70'),
-    'us-drafting': ('Drafting table with rolled drawings and instruments', 'Drafting table', 'Gallen-Kallelan Museo', 'gallenkallelan', 'KFRS0B2q05I'),
+    'us-drafting': ('Drafting table with rolled drawings and instruments', 'Drafting table', 'Gallen-Kallelan Museon', 'gallenkallelan', 'KFRS0B2q05I'),
     'us-circuit': ('Close-up of a dark blue printed circuit board', 'Printed circuit board', 'Vishnu Mohanan', 'vishnumaiea', 'pfR18JNEMv8'),
     'us-railyard': ('Aerial view of a rail yard with parallel tracks and trains', 'Rail yard', 'Raymond Kotewicz', 'raymondkotewicz', 'ixT3EbEidyg'),
     'us-oscilloscope': ('Time-base controls on an analogue oscilloscope', 'Oscilloscope time-base controls', 'Bonnie Kittle', 'bonniekdesign', 'RhMA1Oh-r_g'),
@@ -32,7 +32,7 @@ PHOTOS = {
     'us-cabinets': ('Rows of labelled filing cabinet drawers', 'Card index cabinets', 'MIKE STOLL', 'bmpskier', 'wKfAiJTgyK8'),
     'us-warehouse': ('Long aisle of labelled storage shelving', 'Inventory storage', 'Lance Chang', 'carmendis', 'h3pVxOIpnzk'),
     'us-stacks': ('Wooden library stacks of old bound volumes', 'Library stacks', 'Annie Spratt', 'anniespratt', 'GWCvnsMtiBg'),
-    'us-patchpanel': ('Numbered network patch panel with blue and grey cables', 'Network patch panel', 'Jordan Harrison', 'jouwdan', '40XgDxBfYXM'),
+    'us-patchpanel': ('Numbered network patch panel with blue and gray cables', 'Network patch panel', 'Jordan Harrison', 'jouwdan', '40XgDxBfYXM'),
     'us-gearwheel': ('Large cast-iron gear wheel against a weathered metal plate', 'Gear wheel', 'Wilhelm Gunkel', 'wilhelmgunkel', 'PI40qW0MhgA'),
     'us-topomap': ('Topographic map with contour lines and spot heights', 'Topographic map', 'Etienne Girardet', 'etiennegirardet', 'PtpRmtsh6A0'),
     'us-citymodel': ('White architectural model of a city and harbour', 'Architectural city model', 'Karori Production', 'tomonogi', '9hD0NVqY3g0'),
@@ -59,13 +59,54 @@ PHOTOS = {
     'us-drafthands': ('Hands drafting on a drawing beside a scale rule and a rolled plan', 'Drafting', 'Daniel McCullough', 'd_mccullough', '-FPFq_trr2Y'),
     'us-controlroom': ('Black-and-white photograph of a control console beneath two wall-mounted network maps', 'Control room', 'Debbie Whittam', 'nopenotpam', 'tDc7zZ93cr8'),
     'us-oregonmap': ('Nineteenth-century engraved map of Oregon showing rivers and topography', 'Map of Oregon', 'The New York Public Library', 'nypl', 'IXdPXX9h6GI'),
-    'us-level': ('A spirit level vial with its bubble centred', 'Spirit level', 'Spencer Liao', 'spencerliao', 'WTmLL-sBZEs'),
+    'us-level': ('A spirit level vial with its bubble centered', 'Spirit level', 'Spencer Liao', 'spencerliao', 'WTmLL-sBZEs'),
     'us-coupling': ('Coupling and safety chain between two railway cars', 'Railway coupling', 'Tim Johnson', 'mangofantasy', 'MlpVwIvHyGM'),
     'us-twinstacks': ('Two identical smokestacks rising above an industrial building', 'Twin smokestacks', 'Pavel Egorov', 'pavel3g', 'eizO0Ly2wlg'),
     'us-rotunda': ('Black-and-white photograph of a vast curved concrete passage with two small figures', 'Curved passage', 'Lute', 'milestogobeforeisleep', 'CZH-Crxa_E4'),
     'us-facade': ('Curved facade of a building in horizontal bands of glass and louvres', 'Banded facade', 'Lysander Yuen', 'lysanderyuen', 's-MjjcDpr-k'),
     'us-braided': ('Aerial view of glacial river channels dividing and rejoining across a plain', 'Braided river', 'Danny Rienecker', 'danny_rienecker', 'LSauIsrXas8'),
     'us-typecase': ('Metal printing type sorted in a wooden type case', 'Type case', 'Kristian Strand', 'kristianstrand', 'p8gzCnZf39k'),
+    'us-gauge': ('A round pressure gauge on a steel stem in front of a brick wall', 'Pressure gauge', 'Jan Huber', 'jan_huber', 'OjxQKRzsocg'),
+    'us-table': ('Three coffee cups and a sketchbook on a wooden table by a window', 'Meeting table', 'Melody Zimmerman', 'prairiepilgrim', 'gjW47r1K63Y'),
+    'us-traffic': ('Aerial view of a multi-lane road dense with traffic', 'Traffic', 'Erik Mclean', 'introspectivedsgn', 'IdPFnJuWcoY'),
+    'us-notebook': ('Open notebook with pages of handwritten notes', 'Notebook', 'Gabriela', 'gabigi', 'mPmips2hYd0'),
+    'us-cranehall': ('Empty industrial hall with yellow overhead cranes', 'Crane hall', 'Peter Herrmann', 'tama66', 'uqRk_ik5_uY'),
+    'us-rails': ('Close-up of a railway rail on concrete sleepers', 'Rails', 'Jaymon S', 'etchsnaps', 'hG7RZlzlJ4c'),
+    'us-cardfile': ('Open drawer of a filing cabinet packed with index cards', 'Card file', 'Maksym Kaharlytskyi', 'qwitka', 'Q9y3LRuuxmg'),
+    'us-papermap': ('Paper road map spread across a car dashboard, the road blurred beyond', 'Paper map', 'Katie Drazdauskaite', 'kotrad', 'xKFVBD4UAQA'),
+    'us-switchboard': ('Vintage telephone switchboard with rows of jacks and a rotary dial', 'Switchboard', 'Enfeng Tsao', '5idereal', 'gYNoRcDtYHo'),
+    'us-cabletray': ('Black-and-white view of perforated cable trays curving across a ceiling', 'Cable trays', 'Max Harlynking', 'harlynkingm', 'Muh7FRE7at4'),
+    'us-parkingmeter': ('Close-up of a parking meter dial showing a two-hour limit and time expired', 'Parking meter', 'Chelaxy Designs', 'chelaxydp', 'pCmY9RKhXP0'),
+    'us-thermometer': ('Thermometer with Celsius and Fahrenheit scales against a blurred garden', 'Thermometer', 'Jarosław Kwoczała', 'sumekler', 'ynwGXMkpYcY'),
+    'us-coastline': ('Aerial view of a jagged rocky coastline meeting the sea', 'Coastline', 'Red Zeppelin', 'redzeppelin', 'E7p8s1gknio'),
+    'us-valvesign': ('A red and white sign reading CONTROL VALVE on a textured wall', 'Control valve sign', 'Giorgio Trovato', 'giorgiotrovato', 'inD8o5kYzMY'),
+    'us-boardroom': ('Long boardroom table and chairs in a panelled library', 'Boardroom', 'Fatih Beki', 'mfbeki', '8yCw47vChI0'),
+    'us-containers': ('Shipping containers stacked in rows, seen from directly above', 'Containers', 'Andreas Felske', 'andreasfelske', 'bJyJlh2qQb4'),
+    'us-pcb': ('Close-up of a green circuit board with resistors and capacitors', 'Circuit board', 'Ludovico Ceroseis', 'ludovico_06', 'MTeJ2G7ZoTM'),
+    'us-seedlings': ('Seedlings at different stages in a cell tray', 'Seedlings', 'Markus Spiske', 'markusspiske', 'vrbZVyX2k4I'),
+    'us-dial': ('Close-up of the finger holes of an old rotary telephone dial', 'Rotary dial', 'Peyton Clough', 'sugargirl333', 'iHqUw-NSdnw'),
+    'us-powerstrip': ('A power strip with every socket free, its cable coiled beside it', 'Power strip', 'David Thielen', 'david_thielen', 'Nw8bwn1Kd6o'),
+    'us-dish': ('Black-and-white photograph of a lattice radio dish from below', 'Radio dish', 'Tim van der Kuip', 'timmykp', 'sE95ZRwJo5U'),
+    'us-stamp': ('A wooden rubber stamp resting on an open printed document', 'Rubber stamp', 'Markus Spiske', 'markusspiske', '7PMGUqYQpYc'),
+    'us-marbles': ('A dense mix of colored glass marbles seen from above', 'Marbles', 'Alexander Schimmeck', 'alschim', '1D9iXuOi_2s'),
+    'us-keys': ('A ring of old keys hanging from a nail on a wooden wall', 'Keys', 'Silas Köhler', 'silas_crioco', 'C1P4wHhQbjM'),
+    'us-crossing': ('Tram rails crossing one another in a cobbled street', 'Rail crossing', 'Natalia Y.', 'foxfox', 'f6j5Dol1H_I'),
+    'us-fieldfence': ('Aerial view of two fields divided by a line of trees and a fence', 'Field boundary', 'Bernd Dittrich', 'hdbernd', 'ZyOF2IP2BwY'),
+    'us-magnifier': ('The edge of a magnifying glass over an old printed street map', 'Magnifier on map', 'Jakob Braun', 'jakobustrop', '-nAbnTIuy2E'),
+    'us-extension': ('An old brick building with a glass box cantilevered from its side', 'Glass extension', 'fabio menduni', 'fabiogsr', 'cgGcw-MT8_U'),
+    'us-fork': ('Aerial view of a road dividing into two in a forest', 'Road fork', 'Cody Moore', 'cody7brandon', 'UY_U5tXFbFU'),
+    'us-buriedcable': ('A yellow warning label on a gray post: caution, buried cable', 'Buried cable sign', 'Samuel Girven', 'sgir_v', 'Fmb3v-fwNe0'),
+    'us-worldclocks': ('A row of wall clocks set to different time zones above city name plates', 'World clocks', 'Vince Veras', 'vinceveras', 'G1lR5-cMdAQ'),
+    'us-wiring': ('Tangled wires and junction boxes on an orange wall', 'Wiring', 'Elimende Inagella', 'elimendeinagella', 'Yrc4lmlOzPY'),
+    'us-tape': ('Macro photograph of a measuring tape at the five-unit mark', 'Measuring tape', 'Anne Nygård', 'polarmermaid', 'FTc0e1zLwzU'),
+    'us-noticeboard': ('An empty glass-fronted noticeboard on a painted block wall', 'Noticeboard', 'Beau Carpenter', 'btcarpenter', '8turhACJu4Y'),
+    'us-floorplan': ('A building floor plan with a drafting pencil, scale rule and tape', 'Floor plan', 'Lucas Kepner', 'lucaskphoto', 'Yn8D5B8C-eY'),
+    'us-bell': ('A brass service bell on a desk', 'Service bell', 'Jonathan Cosens Photography', 'jcosens', 'ZiMY3tT7y5Q'),
+    'us-organ': ('The pipes of an organ in rows of different lengths, lit against a black background', 'Organ pipes', 'Prometheus 🔥', 'iamateapot', '0iGBwkgjHFM'),
+    'us-records': ('Bundles of old paper records in folders tied with cloth tape', 'Records', 'Sear Greyson', 'seargreyson', 'K-ZsC7YdJ6Y'),
+    'us-pigeonholes': ('Black-and-white photograph of a grid of empty concrete pigeonholes', 'Pigeonholes', 'Toni Castillo', 'tonicastillo', 'foIFRLxwZIA'),
+    'us-gears': ('Loose brass and steel clock gears spread across a surface', 'Clock gears', 'Laura Ockel', 'viazavier', 'RZSrqJjhkeg'),
+    'us-timetable': ('Close-up of a printed railway timetable with departure times and stations', 'Timetable', 'Julia Taubitz', 'justmejuliee', 'bZZ4RKOMVC4'),
 }
 
 # The generated images these replace, wherever earlier passes placed them.
@@ -129,10 +170,10 @@ INTERLUDES = {
 }
 
 # Focal points (CSS object-position) so 4:3 page heads, 21:9 phone banners and 4:5 homepage
-# panels all keep the subject in frame. Photos not listed are centred.
+# panels all keep the subject in frame. Photos not listed are centered.
 FOCUS = {
     'us-weights': '50% 72%', 'us-gearwheel': '50% 72%', 'us-xjoint': '50% 22%',
-    'us-oscilloscope': '62% 50%', 'us-pylons': '38% 50%',
+    'us-oscilloscope': '62% 50%', 'us-pylons': '38% 50%', 'us-gauge': '29% 40%', 'us-thermometer': '70% 50%',
     'us-switch': '32% 60%', 'us-calculations': '42% 42%',
     'us-cranes': '45% 50%', 'us-drafting': '45% 55%',
 }
@@ -171,7 +212,8 @@ def apply_rc12(P):
     P['image-credits'] = dict(
         title='Image credits',
         deck='Sources for photographs used on this website.',
-        sections=[('Photographs', 'Photographs are reproduced from Unsplash under the Unsplash License and have been cropped and resized for this website.'),
+        sections=[('Photographs', 'Photographs are reproduced from Unsplash under the Unsplash License and have been cropped, resized and toned for this website. '
+                                 'Each illustrates the passage it accompanies. It is not a photograph of Data Haven Labs, its premises or its work unless its caption says so.'),
                   ('Diagrams and illustrations', 'Architectural diagrams, configuration schematics and reference-family visualizations are produced by Data Haven Labs.')],
         links=[])
 
@@ -198,6 +240,8 @@ def credits_html():
     ext = ' <span aria-hidden="true">↗</span>'
     rows = []
     for k, (alt, cap, name, user, pid) in PHOTOS.items():
+        if _used and k not in _used:
+            continue   # credit only the photographs the built pages show
         who = f'<a href="https://unsplash.com/@{e(user)}{UTM}">{e(name)}{ext}</a>' if user else e(name)
         rows.append(f'<tr><td>{e(cap)}</td><td>Photo by {who} on <a href="https://unsplash.com/{UTM}">Unsplash{ext}</a> '
                     f'(<a href="https://unsplash.com/photos/{e(pid)}{UTM}">original{ext}</a>)</td>'
