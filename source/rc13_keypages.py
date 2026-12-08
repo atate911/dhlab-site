@@ -201,7 +201,7 @@ def capabilities():
         f'<section class="kp-matrix">{heading("Where the work applies", "Two kinds of change, four kinds of environment. Each suggests where to start.", ("Operational environments", "applications/environments"))}'
         f'<div class="kp-matrix-wrap"><div class="kp-axis-y"><span>Contextual variability</span><em>Limited → Extended</em></div>'
         f'<div class="kp-grid">{cells}</div><div class="kp-axis-x"><span>Structural variability</span><em>Limited → Extended</em></div></div>'
-        f'<p class="kp-note">Not sure which describes yours? Some environments can’t be placed yet, and the <a href="/technology/configurations/assess/">assessment</a> keeps that uncertainty on record rather than guessing.</p></section>',
+        f'<p class="kp-note">Not sure which describes yours? Some environments can’t be placed yet, and the <a href="/technology/configurations/assess/">assessment</a> returns that as a result rather than guessing.</p></section>',
         f'<section class="kp-programme">{heading("How a program of work unfolds", "Four stages of the work itself, each with its own record.", ("How an engagement runs", "development/engagement"))}{steps(PROGRAMME, "Programme stages")}</section>',
         f'<section class="kp-feature"><a href="/applications/in-practice/"><figure>{_pic("us-gauge")}</figure><div><span>In practice</span><h2>A better sensor, and a valve that would not settle.</h2>'
         f'<p>A pumping station fitted a more accurate pressure transmitter. It passed every test it was given. Within a week the control valve it fed was moving almost continuously, and nothing was broken.</p><b>Follow the investigation</b></div></a></section>',

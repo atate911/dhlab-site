@@ -209,7 +209,8 @@ def apply_rc12(P):
     P['image-credits'] = dict(
         title='Image credits',
         deck='Sources for photographs used on this website.',
-        sections=[('Photographs', 'Photographs are reproduced from Unsplash under the Unsplash License and have been cropped and resized for this website.'),
+        sections=[('Photographs', 'Photographs are reproduced from Unsplash under the Unsplash License and have been cropped, resized and toned for this website. '
+                                 'Each illustrates the passage it accompanies. It is not a photograph of Data Haven Labs, its premises or its work unless its caption says so.'),
                   ('Diagrams and illustrations', 'Architectural diagrams, configuration schematics and reference-family visualizations are produced by Data Haven Labs.')],
         links=[])
 

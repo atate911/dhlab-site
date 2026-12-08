@@ -287,3 +287,42 @@ in the house grade (heritage tone for the rotary dial on the heritage page; duot
 Pages with section photos use the alternating photo-beside-text layout, so short passages are not dwarfed. Rejected
 in review: a meter and a tag carrying manufacturer or attraction branding, ledgers with legible personal names, and
 a container photo with shipping-line logos. Every credit is checked against the download records.
+
+## Overnight iteration (8 December)
+
+A fresh read of the visitor path, then small changes where a page was thin or a promise was not kept.
+
+- **Our story** had two short sections, and the FAQ answer on "The Lab and The Labs" linked to it without the page
+  mentioning either name. It now ends with a milestones list, 1998 to 2026:
+  - 1998 records the singular name; 2008 records that the organization "takes its current name".
+  - 2017 is named for the continuity question. It is deliberately not the "2017 review" that methodology presupposes:
+    the year rings a bell and the entry does not resolve it.
+  - 2022, "Unclassified records classified", is a records event listed as a company milestone (DHLAB-IM-027). A mild
+    double take at depth 2, resolved one click away, with the recursion itself at depth 3.
+  - The historical terminology supplement now says the milestones, like the heritage page, use the current sense of
+    "HAVEN" throughout, so a visitor who reaches it late learns the timeline they read was written retrospectively.
+- **On the simplification of technical descriptions**, the only essay without numbers, gains "The 2021 briefing
+  summary": a one-page summary that needed two pages of conditions, "still a quarter of the original and, by the
+  position below, the correct length". It is signed by the Office of Institutional Coordination.
+- **Pedantic over-explanation**, three more instances, each formally correct:
+  - Search: "A page that does not contain a term is not returned for it." The empty state itself stays plainly helpful.
+  - Site index: "The index is compiled from the pages themselves, so it is as current as they are."
+  - Image credits: each photograph "is not a photograph of Data Haven Labs, its premises or its work unless its caption
+    says so". This is also the honest statement the photo rules require; no caption says so.
+- **Spelling** is now consistently US English in visible copy (behavior, program, colored, gray), as befits an
+  organization founded in Florida. Mixed spelling read as carelessness rather than as a device.
+- **The assessment** (the homepage's closing call to action, so depth 1) asked in jargon and contradicted the canon:
+  "Undetermined" returned RC-400 with "E1 — Characterized", while the environments page promises the assessment "keeps
+  the uncertainty on record and doesn't guess". Now:
+  - each input is a plain question with the controlled term beneath it ("Will the arrangement itself change?" /
+    structural variability), and the continuity options use the four levels from HAVEN at a glance;
+  - an ordinary result names the environment in words (Steady, Growing, Shifting, Moving) and the family by name;
+  - "Not yet known" returns **OE-X / No family selected**, E0, "That is a result, and it is kept on record ... and the
+    absence of a selection is not RC-000." The RC-000 record itself says not to assign it merely because nothing has
+    been assigned, so the line is canon; it is also a presupposed negation, reached only by visitors who chose "not yet
+    known", and the record it names sits at depth 3.
+- **Compare configurations** now shows the two selected families' reference figures above the parameter table. The
+  default pair puts the RC-200 boundary diagram beside the RC-300 render of a metal enclosure: a drawing of
+  relationships next to what looks like hardware, which is the FAQ's "Is HAVEN hardware or software?" asked visually.
+- The pages that send visitors to the assessment no longer say it "keeps the uncertainty on record": the page stores
+  nothing, and the sentence could be read as if it did. It "returns it as a result rather than guessing".

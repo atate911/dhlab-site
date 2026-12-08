@@ -148,7 +148,10 @@ for path,d in P.items():
   m=next(m for m in MODELS if path.endswith(m[0])); body+=f'<div class="spec-sheet"><figure><a class="fig-zoom" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">{family_img(m[0],lazy=False)}</a><figcaption><span>{e(family_caption(m[0]))} <a class="fig-open" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Parameter','Designation'],zip(['Architecture','Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'],['HAVEN / Gen 04',*m[2:]]))+'</div>'
  if 'variants' in d:
   body+= '<h2>Variant schedule</h2>'+table(['Designation','Reference','Environment','Substrate','Continuity','Pathway','Boundary'],[['RC-'+r[0],*r[1:]] for r in d['variants']])+'<div class="variant-links">'+''.join(link('technology/configurations/variant-'+r[0],'RC-'+r[0]+' specification') for r in d['variants'])+'</div>'
- if path=='technology/configurations/compare': body+='<div id="compare" class="utility"><noscript>Enable JavaScript to compare reference families.</noscript></div>'
+ if path=='technology/configurations/compare':
+  from rc14_figures import FAMILY as _FAM
+  _figs=json.dumps({k:['/assets/'+v[0],v[1],v[2]] for k,v in _FAM.items()})
+  body+=f'<div id="compare" class="utility" data-figs="{e(_figs)}"><noscript>Enable JavaScript to compare reference families.</noscript></div>'
  if path=='technology/configurations/assess': body+='<div id="assess" class="utility"><noscript>Enable JavaScript to assess applicability.</noscript></div>'
  if path=='development/maturity': body+='<div id="maturity" class="utility"><noscript>Enable JavaScript to explore maturity designations.</noscript></div>'
  if path=='applications/environments': body+=table(['Class','Structural variability','Contextual variability'],[['OE-A','Limited','Limited'],['OE-B','Extended','Limited'],['OE-C','Limited','Extended'],['OE-D','Extended','Extended'],['OE-X','Context-dependent','Context-dependent']])

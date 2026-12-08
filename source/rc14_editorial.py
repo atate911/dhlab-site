@@ -495,6 +495,11 @@ def apply_rc14(P):
     i = next(k for k, (h, _) in enumerate(faq) if h == 'Are all frequently referenced topics represented here?')
     faq.insert(i, ('Is a copy of a reference also a reference?', 'A copy of a reference is a reference to the extent that it is identical to it. Where a copy and the reference differ, the reference applies, including where the copy is more recent. Printed copies are uncontrolled from the moment they are printed.'))
 
+    # ================================================================ assessment: the OE-X outcome, and no repeated disclaimer
+    sub(P, 'technology/configurations/assess', 'It does not establish suitability.',
+        'It does not establish suitability. If either answer is not yet known, the result is OE-X and no family is selected.')
+    sub(P, 'technology/configurations/assess', 'The result identifies a reference family for the choices entered, not an operating recommendation. ', '')
+
     # ================================================================ simplification: the numbers shown (the hub promises them)
     # Sincere arithmetic whose result is mildly absurd: the summary grows to three pages and is, by the position, correct.
     add(P, 'perspectives/simplification', 'The 2021 briefing summary',
