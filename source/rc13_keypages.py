@@ -39,13 +39,20 @@ def intro(statement, body, links):
             f'<div class="kp-intro-body">{"".join(f"<p>{_l(b)}</p>" for b in body)}<ul class="kp-links">{ls}</ul></div></section>')
 
 
-def figures():
-    items = [('Founded', '1998', 'A small team in Melbourne, Florida, and the early web.'),
-             ('Cities', '5', 'Melbourne, Boston, Little Rock, Jacksonville and Portland.'),
-             ('Disciplines', '8', 'Aviation, healthcare, transportation, imaging and more.'),
-             ('HAVEN', 'Gen 04', 'Our current architecture, with four reference families.')]
+def figures(items=None, cls=''):
+    items = items or [('Founded', '1998', 'A small team in Melbourne, Florida, and the early web.'),
+                      ('Cities', '5', 'Melbourne, Boston, Little Rock, Jacksonville and Portland.'),
+                      ('Disciplines', '8', 'Aviation, healthcare, transportation, imaging and more.'),
+                      ('HAVEN', 'Gen 04', 'Our current architecture, with four reference families.')]
     cells = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd><p>{c}</p></div>' for a, b, c in items)
-    return f'<section class="kp-figures"><dl class="hx-figures">{cells}</dl></section>'
+    return f'<section class="kp-figures{" " + cls if cls else ""}"><dl class="hx-figures">{cells}</dl></section>'
+
+
+# What we do: the one oddity a skimmer meets on the second phone screen. Numbers are what skimmers read; the zero
+# is a principled boast or an admission depending on the reader, and the note points at a record that never appears.
+CAP_FIGURES = [('Areas of development', '3', 'Systems architecture, technical development and applied integration.'),
+               ('Shared architecture', '1', 'HAVEN, in its fourth generation.'),
+               ('Systems replaced', '0', 'Components are counted separately.')]
 
 
 def heading(h, sub=None, link=None):
@@ -194,6 +201,7 @@ def capabilities():
               ['Our work starts with that reaction and the dependencies behind it. Some are physical and some are about timing. Some exist only in the way an operator has learned to read a gauge, and many were never written into a specification.',
                'Three areas of development share one architecture, [HAVEN](technology/at-a-glance), so what one team learns about a system is recorded in a form the other two can use.'],
               [('HAVEN at a glance', 'technology/at-a-glance'), ('Our principles', 'organization/principles')]),
+        figures(CAP_FIGURES, 'kp-figures-3'),
         ''.join(chapters),
         f'<section class="kp-sectors">{heading("Where our experience comes from", "Eight disciplines, five cities and more than twenty-five years of work.", ("Our heritage", "organization/heritage"))}'
         f'<ul class="kp-sector-grid">{sectors}</ul>'

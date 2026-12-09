@@ -195,3 +195,5 @@ Guided by the RC13 design review, the intended-experience charts and the Prime D
 
 **Final RC14 pass (8 December).** Our story gains a milestones list. The configuration assessment asks plain questions, and when an answer is "not yet known" it returns OE-X with no family selected instead of guessing. Compare configurations shows the two families' figures. The simplification essay now has a worked example, and visible copy uses US spelling throughout. In-page photographs follow one rule: each shows the thing its passage uses as the example, or it is removed. Each is art-directed for its job (a band under the heading, a slim strip beside the text, or a pair for a two-part example) rather than set in a uniform box. Image credits list only photographs in use. Details: `internal/rc14-editorial.md`, sections "Overnight iteration" and "Photographs that earn their keep".
 
+**After launch.** Shared links show a preview card (`public/og-image.jpg`, regenerated with `NODE_PATH=$(npm root -g) node source/tools/og_image.js`), and "What we do" opens with three figures under the intro.
+

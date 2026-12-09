@@ -983,3 +983,9 @@ article > h2.faq-group + details{border-top:0}
 .ph-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 22px}
 .ph-pair span{display:block}
 @media (max-width:600px){.ph-pair img{aspect-ratio:var(--arm)}}
+/* What we do: three figures directly under the intro, one row at every width */
+.kp-figures-3{margin-top:clamp(36px,5vw,64px)!important;margin-bottom:clamp(40px,6vw,72px)}
+.kp-figures-3 .hx-figures{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kp-figures-3 .hx-figures > div:nth-child(2){border-right:1px solid var(--rule);margin-right:24px}
+.kp-figures-3 .hx-figures > div:nth-child(n+3){margin-top:0}
+@media (max-width:600px){.kp-figures-3 .hx-figures > div{padding-right:12px;margin-right:12px}.kp-figures-3 .hx-figures > div:nth-child(2){margin-right:12px}.kp-figures-3 .hx-figures dt{font-size:var(--fs-micro)}.kp-figures-3 .hx-figures p{font-size:var(--fs-micro)}}

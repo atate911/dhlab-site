@@ -367,3 +367,16 @@ Prose always keeps its full measure. The image credits now list only photographs
 
 **Rejected on sight**, because the passage names none of them: a facade retention, a windsock, an adjustable wrench
 ("adaptability"), nesting dolls ("levels"), a concrete foundation and a survey benchmark.
+
+## After launch: link previews and the first oddity a skimmer meets
+
+Expected behavior, from the walkthrough after launch: most visitors arrive from a link in a message, on a phone, and
+skim "What we do" for well under a minute. Two changes follow from that:
+- **Link preview.** Shared links now carry a 1200 × 630 card built from the homepage: the hero photo, the mark, "Better
+  systems. Not more systems." and "since 1998". The homepage title matches the headline instead of an old tagline.
+  Generator: `source/tools/og_image.js` (writes `public/og-image.jpg`). Behind the `--auth` preview, messaging apps
+  cannot fetch the image, so previews show it only once the site is public.
+- **What we do, second phone screen:** three figures directly under the intro, because numbers are what skimmers read.
+  Areas of development 3; Shared architecture 1; Systems replaced 0, "Components are counted separately." From a
+  company whose line is "Better systems. Not more systems.", the zero is a principled boast or an admission, depending
+  on the reader. The note points at a record that never appears.
