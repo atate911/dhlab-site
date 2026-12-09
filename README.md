@@ -9,7 +9,7 @@
 | `source/` | The build: `python3 source/build.py`, then `python3 source/portable.py`. Also holds the brand colour map (`source/brand/colors.py`), the typography system (`source/brand/typography.py`), the photo grade (`source/tools/photo_grade.py`), the ungraded photo masters and the release PDFs. |
 | `public/` | Static assets copied into the build: graded photos, fonts, logos, diagrams, PDFs, CSS and JS. |
 | `internal/` | Private notes, not for deployment: the creative brief, the visitor test, brand standards, colour and typography specifications (open the HTML files in a browser), design and copy notes, the key-page review, and font licences. |
-| `tests/` | `python3 tests/verify_release.py`, `python3 tests/check_links.py` and `python3 tests/check_haven.py` (HAVEN is never defined: pages, search index, figures and PDFs). |
+| `tests/` | `python3 tests/verify_release.py`, `python3 tests/check_links.py` and `python3 tests/check_haven.py` (HAVEN is never defined anywhere, and the drift clauses in `source/haven_drift.py` are in place). |
 | `deployment/` | `install-dhlab.sh`, which installs or updates the live site on a server, plus reference nginx, Apache and Caddy configurations. |
 
 **Before sharing:** install with `--noindex --auth <user>` if friends will test the site before it is meant to be public (see Deploy).
@@ -96,7 +96,7 @@ The server deploys the committed `site/` folder, so after a rebuild commit `site
 
 Optional browser smoke checks: install Playwright for Python and Chromium, set `CHROMIUM_PATH` to your browser binary if needed, and run `python3 tests/browser_smoke.py`. This test injects the exact generated assets rather than using HTTP browser navigation. The static test independently serves the site over HTTP and checks endpoints. `node --check public/site.js` checks JavaScript syntax.
 
-The content base is `source/content.py`, with successive editorial passes applied in `source/build.py`; release refinements are in `source/rc_editorial.py` and `source/engagement.py` and `source/homepage.py`. Publication generator: `source/documents.py`. CSS and JS: `public/`. The compiled site is already included. Private editorial records and visitor-testing guide are in `internal/`.
+The content base is `source/content.py`, with successive editorial passes applied in `source/build.py`; release refinements are in `source/rc_editorial.py` and `source/engagement.py` and `source/homepage.py`. The clauses that presuppose what HAVEN is, one per deep page, are listed in `source/haven_drift.py`. Publication generator: `source/documents.py`. CSS and JS: `public/`. The compiled site is already included. Private editorial records and visitor-testing guide are in `internal/`.
 
 ## Release status
 

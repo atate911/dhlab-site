@@ -7,7 +7,8 @@ category noun used as a label for it, no table field that files it under a categ
 identity question that picks, or rules out, a kind of thing. See internal/editorial.md.
 
 Checks the built pages (visible text, alt text, aria labels, meta descriptions), the search index, the
-figures and, when pdftotext is installed, the PDFs.
+figures and, when pdftotext is installed, the PDFs. Also checks the category drift ledger
+(source/haven_drift.py): each presupposing clause is in place, one per page, at least two clicks deep.
 """
 import re, shutil, subprocess, sys
 from html import unescape
@@ -100,6 +101,53 @@ def sources():
         print('note: pdftotext not found, PDFs not checked')
 
 
+def drift_problems():
+    """The category drift ledger (source/haven_drift.py): every clause in place, one per page, two clicks deep."""
+    import collections, importlib.util
+    ledger_file = SITE.parent / 'source' / 'haven_drift.py'
+    if not ledger_file.exists():
+        return []
+    spec = importlib.util.spec_from_file_location('haven_drift', ledger_file)
+    drift = importlib.util.module_from_spec(spec); spec.loader.exec_module(drift)
+
+    class Main(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.inmain = 0; self.links = []
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            if tag == 'main': self.inmain += 1
+            if tag == 'a' and self.inmain and a.get('href', '').startswith('/'):
+                self.links.append(a['href'].split('#')[0].strip('/'))
+
+        def handle_endtag(self, tag):
+            if tag == 'main': self.inmain -= 1
+    graph = {}
+    for f in SITE.rglob('index.html'):
+        m = Main(); m.feed(f.read_text()); graph[str(f.parent.relative_to(SITE)).strip('.')] = m.links
+    depth = {'': 0}; queue = collections.deque([''])
+    while queue:
+        page = queue.popleft()
+        for nxt in graph.get(page, []):
+            if nxt in graph and nxt not in depth:
+                depth[nxt] = depth[page] + 1; queue.append(nxt)
+    out = []
+    for page, n in collections.Counter(e['page'] for e in drift.LEDGER).items():
+        if n > 1: out.append((page, f'{n} drift clauses on one page'))
+    for e in drift.LEDGER:
+        f = SITE / e['page'] / 'index.html'
+        if not f.exists():
+            out.append((e['page'], 'page not found')); continue
+        if depth.get(e['page'], 99) < 2:
+            out.append((e['page'], f'drift clause only {depth[e["page"]]} click(s) from the homepage'))
+        t = Text(); t.feed(f.read_text()); text = re.sub(r'\s+', ' ', ''.join(t.out))
+        if 'row' in e:
+            if list(e['row']) not in t.rows: out.append((e['page'], f'register row missing: {e["row"]}'))
+        elif e['clause'] not in text:
+            out.append((e['page'], f'drift clause missing: {e["clause"]}'))
+    return out
+
+
 found = []
 for f, text in sources():
     if text.endswith('(table field)'):
@@ -107,6 +155,10 @@ for f, text in sources():
     found += [(f, name, around) for name, around in problems(text)]
 for f, name, around in found:
     print(f'{f.relative_to(SITE.parent)}: {name}: …{around}…')
-if found:
-    sys.exit(f'FAIL: {len(found)} place(s) say what HAVEN is.')
-print('PASS: HAVEN is not defined anywhere on the site, in its search index, figures or publications.')
+drift = drift_problems()
+for page, problem in drift:
+    print(f'site/{page}: {problem}')
+if found or drift:
+    sys.exit(f'FAIL: {len(found)} place(s) say what HAVEN is; {len(drift)} drift ledger problem(s).')
+print('PASS: HAVEN is not defined anywhere on the site, in its search index, figures or publications, '
+      'and every drift clause is in place.')

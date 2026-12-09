@@ -72,26 +72,28 @@ ANNEXES = [
         'A.2  This annex is informative. It introduces no requirement and resolves no question that the body leaves '
         'open.']),
     ('B', 'informative', 'Questions this document does not answer', [
-        'The questions below are those most often brought to this document. Each is listed with the place where it '
-        'is addressed, including where it is addressed by being placed outside the scope of this document.',
+        'The questions below are those most often brought to this document, each with the place where it is '
+        'addressed, including by being placed outside its scope.',
         ('qa', 'B.1  What is HAVEN?', 'The subject of this document (0.3.4).'),
         ('qa', 'B.2  What does HAVEN stand for?', 'The name is used without expansion in all current documents. '
          'Earlier usage of the name is recorded in the [historical terminology supplement](resources/archive/terminology-history).'),
-        ('qa', 'B.3  Is HAVEN hardware or software?', 'This document does not classify HAVEN either way. A substrate '
-         'can be physical, logical or both (02).'),
-        ('qa', 'B.4  Can HAVEN be purchased or installed?', 'Neither purchase nor installation is defined in this document. '
+        ('qa', 'B.3  Is HAVEN hardware or software?', 'This document does not classify HAVEN. A substrate can be '
+         'physical, logical or both (02).'),
+        ('qa', 'B.4  Is HAVEN an implementation or an architecture?', 'Neither term is applied to HAVEN in current '
+         'documents (0.1, 0.3.4).'),
+        ('qa', 'B.5  Can HAVEN be purchased or installed?', 'Neither purchase nor installation is defined in this document. '
          'What an engagement delivers is set out in [Technical deliverables](development/deliverables).'),
-        ('qa', 'B.5  Who uses HAVEN?', 'Users are not recorded in this document. Engagement records are '
+        ('qa', 'B.6  Who uses HAVEN?', 'Users are not recorded in this document. Engagement records are '
          'not published.'),
-        ('qa', 'B.6  What does HAVEN cost?', 'Cost is a characteristic of a realization (0.3.3), and this '
+        ('qa', 'B.7  What does HAVEN cost?', 'Cost is a characteristic of a realization (0.3.3), and this '
          'document describes none (0.1).'),
-        ('qa', 'B.7  Is HAVEN complete?', 'Maturity is assessed separately for each dimension (DHLAB-MD-025). '
-         'Completeness is not one of them.'),
-        ('qa', 'B.8  Which reference family is best?', 'Each is the most suitable for the distinction it was chosen '
+        ('qa', 'B.8  Is HAVEN complete?', 'Maturity is assessed for each dimension separately (DHLAB-MD-025); '
+         'completeness is not one.'),
+        ('qa', 'B.9  Which reference family is best?', 'Each is the most suitable for the distinction it was chosen '
          'to preserve (07).'),
-        ('qa', 'B.9  Where should a new reader start?', 'With [HAVEN at a glance](technology/at-a-glance), which '
+        ('qa', 'B.10  Where should a new reader start?', 'With [HAVEN at a glance](technology/at-a-glance), which '
          'refers to this document for the complete account.'),
-        ('qa', 'B.10  Is this document the definitive account?', 'Of generation 04, at the revision in force '
+        ('qa', 'B.11  Is this document the definitive account?', 'Of generation 04, at the revision in force '
          '(0.3.5).')]),
     ('C', 'normative', 'Matters outside the scope of this document', [
         ('item', 'C.1  The selection of a configuration: DHLAB-RC-002.'),

@@ -51,6 +51,9 @@ from rc13_keypages import apply as kp_apply, render as kp_render, KEY_PAGES
 kp_apply(P)
 from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS, ART
 apply_rc14(P)
+# HAVEN is never defined, and never left vague: one presupposing clause per deep page (source/haven_drift.py)
+import haven_drift
+haven_drift.apply(P)
 P['development/engagement']['stages']={'Stages and records':ENGAGEMENT_STAGES}
 P['applications/in-practice']['tables']={'Four levels, one replacement':(['Level','After the replacement','Why'],IN_PRACTICE_LEVELS)}
 for d in P.values(): d["links"] = list(dict.fromkeys(d["links"]))
@@ -170,7 +173,7 @@ for path,d in P.items():
  if path=='technology/configurations/assess': body+='<div id="assess" class="utility"><noscript>Enable JavaScript to assess applicability.</noscript></div>'
  if path=='development/maturity': body+='<div id="maturity" class="utility"><noscript>Enable JavaScript to explore maturity designations.</noscript></div>'
  if path=='applications/environments': body+=table(['Class','Structural variability','Contextual variability'],[['OE-A','Limited','Limited'],['OE-B','Extended','Limited'],['OE-C','Limited','Extended'],['OE-D','Extended','Extended'],['OE-X','Context-dependent','Context-dependent']])
- if path=='resources/archive/designations': body+=table(['Designation','Status'],[['RC-000','Retained'],['RC-130','Reserved'],['RC-230','Reserved'],['RC-330','Unassigned'],['RC-430','Reserved'],['RC-500','Deferred'],['C4','Reserved'],['RMC-8','Not established']])
+ if path=='resources/archive/designations': body+=table(['Designation','Status'],[['RC-000','Retained'],['RC-130','Reserved'],['RC-230','Reserved'],['RC-330','Unassigned'],['RC-430','Reserved'],['RC-500','Deferred'],['C4','Reserved'],['RMC-8','Not established']]+haven_drift.TABLE_ROWS.get(path,[]))
  if path=='resources/revisions':
   body+='<h2>Controlled revision history</h2><div class="tablewrap"><table><thead><tr><th>Reference</th><th>Rev.</th><th>Date</th><th>Status</th><th>Change record</th></tr></thead><tbody>'+''.join(f'<tr><td>{link(r[5], "DHLAB-"+r[0])}</td><td>{e(r[1])}</td><td>{e(r[2])}</td><td>{e(r[3])}</td><td>{e(r[4])}</td></tr>' for r in REVISIONS)+'</tbody></table></div>'
  if path in ['resources','resources/archive']: body+='<div id="register" data-kind="'+path+'" class="utility"></div>'

@@ -453,3 +453,49 @@ Overview's title (an overview of HAVEN's general architecture), "One architectur
 architecture), and "the HAVEN layers". The 2020 and 2022 memoranda keep their release copies; their only mention of
 HAVEN is the Overview's title.
 
+## HAVEN, presupposed: category drift
+
+The previous pass removed every label, but the site still pointed to one kind of thing. HAVEN appeared in body text
+on few pages outside Company and Technology, always with the same abstract verbs (keeps, starts, stops, gives, says,
+uses), so a visitor would still settle on "a framework". Removing labels left the default category in place.
+
+The answer is surplus rather than refusal: umbrella names that are a product, a platform, a practice and a business
+unit at once. Nine clauses, one per page and one implied kind per page, each two or more clicks deep (the main-content
+link graph is shallow: 20 pages at one click, 47 at two, 15 at three). The ledger is `source/haven_drift.py`, applied
+after RC14 by `build.py`:
+
+| Page | Clause | Reading it invites |
+|---|---|---|
+| Organizational structure | "The team looks after HAVEN itself" (replacing "the generalized framework", an implied label) | something the company looks after |
+| Institutional correspondence | "Correspondence addressed to HAVEN is answered by Systems Architecture." | someone or something you can write to |
+| Recent developments | "It changes how HAVEN is described, not HAVEN." | something that exists apart from its documents |
+| Validation and evaluation | "HAVEN will not compare two rounds whose mix differs." | an agent with rules: software, an AI, a reviewer |
+| Interoperability | "Values exchanged over HAVEN carry their units …" | a channel or protocol |
+| Generation 01 record | "HAVEN's first-generation cabinets were retired after the 2019 reconciliation …" | server racks, or filing cabinets |
+| AN-046 Infrastructure continuity | "HAVEN joins the inventory from the first walkdown." | a participant: a team, a consultant |
+| STD-410 (three clicks) | "Classifications made under HAVEN remain under HAVEN after they are revised." | a regime, or a jurisdiction |
+| Reserved designation register (three clicks) | a row: HAVEN · Retained | a designation, like RC-000 |
+
+Each reading is rewarded on one page and undercut on another (`TRAPS` in the ledger). The framework reading from the
+Technology pages meets "how HAVEN is described, not HAVEN"; the agent reading meets a regime and a register code; the
+person reading meets a channel and a set of cabinets. No page contradicts itself, so a credulous reader sees nothing.
+The Overview carries two of the clauses (sections 06 and 08) because it includes those pages; the definitive account
+is where incompatible readings should finally sit side by side. MD-017 carries the validation clause.
+
+**The site no longer asks the question for the visitor.** "Is HAVEN hardware or software?" and "Is HAVEN an
+implementation or an architecture?" left the FAQ: at two clicks they were active devices, odd to a credulous reader at
+once. Both now live only in Annex B (B.3, now "This document does not classify HAVEN.", and a new B.4: "Neither term is applied to HAVEN in current documents (0.1,
+0.3.4)", where 0.1 is the scope that "describes the generalized architecture of HAVEN"). The FAQ keeps "What is
+HAVEN?", whose absence would itself be odd, and answers it fluently with what HAVEN does; the "subject of the
+Overview" opener from the previous pass is gone from the FAQ and stays in the register and Annex B.1. "Is HAVEN
+installed?" stays: it presupposes installability, one more reading, without asking about category. Annex B was
+tightened to stay on one page (the Overview remains 18 pages).
+
+`tests/check_haven.py` now also checks the ledger: every clause is present in the built page, no page holds two, and
+none is fewer than two clicks from the homepage through page content.
+
+**Decisions to revisit after visitor testing** (the debrief now asks what kind of thing HAVEN is, and from which page):
+- If testers converge on one kind, find which clause is doing it and weaken it, or strengthen its undercut.
+- If nobody notices any drift, the clauses are on pages testers do not reach; move one or two from three clicks to two.
+- If the correspondence clause reads as a joke rather than routing, cut it: it is the one closest to a punchline.
+

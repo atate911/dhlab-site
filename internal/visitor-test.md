@@ -22,6 +22,7 @@ Introduce the site with as little framing as possible ("someone sent me this com
 
 Afterwards, ask in this order:
 1. In a sentence, what does Data Haven Labs do? What did you think it did after the first page?
+   Then: what kind of thing is HAVEN? How sure are you, 0–100? Which page gave you that impression?
 2. Did your interpretation change? What changed it?
 3. Which pages or ideas were genuinely interesting?
 4. Was there a first moment when something seemed peculiar? What was it? Did a later page make it seem more reasonable?
@@ -31,6 +32,6 @@ Afterwards, ask in this order:
 
 Then explain the fictional project. Note time spent and roughly how many pages were visited only if the participant tells you; do not record them secretly.
 
-The best result, per the mission objective: substantial knowledge, a confident answer to question 1 that is still wrong or partial, high curiosity and maximal uncertainty about legitimacy at the stopping point, the answer "it stopped being worth it" to question 6, and an awareness that much was left. Two failures to watch for: early disbelief (the site read as satire or AI text before curiosity developed) and early satisfaction (a settled, plausible category such as "a controls consultancy" or "an asset-records company").
+The best result, per the mission objective: substantial knowledge, a confident answer to question 1 that is still wrong or partial, high curiosity and maximal uncertainty about legitimacy at the stopping point, the answer "it stopped being worth it" to question 6, and an awareness that much was left. For HAVEN specifically: each tester names a kind of thing with some confidence and can point to a page for it, different testers name different kinds, and they are surprised by one another's answers. If every tester gives the same kind, the drift clauses are not being read or one reading dominates; `source/haven_drift.py` lists which page implies which reading. Two failures to watch for: early disbelief (the site read as satire or AI text before curiosity developed) and early satisfaction (a settled, plausible category such as "a controls consultancy" or "an asset-records company").
 
 `rc14-editorial.md` lists the decisions to revisit depending on what testers report.
