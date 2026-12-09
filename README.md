@@ -9,7 +9,7 @@
 | `source/` | The build: `python3 source/build.py`, then `python3 source/portable.py`. Also holds the brand colour map (`source/brand/colors.py`), the typography system (`source/brand/typography.py`), the photo grade (`source/tools/photo_grade.py`), the ungraded photo masters and the release PDFs. |
 | `public/` | Static assets copied into the build: graded photos, fonts, logos, diagrams, PDFs, CSS and JS. |
 | `internal/` | Private notes, not for deployment: the creative brief, the visitor test, brand standards, colour and typography specifications (open the HTML files in a browser), design and copy notes, the key-page review, and font licences. |
-| `tests/` | `python3 tests/verify_release.py` and `python3 tests/check_links.py`. |
+| `tests/` | `python3 tests/verify_release.py`, `python3 tests/check_links.py` and `python3 tests/check_haven.py` (HAVEN is never defined: pages, search index, figures and PDFs). |
 | `deployment/` | `install-dhlab.sh`, which installs or updates the live site on a server, plus reference nginx, Apache and Caddy configurations. |
 
 **Before sharing:** install with `--noindex --auth <user>` if friends will test the site before it is meant to be public (see Deploy).

@@ -106,7 +106,7 @@ The Prime Directive adds **"Referenced in"**: a block on controlled references a
 
 ## Checks
 
-`python3 source/build.py`, `python3 -I tests/verify_release.py` (86 pages),
+`python3 source/build.py`, `python3 -I tests/verify_release.py` (86 pages), `python3 -I tests/check_haven.py`,
 `NODE_PATH=$(npm root -g) python3 tests/check_links.py`, `node --check site/assets/site.js`. A browser run through nginx
 with the production CSP checked all sitemap pages at desktop, iPhone SE and 320 px: no console errors and no blocked resources.
 
@@ -410,3 +410,46 @@ straight (content in `source/rc14_documents.py`, rendered by `documents.py`; 12 
 
 Two fixes came with it. The overview's page said revision 4.1 "remains on the revision register", but the register
 did not list it; it now does. The page also mentions Annex B.
+
+## HAVEN is never defined
+
+Project owner: *"What HAVEN is should never be defined, even in the abstract sense. It could be almost anything ...
+trying to apply any label to it breaks the 'wait, what?' dissonance."* This reverses part of priority 1 above, which had
+given HAVEN at a glance "a substantive sentence" ("A way of describing a system ..."). The rule is now in
+`internal/editorial.md`: HAVEN does things and has things, and is never anything.
+
+A visitor should come away knowing a good deal about what HAVEN does and nothing about what kind of thing it is. The
+credulous reading still works, because every answer is full of real substance; the suspicious reader notices that
+the one thing never said is the thing every page seems to say.
+
+What changed (pages, search index, meta descriptions, alt text and figures, and the Overview PDF):
+- **Identity answers decline instead of defining.** FAQ "What is HAVEN?": "The subject of the General Architecture
+  Overview", followed by what it does. Hardware or software: "Current documents do not classify it either way"
+  (FAQ) and "This document does not classify HAVEN either way" (Annex B.3), which also removes the old contradiction
+  between "either, or both" and "Neither". Implementation or architecture: "Neither term is applied to HAVEN in
+  current documents", which is now true and checked.
+- **The definition loop has no category in it.** AR-001 0.3.4 says see CTR-004; the register now says "The subject of
+  DHLAB-AR-001"; Annex B.1 says "The subject of this document (0.3.4)".
+- **Annex B no longer labels by elimination.** B.2: the name "is used without expansion in all current documents",
+  and the supplement records earlier usage of the name (so the pointer no longer promises an expansion). B.4:
+  purchase and installation are not defined in the document. B.5: users are not recorded. B.6: cost belongs to a
+  realization, and the document describes none.
+- **HAVEN in one sentence** keeps its heading and now says everything except what it is: "When something about a
+  system changes, HAVEN says what changed, what was kept, and whether what was kept still does its job."
+- **Appositions and labels removed:** "share one architecture, HAVEN" (What we do), "Shared architecture" (now
+  "Common to all three"), "Our current architecture" (now "Current since 2023"), "A common foundation for different
+  applications" (now "Different applications. The same HAVEN."), "The architecture at the heart of our work",
+  "The architecture behind our work", "Inside the architecture" (now "Inside HAVEN"), the hub group "The architecture"
+  (now "HAVEN"), the configuration spec field "Architecture: HAVEN / Gen 04" (now "Generation"), "the generalized HAVEN
+  model" (now "the generalized model of HAVEN"), and heritage's "an expression of", "a foundation" and "an
+  architectural framework". Verbs that implied a kind ("HAVEN describes an arrangement") became "keeps four levels
+  of an arrangement apart".
+- **The late reframe sharpened.** The terminology supplement no longer names the current sense ("the architectural
+  sense"): the narrower sense "was withdrawn in Generation 03, and current documents use the name only in its current
+  sense". The roadmap's open question is now whether the common reference record "should have a name of its own".
+
+Left as they are, deliberately: "HAVEN is our answer" (the homepage hero: an answer can be anything), the
+Overview's title (an overview of HAVEN's general architecture), "One architecture. Multiple possibilities." (HAVEN's
+architecture), and "the HAVEN layers". The 2020 and 2022 memoranda keep their release copies; their only mention of
+HAVEN is the Overview's title.
+

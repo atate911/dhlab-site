@@ -43,7 +43,7 @@ def figures(items=None, cls=''):
     items = items or [('Founded', '1998', 'A small team in Melbourne, Florida, and the early web.'),
                       ('Cities', '5', 'Melbourne, Boston, Little Rock, Jacksonville and Portland.'),
                       ('Disciplines', '8', 'Aviation, healthcare, transportation, imaging and more.'),
-                      ('HAVEN', 'Gen 04', 'Our current architecture, with four reference families.')]
+                      ('HAVEN', 'Gen 04', 'Current since 2023, with four reference families.')]
     cells = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd><p>{c}</p></div>' for a, b, c in items)
     return f'<section class="kp-figures{" " + cls if cls else ""}"><dl class="hx-figures">{cells}</dl></section>'
 
@@ -51,7 +51,7 @@ def figures(items=None, cls=''):
 # What we do: the one oddity a skimmer meets on the second phone screen. Numbers are what skimmers read; the zero
 # is a principled boast or an admission depending on the reader, and the note points at a record that never appears.
 CAP_FIGURES = [('Areas of development', '3', 'Systems architecture, technical development and applied integration.'),
-               ('Shared architecture', '1', 'HAVEN, in its fourth generation.'),
+               ('Common to all three', '1', 'HAVEN, in its fourth generation.'),
                ('Systems replaced', '0', 'Components are counted separately.')]
 
 
@@ -128,8 +128,8 @@ def about(breakout):
         f'<div class="kp-domains">{doms}</div><div class="kp-process" aria-hidden="true"><span>Definition</span><span>Development</span><span>Application</span></div>'
         f'<p class="kp-support">Technical Standards &amp; Continuity keeps our conventions consistent, and Configuration &amp; Records Management keeps the records straight. Where a matter extends across the domains, the Office of Institutional Coordination determines which domain it belongs to, including whether it belongs to one.</p></section>',
         f'<section class="kp-principles">{heading("What we believe", None, ("All four principles", "organization/principles"))}<div class="kp-principle-grid">{prin}</div></section>',
-        paths([('What we do', 'Three areas of development, one common architecture.', 'organization/capabilities', photo_media('us-controlroom')),
-               ('HAVEN at a glance', 'The architecture at the heart of our work, in two minutes.', 'technology/at-a-glance', img_media('haven-layer-none.svg')),
+        paths([('What we do', 'Three areas of development that share HAVEN.', 'organization/capabilities', photo_media('us-controlroom')),
+               ('HAVEN at a glance', 'Four ways a system can change, in two minutes.', 'technology/at-a-glance', img_media('haven-layer-none.svg')),
                ('Our heritage', 'From Florida’s Space Coast to the Pacific Northwest.', 'organization/heritage', photo_media('us-oregonmap')),
                ('Working with us', 'How an engagement runs, and where it can stop.', 'development/engagement', photo_media('us-table'))]),
     ])
@@ -199,7 +199,7 @@ def capabilities():
     return ''.join([
         intro('Change one part of a complex system and the rest of it notices.',
               ['Our work starts with that reaction and the dependencies behind it. Some are physical and some are about timing. Some exist only in the way an operator has learned to read a gauge, and many were never written into a specification.',
-               'Three areas of development share one architecture, [HAVEN](technology/at-a-glance), so what one team learns about a system is recorded in a form the other two can use.'],
+               'Three areas of development share [HAVEN](technology/at-a-glance), so what one team learns about a system is recorded in a form the other two can use.'],
               [('HAVEN at a glance', 'technology/at-a-glance'), ('Our principles', 'organization/principles')]),
         figures(CAP_FIGURES, 'kp-figures-3'),
         ''.join(chapters),
@@ -225,7 +225,7 @@ def capabilities():
 
 
 CAP_SEARCH = [
-    ('Change one part of a complex system and the rest of it notices', 'Our work starts with that reaction and the dependencies behind it: physical, timing, and the way an operator reads a gauge. Three areas of development share one architecture, HAVEN.'),
+    ('Change one part of a complex system and the rest of it notices', 'Our work starts with that reaction and the dependencies behind it: physical, timing, and the way an operator reads a gauge. Three areas of development share HAVEN.'),
     ('In practice: a better sensor, and a valve that would not settle', 'A pumping station fitted a more accurate pressure transmitter. Within a week the control valve it fed was moving almost continuously.'),
 ] + [(t, f'{lead} {body} Questions we ask: {" ".join(qs)}') for _, t, lead, body, qs, _ in CAPS] + [
     ('How a program of work unfolds', ' '.join(f'{t}. {d}' for t, d, _ in PROGRAMME)),
@@ -287,7 +287,7 @@ FAMILIES = [
 
 QA = [
     ('Where does HAVEN fit in a program of work?', 'From the first characterization of an environment to the maintenance of what is handed over. Many engagements use only part of it, and can stop after any stage.', 'development/engagement', 'Working with us'),
-    ('Does HAVEN replace existing systems?', 'No. It describes them, including what a replacement would have to keep. Equipment from other suppliers is described in the same terms as anything we develop.', 'applications/infrastructure', 'Infrastructure continuity'),
+    ('Does HAVEN replace existing systems?', 'No. It accounts for them, including what a replacement would have to keep. Equipment from other suppliers is described in the same terms as anything we develop.', 'applications/infrastructure', 'Infrastructure continuity'),
     ('What changed in Generation 04?', 'The separation of integration, continuity and realization became explicit. Earlier representations remain applicable where their scope does not depend on it.', 'resources/revisions', 'Revision register'),
 ]
 
@@ -310,15 +310,15 @@ def at_a_glance(doc_card):
         f'<section class="kp-benefits">{heading("What HAVEN makes possible")}<div class="kp-benefit-grid">{bens}</div></section>',
         f'<section class="kp-explorer">{heading("Five layers", "Select a layer to see where it sits and what it is responsible for.")}'
         f'<div class="kp-explorer-grid"><ul class="kp-layer-list">{btns}</ul>'
-        f'<figure class="kp-explorer-figure"><img id="layer-figure" src="/assets/haven-layer-none.svg" alt="HAVEN five-layer model" width="1000" height="760"><figcaption id="layer-caption">The generalized HAVEN model, generation 04.</figcaption></figure></div></section>',
+        f'<figure class="kp-explorer-figure"><img id="layer-figure" src="/assets/haven-layer-none.svg" alt="The five layers of HAVEN, generation 04" width="1000" height="760"><figcaption id="layer-caption">Generalized model of HAVEN, generation 04.</figcaption></figure></div></section>',
         f'<section class="kp-programme">{heading("Three decisions in one replacement", "Replace an element just as the requirements change, and three decisions arrive at once. HAVEN gives each its own layer.", ("The RC-300 family handles all three", "technology/configurations/rc-300"))}{steps(QUESTIONS, "Questions raised by a change")}</section>',
         f'<section class="kp-families">{heading("Four reference families", "Each is built for a different kind of change. They aren’t small, medium, large and extra large.", ("Compare them side by side", "technology/configurations/compare"))}<div class="kp-family-grid">{fams}</div></section>',
         f'<section class="kp-qa">{heading("Common questions", None, ("More frequently referenced topics", "resources/faq"))}<div class="kp-qa-grid">{qa}</div></section>',
-        f'<section class="kp-sentence"><h2 id="haven-in-one-sentence">HAVEN in one sentence</h2><p>A way of describing a system so that, when something about it changes, you can say what changed, what was kept, and whether what was kept still does its job.</p>'
+        f'<section class="kp-sentence"><h2 id="haven-in-one-sentence">HAVEN in one sentence</h2><p>When something about a system changes, HAVEN says what changed, what was kept, and whether what was kept still does its job.</p>'
         f'<p class="kp-note">The complete account, with the controlled terminology, is the <a href="/resources/architecture-reference/">General Architecture Overview</a>.</p></section>',
         f'<section class="kp-docs">{heading("The definitive account")}{doc_card}</section>',
         paths([('HAVEN in practice', 'A better part, an unchanged drawing, and a loop that stopped settling.', 'applications/in-practice', photo_media('us-gauge')),
-               ('Inside the architecture', 'How the five layers work together, in detail.', 'technology/haven', photo_media('us-rotunda')),
+               ('Inside HAVEN', 'How the five layers work together, in detail.', 'technology/haven', photo_media('us-rotunda')),
                ('What we do', 'Three areas of development built on HAVEN.', 'organization/capabilities', photo_media('us-controlroom')),
                ('Assess your environment', 'Two questions place it; a third checks the fit.', 'technology/configurations/assess', photo_media('us-level'))], 'Keep exploring'),
     ])
@@ -330,7 +330,7 @@ GLANCE_SEARCH = [
     ('Five layers', ' '.join(f'{c} {n}: {d}' for _, c, n, d, _ in LAYERS)),
     ('Three decisions in one replacement', ' '.join(f'{q} {a}' for q, a, _ in QUESTIONS)),
     ('Four reference families', ' '.join(f'RC-{n} {t}: {w}' for n, t, w in FAMILIES)),
-    ('HAVEN in one sentence', 'A way of describing a system so that, when something about it changes, you can say what changed, what was kept, and whether what was kept still does its job.'),
+    ('HAVEN in one sentence', 'When something about a system changes, HAVEN says what changed, what was kept, and whether what was kept still does its job.'),
 ] + [(q, a) for q, a, _, _ in QA]
 
 
@@ -339,8 +339,8 @@ def apply(P):
     P['organization']['sections'] = ABOUT_SEARCH
     P['organization/capabilities']['sections'] = CAP_SEARCH
     P['technology/at-a-glance']['sections'] = GLANCE_SEARCH
-    P['organization/capabilities']['deck'] = 'Three areas of development, one common architecture.'
-    P['technology/at-a-glance']['deck'] = 'The architecture behind everything we do.'
+    P['organization/capabilities']['deck'] = 'Three areas of development that share HAVEN.'
+    P['technology/at-a-glance']['deck'] = 'Four ways a system can change, and why HAVEN keeps them apart.'
 
 
 def render(path, breakout_html, doc_card_html):
