@@ -426,7 +426,13 @@ def apply_rc14(P):
 
     # Precision and freshness on early reference pages
     edit(P, 'resources/architecture-reference', 'Start here', 'The overview explains why HAVEN describes an arrangement at four levels and separates five architectural layers, and how the reference families express both. Readers new to the technology may prefer [HAVEN at a glance](technology/at-a-glance) before consulting the publication.')
-    add(P, 'resources/architecture-reference', 'What revision 4.2 changes', 'Section 07 now begins from the environment class rather than the reference family, and section 05 separates a change in requirements from a change in the way they are tested. Revision 4.1 remains on the [revision register](resources/revisions) for records that cite it.', after='Start here')
+    add(P, 'resources/architecture-reference', 'What revision 4.2 changes', 'Section 07 now begins from the environment class rather than the reference family. Section 05 separates a change in requirements from a change in the way they are tested, and a definition of “this document” has been added. Revision 4.1 remains on the [revision register](resources/revisions) for records that cite it.', after='Start here')
+    add(P, 'resources/architecture-reference', 'Questions readers bring to it', 'Annex B of the overview lists the questions most often brought to it and where each is addressed, including those addressed by placing them outside its scope.', after='What revision 4.2 changes')
+    # The page above promises that revision 4.1 "remains on the revision register"; until now the register did not list it.
+    import history
+    _i = next(k for k, r in enumerate(history.REVISIONS) if r[:2] == ('AR-001', '4.2'))
+    if not any(r[:2] == ('AR-001', '4.1') for r in history.REVISIONS):
+        history.REVISIONS.insert(_i, ('AR-001', '4.1', '2025-05-19', 'R', 'Retained for records that cite it.', 'resources/architecture-reference'))
     edit(P, 'technology/configurations/compare', 'Interpretation', 'A difference between two columns is a difference between references. It is not necessarily a difference in what an arrangement would do in service, which depends on its environment.')
 
     # A repeated example replaced with a different principle

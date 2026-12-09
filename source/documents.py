@@ -27,6 +27,11 @@ S.add(ParagraphStyle(name='Kicker',fontName=F_MED,fontSize=8.5,leading=13,textCo
 S.add(ParagraphStyle(name='SectionTitle',fontName=F_TITLE,fontSize=21,leading=25,textColor=NAVY,spaceAfter=14))
 S['Normal'].fontName=F_BODY; S['BodyText'].fontName=F_BODY; S['BodyText'].fontSize=10.5; S['BodyText'].leading=16; S['BodyText'].spaceAfter=12
 S['Heading2'].fontName=F_TITLE; S['Heading2'].fontSize=13; S['Heading2'].leading=17; S['Heading2'].textColor=STEEL; S['Heading2'].spaceBefore=12
+S.add(ParagraphStyle(name='Term',fontName=F_MED,fontSize=10.5,leading=14,textColor=NAVY,spaceBefore=6,spaceAfter=2))
+S.add(ParagraphStyle(name='Note',fontName=F_BODY,fontSize=9.5,leading=14,textColor=STEEL,spaceAfter=10))
+S.add(ParagraphStyle(name='Item',parent=S['BodyText'],leftIndent=16,firstLineIndent=-12,spaceAfter=6))
+S.add(ParagraphStyle(name='Toc',parent=S['BodyText'],spaceAfter=2,leading=15))
+S.add(ParagraphStyle(name='Answer',parent=S['BodyText'],spaceAfter=6))
 
 def para(t,style='BodyText'):
  # Convert authored web cross-references into linked PDF text; never expose source markup.
@@ -40,6 +45,18 @@ def para(t,style='BodyText'):
  return Paragraph(''.join(parts),S[style])
 def grid(rows,widths):
  t=Table([[para(str(v),'Kicker' if i==0 else 'BodyText') for v in r] for i,r in enumerate(rows)],colWidths=widths,hAlign='LEFT'); t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e6ecee')),('VALIGN',(0,0),(-1,-1),'TOP'),('LINEBELOW',(0,0),(-1,-1),.35,colors.HexColor('#b6c4cb')),('LEFTPADDING',(0,0),(-1,-1),9),('TOPPADDING',(0,0),(-1,-1),6)])); return t
+
+def blocks(items):
+ """Render RC14 front/back-matter items: plain paragraphs, ('item', text), ('term', no, term, definition, note), ('qa', q, a)."""
+ out=[]
+ for it in items:
+  if isinstance(it,str): out.append(para(it))
+  elif it[0]=='item': out.append(para(it[1] if re.match(r'[A-Z]\.\d',it[1]) else '\u2014 '+it[1],'Item'))   # numbered annex items carry no dash
+  elif it[0]=='term':
+   _,no,term,defn,note=it
+   out.append(KeepTogether([para(f'{no}   {term}','Term'),para(defn)]+([para(f'Note 1 to entry: {note}','Note')] if note else [])))
+  elif it[0]=='qa': out.append(KeepTogether([para(it[1],'Term'),para(it[2],'Answer')]))
+ return out
 
 def figure():
  d=Drawing(460,220)
@@ -67,9 +84,19 @@ def generate():
   ident='DHLAB-'+code; story=[Spacer(1,55),para('DATA HAVEN LABS  /  TECHNICAL REFERENCE SERIES','Kicker'),para(title,'DocTitle'),para(f'{ident}   |   REVISION {rev}   |   {date}','Kicker'),Spacer(1,18)]
   if code.startswith(('AR','RC')): story += [figure(),para('FIG. 01 — Generalized architectural relationships. Implementation-specific elements omitted.','Kicker')]
   if code.startswith(('AR','RC')): story.append(PageBreak())
-  story += [Spacer(1,12),para('Scope and applicability','Heading2'),para('This reference establishes the interpretive basis for the considerations identified within its scope. Configuration-specific determinations remain associated with the relevant realization environment.'),para('Contents','Heading2')]
-  for i,p in enumerate(parts,1): story.append(para(f'{i:02d}   {P[p]["title"]}'))
-  story.append(PageBreak())
+  if code=='AR-001':
+   import rc14_documents as R
+   story += [para('Foreword','SectionTitle')]+blocks(R.FOREWORD)+[para('Contents','Heading2'),para('Foreword','Toc')]
+   story += [para(f'{n}   {t}','Toc') for n,t,_ in R.GENERAL]
+   story += [para(f'{i:02d}   {P[p]["title"]}','Toc') for i,p in enumerate(parts,1)]
+   story += [para(f'Annex {a} ({k})   {t}','Toc') for a,k,t,_ in R.ANNEXES]+[para('Revision record','Toc'),PageBreak()]
+   story += [para(f'{ident} / GENERAL','Kicker'),para('0   General','SectionTitle')]
+   for n,t,items in R.GENERAL: story += [para(f'{n}   {t}','Heading2')]+blocks(items)
+   story.append(PageBreak())
+  else:
+   story += [Spacer(1,12),para('Scope and applicability','Heading2'),para('This reference establishes the interpretive basis for the considerations identified within its scope. Configuration-specific determinations remain associated with the relevant realization environment.'),para('Contents','Heading2')]
+   for i,p in enumerate(parts,1): story.append(para(f'{i:02d}   {P[p]["title"]}'))
+   story.append(PageBreak())
   for i,p in enumerate(parts,1):
    entry=P[p]; story += [KeepTogether([para(f'{ident} / SECTION {i:02d}','Kicker'),para(entry['title'],'SectionTitle'),para(entry['deck'])])]
    for h,t in entry['sections']: story += [para(h,'Heading2'),para(t)]
@@ -80,11 +107,14 @@ def generate():
    if p=='development/maturity': story += [KeepTogether([grid([['Level','Designation']]+[[i,n] for i,n in enumerate(['Antecedent','Formulated','Defined','Integrated','Configured','Evaluated','Realized','Sustained'])],[100,360])])]
    if p=='technology/configurations': story += [grid([['Family','Environment','Continuity'],['RC-100','OE-A','C0–C1'],['RC-200','OE-B','C1–C2'],['RC-300','OE-C / OE-D','C1–C3'],['RC-400','OE-X','Context-dependent']],[110,150,200])]
    if i<len(parts): story.append(Spacer(1,20))
+  if code=='AR-001':
+   for a,k,t,items in R.ANNEXES: story += [PageBreak(),para(f'{ident} / ANNEX {a}','Kicker'),para(f'Annex {a}','SectionTitle'),para(f'({k})','Kicker'),para(t,'Heading2')]+blocks(items)
   story += [Spacer(1,24),para('Interpretation and associated references','SectionTitle'),para('The significance of the relationships presented in this document is dependent upon the level at which the associated characteristics are represented. Generalized descriptions should be interpreted in conjunction with the relevant configuration documentation.' if code=='AR-001' else 'The generalized architectural basis for interpreting the considerations presented here is established in the General Architecture Overview. Configuration-specific interpretation does not supersede the architectural relationships on which it depends.'),para('Associated references','Heading2')]
   for other,ot,orev,od,op,_ in DOCS:
    if other!=code: story.append(Paragraph(f'<link href="https://www.dhlab.us/{op}/" color="#526F80">DHLAB-{other} — {escape(ot)}</link>',S['BodyText']))
-  story += [para('Revision record','Heading2'),grid([['Revision','Date','Disposition'],[rev,date,'Current reference']],[75,145,240]),para('End of document','Kicker')]
+  if code=='AR-001': story += [KeepTogether([para('Revision record','Heading2'),grid(R.REVISIONS,[75,105,280]),para(R.REVISION_NOTE,'Note'),para('End of document','Kicker')])]
+  else: story += [para('Revision record','Heading2'),grid([['Revision','Date','Disposition'],[rev,date,'Current reference']],[75,145,240]),para('End of document','Kicker')]
   def frame(c,d):
-   c.setFillColor(NAVY); c.rect(0,762,612,30,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont(F_MED,8); c.drawString(72,773,'DATA HAVEN LABS'); c.drawRightString(540,773,ident+' / REV '+rev); c.setStrokeColor(STEEL); c.line(72,49,540,49); c.setFillColor(STEEL); c.setFont(F_BODY,8); c.drawString(72,34,'Technical reference  /  www.dhlab.us'); c.drawRightString(540,34,str(d.page))
+   c.setFillColor(NAVY); c.rect(0,762,612,30,fill=1,stroke=0); c.setFillColor(colors.white); c.setFont(F_MED,8); c.drawString(72,773,'DATA HAVEN LABS'); c.drawRightString(540,773,ident+' / REV '+rev); c.setStrokeColor(STEEL); c.line(72,49,540,49); c.setFillColor(STEEL); c.setFont(F_BODY,8); c.drawString(72,34,'Technical reference  /  www.dhlab.us'+('' if code.startswith('IM') else '  /  Uncontrolled when printed')); c.drawRightString(540,34,str(d.page))
   SimpleDocTemplate(str(dest/(ident+'.pdf')),pagesize=(612,792),leftMargin=72,rightMargin=72,topMargin=52,bottomMargin=64,title=title,author='Data Haven Labs').build(story,onFirstPage=frame,onLaterPages=frame)
 if __name__=='__main__': generate()

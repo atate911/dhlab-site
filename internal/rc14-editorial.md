@@ -380,3 +380,33 @@ skim "What we do" for well under a minute. Two changes follow from that:
   Areas of development 3; Shared architecture 1; Systems replaced 0, "Components are counted separately." From a
   company whose line is "Better systems. Not more systems.", the zero is a principled boast or an admission, depending
   on the reader. The note points at a record that never appears.
+
+## The General Architecture Overview, made the deepest point
+
+Twenty-nine pages point to DHLAB-AR-001 as the definitive account, so it should be where the maze is deepest: the
+place every summary promises will finally explain it. The PDF now has the apparatus of a real standard, written
+straight (content in `source/rc14_documents.py`, rendered by `documents.py`; 12 pages became 18):
+- **Foreword:** standard wording. It "cancels and replaces revision 4.1, which has been technically revised"; one of
+  the listed main changes is a new definition of "this document". Questions go to "the contact named in the relevant
+  characterization record".
+- **0 General:**
+  - Scope: it describes no configuration, realization or environment.
+  - Normative references: the documents listed all take this document as their interpretive basis, and undated
+    references apply "including any revision issued after this document".
+  - Terms: HAVEN is "see DHLAB-CTR-004", which defines it as the architecture described in this document. "This
+    document" is the revision in force when the citation is read, with "Note 1 to entry: a citation made before
+    revision 4.2 does not refer to 0.3.5".
+  - Conformance: nothing conforms to it, and "HAVEN-compliant" has no defined meaning.
+  - Reading order: new readers may prefer HAVEN at a glance, which refers back here.
+- **Annex A, Summary:** written entirely in section references. It "resolves no question that the body leaves open".
+- **Annex B, Questions this document does not answer:** what HAVEN is, what it stands for, hardware or software,
+  whether it can be bought, who uses it, what it costs, whether it is complete, which family is best, where to start,
+  whether this is the definitive account. Each gets a formal answer that settles nothing, and none claims a client.
+- **Annex C, outside the scope:** the last item is the determination of the document's own scope.
+- **Revision record:** errata 4.1.1 "corrects" the issue date of revision 4.1, and the record still shows the original.
+  "Dates are recorded as issued" sends the reader to the glossary's definition of Date, which explains why.
+- **Current documents** carry "Uncontrolled when printed" in the footer, matching the FAQ. The 2020 and 2022 memoranda
+  keep their period identity.
+
+Two fixes came with it. The overview's page said revision 4.1 "remains on the revision register", but the register
+did not list it; it now does. The page also mentions Annex B.
