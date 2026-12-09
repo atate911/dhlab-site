@@ -414,7 +414,7 @@ DOC = {
 
                 ('eq', 'β = (L, B, ρ, c, K, Φc)',
                  'where L is the continuity level, B the boundary, ρ the resolution of comparison, c the context, K the '
-                 'characteristic set and Φc the characterization function for context c'),
+                 'characteristic set and Φc the characterization function for context c.'),
             ]),
 
             ('clause', '6.2', 'Level, boundary and resolution', [
@@ -450,7 +450,7 @@ DOC = {
 
                 ('eq', 'm preserves S ⊆ R  ⇔  ∀ (u, v) ∈ S :  (m(u), m(v)) ∈ R′  ∧  φc(u, v) = φc(m(u), m(v))',
                  'where R ⊆ V × V and R′ ⊆ V′ × V′ are the recorded relationships of states A and A′, m : V → V′ is the '
-                 'mapping, and φc is the characterization function Φc of DHLAB-STD-310 restricted to one relationship'),
+                 'mapping, and φc is the characterization function Φc of DHLAB-STD-310 restricted to one relationship.'),
 
                 ('note', "The condition is one-directional. Relationships of R′ that are not the image of a relationship "
                          "in S are not examined, so a dependency added by the transition is not detected by a finding "
@@ -473,7 +473,7 @@ DOC = {
 
                 ('eq', 'F(A, A′; β₂) = unchanged  ⇏  F(A, A′; β₁) = unchanged,   for β₁ ≠ β₂',
                  'where F(A, A′; β) is the finding for states A and A′ under basis β, and ⇏ denotes that the implication '
-                 'does not hold in general'),
+                 'does not hold in general.'),
 
                 "A successful assessment against new criteria therefore does not establish that the earlier assessment "
                 "would have produced the same result. Nor does the equivalence of two representations establish the "
@@ -777,7 +777,7 @@ DOC = {
 
                 ('eq', 'G(s) = 1 / (τs + 1),   τ ≈ 1 s',
                  'where s is the Laplace variable and τ the effective time constant; components of the pulsation above '
-                 'the corner frequency 1/(2πτ), approximately 0.16 Hz, were attenuated before reaching the controller'),
+                 'the corner frequency 1/(2πτ), approximately 0.16 Hz, were attenuated before reaching the controller.'),
 
                 ('figure', 'loop_response',
                  'Control valve position against time with the original, filtered measurement and the replacement, '

@@ -60,6 +60,7 @@ DOC = {
 | `('req', 'RC2-R-014', 'Statement using shall/should/may.', 'Inspection \| Analysis \| Demonstration \| Test \| Review of record')` | A requirement, with verification method. Also collected automatically into a requirements summary. |
 | `('table', 'Caption', ['Header', ...], [['cell', ...], ...], [0.2, 0.3, 0.5], 'col' \| 'full')` | A table. The fractions give column widths. `'col'` is one text column wide, `'full'` the page width. |
 | `('figure', 'key', 'Caption', 'col' \| 'full')` | A figure. The key must come from the list below. |
+| `('chart', 'bar' \| 'hbar' \| 'line' \| 'radar' \| 'heat' \| 'donut' \| 'scatter', 'Caption', 'col' \| 'full', {spec})` | A data chart drawn from figures already in the document (see Charts below). |
 | `('eq', 'E(q, c) = Σ wᵢ(c) · φᵢ(q, c)', 'where … (optional)')` | A displayed equation, numbered automatically. Plain Unicode only, no LaTeX. |
 | `('box', 'Title', [blocks])` | A shaded informative panel. |
 
@@ -77,6 +78,23 @@ DOC = {
 - `variant_tree`: families and their variants, with RC-330 marked unassigned.
 - `requirement_origins`: RQ-A, RQ-D, RQ-E and RQ-C feeding one requirement set.
 - `rc100`, `rc200`, `rc300`, `rc400`: the family figures.
+
+### Charts
+
+Charts restate what a table, list or clause has already said: counts of its rows, its words, its codes. They never
+introduce a number the text does not contain, and where a chart could be read as a measurement a NOTE says what it
+does not show ("The values are illustrative and are not data", "The area enclosed by a profile in this figure has no
+meaning"). Content modules stay chart-free: `source/brief_charts.py` adds charts at build time with `augment(DOC)`,
+deriving every value from the module's own tables so that a change to a table changes its chart.
+
+Spec keys: `labels` and `values` (or `series` as `[(name, values), ...]`), `ymax`/`ystep` or `xmax`/`xstep`,
+`ytitle`/`xtitle`; for `heat`, `rows`, `cols`, `values` (a matrix) and `legend`; `height`, `row`, `label_width` and
+`show_values` adjust layout. Counts get whole-number axes automatically; hbar labels size themselves.
+
+Every current (non-memo) document also gets an automatic informative annex, "Statistical summary of this document",
+built by `statistics()` in `brief_engine.py`: words by clause, requirements by verification method, revisions by year,
+citations of other documents by clause, and normative against informative words. Its closing note records that the
+counts exclude the annex, which would otherwise be counted in itself.
 
 ## Canon (must match the website)
 

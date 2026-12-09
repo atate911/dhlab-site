@@ -55,6 +55,9 @@ def walk(blocks, where, errs, stats, reqs):
         elif t == 'figure':
             if b[1] not in FIGURES: errs.append(f'{where}: unknown figure key {b[1]!r}')
             if len(b) > 3 and b[3] not in ('col', 'full'): errs.append(f'{where}: figure span {b[3]!r}')
+        elif t == 'chart':
+            from brief_figures import CHARTS
+            if b[1] not in CHARTS: errs.append(f'{where}: unknown chart kind {b[1]!r}')
         elif t == 'eq':
             text(b[1], where, errs, stats)
         elif t == 'box':
@@ -76,7 +79,8 @@ def text(s, where, errs, stats):
 
 def check(name):
     m = importlib.import_module(f'brief_{name}')
-    d = m.DOC; errs = []; stats = {'words': 0}; reqs = set()
+    from brief_charts import augment
+    d = augment(m.DOC); errs = []; stats = {'words': 0}; reqs = set()
     for k in REQUIRED:
         if k not in d: errs.append(f'missing key {k}')
     if d.get('kind') not in KINDS: errs.append(f"kind {d.get('kind')!r}")
@@ -98,6 +102,6 @@ def check(name):
 
 if __name__ == '__main__':
     names = sys.argv[1:] or [p.stem[6:] for p in sorted((ROOT / 'source').glob('brief_*.py'))
-                             if p.stem not in ('brief_engine', 'brief_figures')]
+                             if p.stem not in ('brief_engine', 'brief_figures', 'brief_charts')]
     ok = all([check(n) for n in names])
     sys.exit(0 if ok else 1)

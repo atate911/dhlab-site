@@ -434,5 +434,13 @@ thing a reader wants to another document or a later revision. Each has an annex 
 RC-002 ends with a 28-row clause correspondence table, and MD-025 explains why its revision 1.4 mapping cannot be made
 in reverse (512 designations onto 8 levels).
 
+**Charts throughout (after review).** The set was then modelled on AR-001's density: every current document gained
+charts that restate its own tables and clauses as data visualization (bars, horizontal bars, radar profiles, heat
+maps, donuts, step lines), each derived at build time from content already present, and an automatic annex,
+"Statistical summary of this document", that charts the document's own word counts, requirements, revisions and
+citations. Nothing new is introduced; the effort is visible and the information is not. Figures: AR-001 17,
+RC-002 21, MD-017 17, MD-025 13, IM-019 2, IM-027 2. Pages: AR-001 24, RC-002 28, MD-017 26, MD-025 21,
+IM-019 4, IM-027 4 (107 in all). Any glyph a text face lacks (τ, π, ⟨ ⟩) is now set from the math face.
+
 Content was drafted in parallel, AR-001 here and the rest by helpers working to the written brief. Every module was
 checked against the site's canon (`tests/check_briefs.py`, then by reading), and every page was proofed rendered.

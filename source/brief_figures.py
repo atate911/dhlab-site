@@ -10,6 +10,7 @@ import numpy as np
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon, PolyLine, Group, Circle, Image as RLImage
 from reportlab.graphics.charts.lineplots import LinePlot
 from reportlab.lib import colors
+from reportlab.pdfbase.pdfmetrics import stringWidth
 
 ROOT = Path(__file__).resolve().parents[1]
 NAVY = colors.HexColor('#101c25'); STEEL = colors.HexColor('#526f80'); RULE = colors.HexColor('#b6c4cb')
@@ -358,3 +359,213 @@ FIGURES = {
     'variant_tree': variant_tree, 'requirement_origins': requirement_origins,
     'rc100': _svg_family('100'), 'rc200': _svg_family('200'), 'rc300': _svg_family('300'), 'rc400': _svg_family('400'),
 }
+
+
+# ================================================================================================= charts
+# General charts whose data is supplied by the document. They are used to restate, in graphical form, what a
+# document already says in its tables and definitions. ('chart', kind, caption, span, spec) in a content module.
+HINK = colors.HexColor('#514d40'); HMID = colors.HexColor('#a39c86'); HLIGHT = colors.HexColor('#e2dccb')
+
+
+def _pal(spec):
+    if spec.get('memo'):
+        return dict(ink=HINK, line=HINK, grid=colors.HexColor('#cfc8b4'), fills=[HINK, HMID, HLIGHT, colors.HexColor('#7d7662')])
+    return dict(ink=NAVY, line=STEEL, grid=RULE, fills=[NAVY, STEEL, GREEN, MID, colors.HexColor('#8aa3b2')])
+
+
+def _axes(d, x0, y0, w, h, ymax, step, p, ytitle=None, fmt='{:g}'):
+    v = 0.0
+    while v <= ymax + 1e-9:
+        y = y0 + h * v / ymax
+        d.add(Line(x0, y, x0 + w, y, strokeColor=p['grid'], strokeWidth=0.25))
+        d.add(_t(x0 - 3, y - 2, fmt.format(v), 5.6, F, p['line'], 'end'))
+        v += step
+    d.add(Line(x0, y0, x0 + w, y0, strokeColor=p['line'], strokeWidth=0.6))
+    d.add(Line(x0, y0, x0, y0 + h, strokeColor=p['line'], strokeWidth=0.6))
+    if ytitle:
+        g = Group(_t(0, 0, ytitle, 5.8, FM, p['ink'], 'middle')); g.translate(7, y0 + h / 2); g.rotate(90); d.add(g)
+
+
+def _nice(v, integer=False):
+    if v <= 0:
+        return 1, 1
+    e = 10 ** math.floor(math.log10(v)); m = v / e
+    top = (1 if m <= 1 else 2 if m <= 2 else 5 if m <= 5 else 10) * e
+    step = top / 4 if top / e in (2, 1, 10) else top / 5
+    if integer and step < 1:          # counts are not divided into quarters
+        top, step = math.ceil(v) + 1, 1
+    return top, step
+
+
+def _ints(*seqs):
+    return all(float(x).is_integer() for s in seqs for x in s)
+
+
+def chart_bar(w, spec):
+    p = _pal(spec); labels = spec['labels']
+    series = spec.get('series') or [('', spec['values'])]
+    h = spec.get('height', 128); x0, y0 = 30, 26; cw, ch = w - x0 - 6, h - y0 - (18 if len(series) > 1 else 10)
+    vmax = spec.get('ymax') or max(max(v) for _, v in series)
+    top, step = (spec['ymax'], spec.get('ystep', spec['ymax'] / 4)) if spec.get('ymax') else _nice(vmax, _ints(*[v for _, v in series]))
+    d = Drawing(w, h); _axes(d, x0, y0, cw, ch, top, step, p, spec.get('ytitle'))
+    n, k = len(labels), len(series); gw = cw / n; bw = min(22, gw * 0.7 / k)
+    for i, lab in enumerate(labels):
+        gx = x0 + i * gw + (gw - bw * k) / 2
+        for j, (_, vals) in enumerate(series):
+            v = vals[i]; bh = ch * v / top
+            d.add(Rect(gx + j * bw, y0, bw - 0.8, bh, fillColor=p['fills'][j % len(p['fills'])], strokeColor=None))
+            if spec.get('show_values', True) and k == 1:
+                d.add(_t(gx + j * bw + bw / 2, y0 + bh + 2, f'{v:g}', 5.6, FM, p['ink'], 'middle'))
+        for li, part in enumerate(str(lab).split('\n')):
+            d.add(_t(x0 + i * gw + gw / 2, y0 - 8 - li * 6.5, part, 5.5, F, p['ink'], 'middle'))
+    if spec.get('xtitle'):
+        d.add(_t(x0 + cw / 2, 2, spec['xtitle'], 5.8, FM, p['ink'], 'middle'))
+    if k > 1:
+        lx = x0
+        for j, (nm, _) in enumerate(series):
+            d.add(Rect(lx, h - 9, 7, 5, fillColor=p['fills'][j % len(p['fills'])], strokeColor=None))
+            d.add(_t(lx + 10, h - 8.6, nm, 5.6, F, p['ink'])); lx += 16 + len(nm) * 2.9
+    return d
+
+
+def chart_hbar(w, spec):
+    p = _pal(spec); labels, vals = spec['labels'], spec['values']
+    need = max(stringWidth(str(l), F, 5.7) for l in labels) + 8
+    lab = spec.get('label_width') or min(max(need, 56), w * 0.46); rh = spec.get('row', 11)
+    h = len(labels) * rh + 30; d = Drawing(w, h)
+    x0, y0 = lab, 18; cw = w - lab - 24
+    top, step = (spec['xmax'], spec.get('xstep', spec['xmax'] / 4)) if spec.get('xmax') else _nice(max(vals), _ints(vals))
+    v = 0.0
+    while v <= top + 1e-9:
+        x = x0 + cw * v / top
+        d.add(Line(x, y0, x, h - 8, strokeColor=p['grid'], strokeWidth=0.25)); d.add(_t(x, y0 - 8, f'{v:g}', 5.5, F, p['line'], 'middle'))
+        v += step
+    for i, (l, v) in enumerate(zip(labels, vals)):
+        y = h - 10 - (i + 1) * rh + 2
+        d.add(_t(x0 - 4, y + 2, str(l), 5.7, F, p['ink'], 'end'))
+        d.add(Rect(x0, y, cw * v / top, rh - 3.5, fillColor=p['fills'][1 if i % 2 else 0], strokeColor=None))
+        d.add(_t(x0 + cw * v / top + 3, y + 2, f'{v:g}', 5.5, FM, p['ink']))
+    if spec.get('xtitle'):
+        d.add(_t(x0 + cw / 2, 1, spec['xtitle'], 5.8, FM, p['ink'], 'middle'))
+    return d
+
+
+def chart_line(w, spec):
+    p = _pal(spec); h = spec.get('height', 128); x0, y0 = 30, 26; cw, ch = w - x0 - 8, h - y0 - 18
+    xs = spec['x']; series = spec['series']
+    xmin, xmax = spec.get('xmin', min(xs)), spec.get('xmax', max(xs))
+    top, step = (spec['ymax'], spec.get('ystep', spec['ymax'] / 4)) if spec.get('ymax') else _nice(max(max(v) for _, v in series))
+    d = Drawing(w, h); _axes(d, x0, y0, cw, ch, top, step, p, spec.get('ytitle'))
+    X = lambda x: x0 + cw * (x - xmin) / ((xmax - xmin) or 1); Y = lambda y: y0 + ch * y / top
+    for xt in spec.get('xticks', xs):
+        d.add(_t(X(xt), y0 - 8, str(spec.get('xlabels', {}).get(xt, xt)), 5.5, F, p['line'], 'middle'))
+    for j, (nm, ys) in enumerate(series):
+        pts = []
+        for i, (x, y) in enumerate(zip(xs, ys)):
+            if spec.get('step') and pts:
+                pts += [X(x), pts[-1]]
+            pts += [X(x), Y(y)]
+        col = p['fills'][j % len(p['fills'])]
+        d.add(PolyLine(pts, strokeColor=col, strokeWidth=1.0 if j == 0 else 0.7, strokeDashArray=None if j == 0 else (2, 1.5)))
+        for i in range(0, len(pts), 2 if not spec.get('step') else 4):
+            d.add(Circle(pts[i], pts[i + 1], 1.5, fillColor=col, strokeColor=None))
+    lx = x0
+    for j, (nm, _) in enumerate(series):
+        if nm:
+            d.add(Line(lx, h - 7, lx + 10, h - 7, strokeColor=p['fills'][j % len(p['fills'])], strokeWidth=1))
+            d.add(_t(lx + 13, h - 9, nm, 5.6, F, p['ink'])); lx += 20 + len(nm) * 2.9
+    if spec.get('xtitle'):
+        d.add(_t(x0 + cw / 2, 2, spec['xtitle'], 5.8, FM, p['ink'], 'middle'))
+    return d
+
+
+def chart_radar(w, spec):
+    p = _pal(spec); axes = spec['axes']; series = spec['series']
+    h = spec.get('height', min(w * 0.82, 210)); d = Drawing(w, h)
+    cx, cy, r = w / 2, h / 2 + 4, min(w, h) * 0.34; n = len(axes)
+    ang = [math.pi / 2 - 2 * math.pi * i / n for i in range(n)]
+    for k in range(1, 5):
+        pts = []
+        for a in ang:
+            pts += [cx + r * k / 4 * math.cos(a), cy + r * k / 4 * math.sin(a)]
+        d.add(Polygon(pts, fillColor=None, strokeColor=p['grid'], strokeWidth=0.3))
+    for a, lab in zip(ang, axes):
+        d.add(Line(cx, cy, cx + r * math.cos(a), cy + r * math.sin(a), strokeColor=p['grid'], strokeWidth=0.3))
+        anchor = 'middle' if abs(math.cos(a)) < 0.3 else ('start' if math.cos(a) > 0 else 'end')
+        d.add(_t(cx + (r + 7) * math.cos(a), cy + (r + 7) * math.sin(a) - 2, lab, 5.6, FM, p['ink'], anchor))
+    for j, (nm, vals) in enumerate(series):
+        pts = []
+        for a, v in zip(ang, vals):
+            pts += [cx + r * v * math.cos(a), cy + r * v * math.sin(a)]
+        col = p['fills'][j % len(p['fills'])]
+        d.add(Polygon(pts, fillColor=None, strokeColor=col, strokeWidth=0.9 if j == 0 else 0.6,
+                      strokeDashArray=None if j % 2 == 0 else (2, 1.4)))
+    lx = 4
+    for j, (nm, _) in enumerate(series):
+        d.add(Line(lx, 6, lx + 10, 6, strokeColor=p['fills'][j % len(p['fills'])], strokeWidth=1,
+                   strokeDashArray=None if j % 2 == 0 else (2, 1.4)))
+        d.add(_t(lx + 13, 4, nm, 5.6, F, p['ink'])); lx += 20 + len(nm) * 2.9
+    return d
+
+
+def chart_heat(w, spec):
+    p = _pal(spec); rows, cols, M = spec['rows'], spec['cols'], spec['values']
+    lab = spec.get('label_width', 70); top = spec.get('col_label_height', 30)
+    cw = (w - lab - 4) / len(cols); rh = spec.get('row', 11)
+    h = len(rows) * rh + top + 14; d = Drawing(w, h)
+    vmax = max(max(r) for r in M) or 1
+    uniform = len({v for r in M for v in r if v}) == 1
+    for j, c in enumerate(cols):
+        g = Group(_t(0, 0, str(c), 5.4, F, p['ink'])); g.translate(lab + j * cw + cw / 2 + 2, h - top + 3); g.rotate(55); d.add(g)
+    for i, (rname, row) in enumerate(zip(rows, M)):
+        y = h - top - (i + 1) * rh
+        d.add(_t(lab - 4, y + rh / 2 - 2, str(rname), 5.6, F, p['ink'], 'end'))
+        for j, v in enumerate(row):
+            t = 0 if not v else 0.42 if uniform else 0.16 + 0.69 * v / vmax
+            fill = colors.Color(*[a + (b - a) * t for a, b in zip((1, 1, 1), (p['fills'][0].red, p['fills'][0].green, p['fills'][0].blue))])
+            d.add(Rect(lab + j * cw, y, cw, rh, fillColor=fill, strokeColor=p['grid'], strokeWidth=0.25))
+            if v and spec.get('show_values', True):
+                d.add(_t(lab + j * cw + cw / 2, y + rh / 2 - 2, f'{v:g}', 5.2, FM, colors.white if t > 0.55 else p['ink'], 'middle'))
+    d.add(_t(lab, 2, spec.get('legend', ''), 5.4, F, p['line']))
+    return d
+
+
+def chart_donut(w, spec):
+    p = _pal(spec); labels, vals = spec['labels'], spec['values']
+    h = spec.get('height', 120); d = Drawing(w, h)
+    cx, cy, r = min(w * 0.3, 70), h / 2, min(h * 0.4, 52); tot = float(sum(vals)) or 1
+    a0 = 90.0
+    for i, v in enumerate(vals):
+        a1 = a0 - 360 * v / tot; pts = [cx, cy]
+        steps = max(2, int(abs(a1 - a0) / 4))
+        for k in range(steps + 1):
+            a = math.radians(a0 + (a1 - a0) * k / steps); pts += [cx + r * math.cos(a), cy + r * math.sin(a)]
+        d.add(Polygon(pts, fillColor=p['fills'][i % len(p['fills'])], strokeColor=colors.white, strokeWidth=0.8))
+        a0 = a1
+    d.add(Circle(cx, cy, r * 0.55, fillColor=colors.white, strokeColor=None))
+    d.add(_t(cx, cy - 2, spec.get('center', f'{tot:g}'), 7, FT, p['ink'], 'middle'))
+    for i, (l, v) in enumerate(zip(labels, vals)):
+        y = h - 18 - i * 12
+        d.add(Rect(cx + r + 16, y, 7, 7, fillColor=p['fills'][i % len(p['fills'])], strokeColor=None))
+        d.add(_t(cx + r + 27, y + 1, f'{l}  ({v:g}, {100 * v / tot:.0f}%)', 5.8, F, p['ink']))
+    return d
+
+
+def chart_scatter(w, spec):
+    p = _pal(spec); h = spec.get('height', 130); x0, y0 = 30, 26; cw, ch = w - x0 - 8, h - y0 - 12
+    pts = spec['points']; xmax = spec.get('xmax', max(x for x, _ in pts)); ymax = spec.get('ymax', max(y for _, y in pts))
+    d = Drawing(w, h); _axes(d, x0, y0, cw, ch, ymax, spec.get('ystep', ymax / 4), p, spec.get('ytitle'))
+    for xt in spec.get('xticks', []):
+        d.add(_t(x0 + cw * xt / xmax, y0 - 8, f'{xt:g}', 5.5, F, p['line'], 'middle'))
+    for x, y in pts:
+        d.add(Circle(x0 + cw * x / xmax, y0 + ch * y / ymax, 1.7, fillColor=p['fills'][0], strokeColor=None))
+    if spec.get('fit'):
+        a, b = spec['fit']
+        d.add(Line(x0, y0 + ch * b / ymax, x0 + cw, y0 + ch * (a * xmax + b) / ymax, strokeColor=p['fills'][2 if not spec.get('memo') else 1], strokeWidth=0.8, strokeDashArray=(3, 2)))
+    if spec.get('xtitle'):
+        d.add(_t(x0 + cw / 2, 2, spec['xtitle'], 5.8, FM, p['ink'], 'middle'))
+    return d
+
+
+CHARTS = {'bar': chart_bar, 'hbar': chart_hbar, 'line': chart_line, 'radar': chart_radar, 'heat': chart_heat,
+          'donut': chart_donut, 'scatter': chart_scatter}

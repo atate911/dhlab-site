@@ -116,7 +116,8 @@ def main(which=None):
         except ModuleNotFoundError:
             print('skip', mod); continue
         importlib.reload(m)
-        d = m.DOC
+        from brief_charts import augment
+        d = augment(m.DOC)
         E.NumberedCanvas.total = E.NumberedCanvas.seen = None
         path = OUT / f"DHLAB-{d['id']}.pdf"
         n = E.build(d, FIGURES, path, cover(d))

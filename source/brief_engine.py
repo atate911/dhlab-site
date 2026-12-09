@@ -9,6 +9,7 @@ bibliography and an index, under running headers with "Page X of Y". Memoranda g
 Headings and captions inside the two-column runs report their page through an onDraw hook (ReportLab's
 BalancedColumns does not pass inner flowables to afterFlowable), so the contents and index are exact.
 """
+import math
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -50,6 +51,13 @@ pdfmetrics.registerFontFamily('Serif', normal='Serif', bold='SerifSemi', italic=
 pdfmetrics.registerFontFamily('Sans', normal='Sans', bold='SansMed', italic='Sans', boldItalic='SansMed')
 
 MATH = set('Σφψ∈⊆⊂→↦≤≥≠∘∀∃∅ᵢⱼ₀₁₂₃₄√∑∫∧∨¬⇒⇔≡≈∞∩∪ℝℕ′″')
+_CMAPS = [set(pdfmetrics.getFont(n).face.charToGlyph) for n in ('Serif', 'SerifIt', 'SerifSemi', 'Sans', 'SansMed')]
+_MATHMAP = set(pdfmetrics.getFont('Math').face.charToGlyph)
+
+
+def _needs_math(c):
+    # any glyph one of the text faces lacks is set from the math face, so no character prints as a box
+    return c in MATH or (ord(c) > 127 and ord(c) in _MATHMAP and any(ord(c) not in m for m in _CMAPS))
 
 
 def _style(name, **kw):
@@ -123,7 +131,7 @@ def inline(text, index_terms=(), base_url='https://www.dhlab.us/'):
 
 def _fmt(s, index_terms):
     s = re.sub(r'\*([^*]+)\*', r'<i>\1</i>', s)
-    s = ''.join(f'<font name="Math">{c}</font>' if c in MATH else c for c in s)
+    s = ''.join(f'<font name="Math">{c}</font>' if _needs_math(c) else c for c in s)
     for term in index_terms:
         pat = re.compile(r'(?<![\w-])(' + re.escape(term) + r')(?![\w-])', re.I)
         parts = re.split(r'(<[^>]+>)', s)          # never match inside a tag (or an index marker already placed)
@@ -352,6 +360,8 @@ class Renderer:
                 out.append(self.table(*b[1:]))
             elif t == 'figure':
                 out.append(self.figure(*b[1:]))
+            elif t == 'chart':
+                out.append(self.chart(*b[1:]))
             elif t == 'eq':
                 self.eq_n += 1
                 eq = Paragraph(inline(b[1]), ST['eq'])
@@ -392,6 +402,17 @@ class Renderer:
         # short tables stay whole; long ones may split across columns and pages (the header row repeats)
         keep = (lambda f: Keep(f, width)) if span == 'col' else KeepTogether
         return (keep([cap, tb, Spacer(1, 8)]) if len(rows) < 14 else [cap, tb, Spacer(1, 8)]), span
+
+    def chart(self, kind, caption, span='col', spec=None):
+        from brief_figures import CHARTS
+        spec = dict(spec or {})
+        if self.d.get('kind') == 'Internal memorandum':
+            spec['memo'] = True
+        self.fig_n += 1
+        width = self.colw if span == 'col' else self.fullw
+        drawing = CHARTS[kind](width, spec)
+        cap = Paragraph(_mark('fig', 0, f'Figure {self.fig_n} \u2014 {caption}') + f'Figure {self.fig_n} \u2014 {inline(caption)}', ST['cap'])
+        return (Keep([Spacer(1, 3), drawing, cap], width) if span == 'col' else KeepTogether([Spacer(1, 3), drawing, cap])), span
 
     def figure(self, key, caption, span='col'):
         self.fig_n += 1
@@ -529,11 +550,17 @@ def build(d, figures, out_path, render_cover):
             story += columns(r.blocks(items))
         annexes = list(d.get('annexes', []))
         for a, kind, title, items in annexes:
+            r.note_n = 0
             story += [PageBreak(), Paragraph(_mark('toc', 0, f'Annex {a} ({kind})  {title}') + f'Annex {a}', ST['annex']),
                       Paragraph(f'({kind})', ST['annex_k']), Paragraph(inline(title), ST['annex_t'])]
             story += columns(r.blocks(items))
+        a = chr(ord(annexes[-1][0]) + 1) if annexes else 'A'
+        story += [PageBreak(), Paragraph(_mark('toc', 0, f'Annex {a} (informative)  Statistical summary of this document') + f'Annex {a}', ST['annex']),
+                  Paragraph('(informative)', ST['annex_k']), Paragraph('Statistical summary of this document', ST['annex_t'])]
+        r.note_n = 0
+        story += columns(r.blocks(statistics(d, r)))
+        a = chr(ord(a) + 1)
         if r.reqs:
-            a = chr(ord(annexes[-1][0]) + 1) if annexes else 'A'
             story += [PageBreak(), Paragraph(_mark('toc', 0, f'Annex {a} (informative)  Summary of requirements') + f'Annex {a}', ST['annex']),
                       Paragraph('(informative)', ST['annex_k']), Paragraph('Summary of requirements', ST['annex_t']),
                       r.P(f'This annex reproduces the requirements of this document for convenience. Where this annex and the '
@@ -557,6 +584,90 @@ def build(d, figures, out_path, render_cover):
     doc._dh_index = index
     doc.multiBuild(story, canvasmaker=index.getCanvasMaker(NumberedCanvas), maxPasses=12)
     return NumberedCanvas.total
+
+
+DOC_CODES = ['AR-001', 'RC-002', 'MD-017', 'MD-025', 'CTR-004', 'STD-210', 'STD-310', 'STD-410', 'STD-900', 'IM-019', 'IM-027']
+
+
+def _texts(blocks):
+    for b in blocks:
+        if isinstance(b, str):
+            yield b
+        elif b[0] == 'clause':
+            yield from _texts(b[3])
+        elif b[0] in ('note', 'example', 'eq'):
+            yield b[1]
+        elif b[0] == 'list':
+            yield from b[1]
+        elif b[0] == 'term':
+            yield b[2]; yield b[3]; yield from (b[4] or [])
+        elif b[0] == 'req':
+            yield b[2]
+        elif b[0] == 'table':
+            for row in b[3]:
+                yield from (str(c) for c in row)
+        elif b[0] == 'box':
+            yield from _texts(b[2])
+
+
+def _informative(blocks):
+    for b in blocks:
+        if isinstance(b, str):
+            continue
+        if b[0] == 'clause':
+            yield from _informative(b[3])
+        elif b[0] in ('note', 'example'):
+            yield b[1]
+        elif b[0] == 'box':
+            yield from _texts(b[2])
+
+
+def statistics(d, r):
+    """The automatic annex: charts derived from the document itself, introducing nothing it does not contain."""
+    clauses = d['clauses']
+    words = [sum(len(t.split()) for t in _texts(items)) for _, _, items in clauses]
+    labels = [f'{n} {t}' if len(t) < 26 else f'{n} {t[:24]}\u2026' for n, t, _ in clauses]
+    out = ['The figures in this annex are derived from this document. They introduce no data that this document does not '
+           'contain, and are provided for readers who prefer its content in graphical form. Where a figure and the clause it '
+           'summarizes differ, the clause applies, including where the figure is more recent.']
+    out.append(('chart', 'hbar', 'Distribution of text by clause (words)', 'col',
+                {'labels': labels, 'values': words, 'xtitle': 'Words'}))
+    if r.reqs:
+        methods = {}
+        for _, _, v in r.reqs:
+            methods[v] = methods.get(v, 0) + 1
+        ms = sorted(methods, key=lambda k: -methods[k])
+        out.append(('chart', 'bar', 'Requirements of this document by method of verification', 'col',
+                    {'labels': [m.replace(' of ', ' of\n') if len(m) > 12 else m for m in ms], 'values': [methods[m] for m in ms],
+                     'ytitle': 'Requirements'}))
+    revs = d.get('revisions', [])[1:]
+    xs, ys = [], []
+    for row in revs:
+        try:
+            y = int(str(row[1])[:4]); v = float('.'.join(str(row[0]).split('.')[:2]))
+        except ValueError:
+            continue
+        xs.append(y); ys.append(v)
+    if len(xs) > 1:
+        out.append(('chart', 'line', 'Revision of this document against year of issue', 'col',
+                    {'x': xs, 'series': [('revision', ys)], 'step': True, 'ytitle': 'Revision', 'xtitle': 'Year of issue',
+                     'xticks': sorted(set(xs)), 'ymax': max(5, math.ceil(max(ys))), 'ystep': 1}))
+    allt = [' '.join(_texts(items)) for _, _, items in clauses]
+    codes = [c for c in DOC_CODES if c != d['id'] and any(c in t for t in allt)]
+    if codes:
+        M = [[t.count(c) for c in codes] for t in allt]
+        keep = [i for i, row in enumerate(M) if any(row)]
+        out.append(('chart', 'heat', 'Citations of other documents by clause', 'col',
+                    {'rows': [clauses[i][0] for i in keep], 'cols': codes, 'values': [M[i] for i in keep], 'label_width': 22,
+                     'legend': 'Number of citations. Citations of this document are not shown.'}))
+    inf = sum(len(t.split()) for _, _, items in clauses for t in _informative(items))
+    inf += sum(sum(len(t.split()) for t in _texts(items)) for _, k, _, items in d.get('annexes', []) if k == 'informative')
+    norm = sum(words) - sum(len(t.split()) for _, _, items in clauses for t in _informative(items))
+    norm += sum(sum(len(t.split()) for t in _texts(items)) for _, k, _, items in d.get('annexes', []) if k == 'normative')
+    out.append(('chart', 'donut', 'Normative and informative text (words)', 'col',
+                {'labels': ['Normative', 'Informative'], 'values': [norm, inf], 'center': f'{norm + inf:,}'}))
+    out.append(('note', 'The counts exclude this annex, which would otherwise be counted in itself.'))
+    return out
 
 
 def memo_head(r, d):
