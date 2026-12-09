@@ -410,3 +410,29 @@ straight (content in `source/rc14_documents.py`, rendered by `documents.py`; 12 
 
 Two fixes came with it. The overview's page said revision 4.1 "remains on the revision register", but the register
 did not list it; it now does. The page also mentions Annex B.
+
+## The publications, rebuilt as controlled engineering documents
+
+The six PDFs were web pages poured into a single column. They are now typeset like controlled engineering documents
+(details: `internal/technical-briefs.md`). The current documents have:
+- **A controlled cover:** document number, kind, title, abstract, a document-data table and a graded photo band.
+- **A document-control page:** roles by organizational unit (never people), revision history, a verbal-forms table
+  after the ISO/IEC Directives, and a notice.
+- **Contents with dot leaders and page numbers,** plus lists of figures and tables.
+- **Dense justified two-column clauses** set in a static cut of the site's serif, hyphenated, with full-width clause
+  headings, figures and tables between column runs.
+- **Document apparatus:** ISO-style terms with notes to entry, NOTE and EXAMPLE blocks, boxed requirements with
+  verification methods, numbered equations, normative and informative annexes, an automatic requirements summary, a
+  bibliography and an index with page numbers.
+- **Running headers and footers** with "Page X of Y" and "Uncontrolled when printed".
+
+The 2020 and 2022 memoranda keep a period layout instead: paper tint, a memo header block, numbered paragraphs and the
+singular THE DATA HAVEN LAB stamp.
+
+Pages: AR-001 22, RC-002 24, MD-017 25, MD-025 19, IM-019 4, IM-027 4 (98 in all, from 40). Every document defers the
+thing a reader wants to another document or a later revision. Each has an annex of questions it does not answer.
+RC-002 ends with a 28-row clause correspondence table, and MD-025 explains why its revision 1.4 mapping cannot be made
+in reverse (512 designations onto 8 levels).
+
+Content was drafted in parallel, AR-001 here and the rest by helpers working to the written brief. Every module was
+checked against the site's canon (`tests/check_briefs.py`, then by reading), and every page was proofed rendered.

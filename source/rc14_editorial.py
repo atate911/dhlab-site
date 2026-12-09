@@ -426,7 +426,7 @@ def apply_rc14(P):
 
     # Precision and freshness on early reference pages
     edit(P, 'resources/architecture-reference', 'Start here', 'The overview explains why HAVEN describes an arrangement at four levels and separates five architectural layers, and how the reference families express both. Readers new to the technology may prefer [HAVEN at a glance](technology/at-a-glance) before consulting the publication.')
-    add(P, 'resources/architecture-reference', 'What revision 4.2 changes', 'Section 07 now begins from the environment class rather than the reference family. Section 05 separates a change in requirements from a change in the way they are tested, and a definition of “this document” has been added. Revision 4.1 remains on the [revision register](resources/revisions) for records that cite it.', after='Start here')
+    add(P, 'resources/architecture-reference', 'What revision 4.2 changes', 'Clause 9 now begins from the environment class rather than the reference family. Clause 5 separates a change in requirements from a change in the way they are tested, and a definition of “this document” has been added (3.1.12). Revision 4.1 remains on the [revision register](resources/revisions) for records that cite it.', after='Start here')
     add(P, 'resources/architecture-reference', 'Questions readers bring to it', 'Annex B of the overview lists the questions most often brought to it and where each is addressed, including those addressed by placing them outside its scope.', after='What revision 4.2 changes')
     # The page above promises that revision 4.1 "remains on the revision register"; until now the register did not list it.
     import history

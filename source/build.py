@@ -3,7 +3,7 @@ from html import escape as e
 import json, shutil, os, re
 from content import P, MODELS
 from visuals import make_assets
-from documents import DOCS, generate
+from documents import DOCS
 P['resources/configuration-reference']=dict(title='Generalized Reference Configuration',deck='DHLAB-RC-002 · Revision 3.0',sections=[('Scope','Reference-family relationships and configuration-specific interpretation. The architectural basis is established in DHLAB-AR-001.')],links=['resources/architecture-reference','technology/configurations'])
 P['resources/continuity-methodology']=dict(title='Continuity Assessment Methodology',deck='DHLAB-MD-017 · Revision 2.1',sections=[('Scope','Assessment of significant relationships across configuration states.')],links=['technology/haven/scl','development/validation','resources/architecture-reference'])
 P['resources/architecture-reference']['links'].append('resources/configuration-reference')
@@ -78,8 +78,7 @@ def cited_block(path):
  if not path.startswith('resources/') or path in ('resources','resources/faq','resources/revisions','resources/archive') or len(CITED.get(path,[]))<2: return ''
  srcs=sorted(CITED[path],key=lambda q:(q.split('/')[0]!='resources',P[q]['title']))
  return f'<section class="cited-by"><h2>Referenced in</h2><p>{len(srcs)} pages and records refer to this one.</p><ul>'+''.join(f'<li>{link(q)}</li>' for q in srcs)+'</ul></section>'
-generate()
-# The release PDFs are the published documents; the regenerated copies differ only in metadata.
+# The publications are typeset by source/briefs.py into source/release-pdfs/; the build only copies them into place.
 for _pdf in (Path(__file__).resolve().parent/'release-pdfs').glob('DHLAB-*.pdf'): shutil.copy(_pdf, Path(__file__).resolve().parents[1]/'public'/_pdf.name)
 from rc13_visuals import layer_svgs, layer_figure, doc_card, LAYER_PAGES
 make_assets(Path(__file__).resolve().parents[1]/"public")
