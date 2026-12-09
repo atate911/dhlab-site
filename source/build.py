@@ -51,6 +51,8 @@ from rc13_keypages import apply as kp_apply, render as kp_render, KEY_PAGES
 kp_apply(P)
 from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS, ART
 apply_rc14(P)
+from rc15_editorial import apply_rc15
+apply_rc15(P)
 P['development/engagement']['stages']={'Stages and records':ENGAGEMENT_STAGES}
 P['applications/in-practice']['tables']={'Four levels, one replacement':(['Level','After the replacement','Why'],IN_PRACTICE_LEVELS)}
 for d in P.values(): d["links"] = list(dict.fromkeys(d["links"]))

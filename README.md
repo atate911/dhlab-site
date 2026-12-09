@@ -16,7 +16,7 @@
 
 **Credits:** photographs are from Unsplash, credited on /image-credits/. Fonts are under the SIL Open Font License (internal/font-licenses).
 
-A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (107 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
+A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (108 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
 
 ## Preview now
 

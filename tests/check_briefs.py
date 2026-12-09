@@ -102,6 +102,6 @@ def check(name):
 
 if __name__ == '__main__':
     names = sys.argv[1:] or [p.stem[6:] for p in sorted((ROOT / 'source').glob('brief_*.py'))
-                             if p.stem not in ('brief_engine', 'brief_figures', 'brief_charts')]
+                             if p.stem not in ('brief_engine', 'brief_figures', 'brief_charts', 'brief_addenda')]
     ok = all([check(n) for n in names])
     sys.exit(0 if ok else 1)

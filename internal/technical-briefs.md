@@ -91,6 +91,17 @@ Spec keys: `labels` and `values` (or `series` as `[(name, values), ...]`), `ymax
 `ytitle`/`xtitle`; for `heat`, `rows`, `cols`, `values` (a matrix) and `legend`; `height`, `row`, `label_width` and
 `show_values` adjust layout. Counts get whole-number axes automatically; hbar labels size themselves.
 
+### Late material (`source/brief_addenda.py`)
+
+The deepest reading is rewarded. `addenda(DOC)` runs before the charts and places notes, examples, table rows and
+bibliography entries in the second half of each document: statements that are laughable on reflection and
+defensible as written. Examples: the architecture is not falsifiable and is therefore offered as a reference, not a
+theory (AR-001 11.4); RFC 1149's birds make a mediated substrate, FS-2 (AR-001 6.1); requirements are requirements
+under the ISO Directives and sentences under RFC 8174 (RC-002 9); CRM consults CRM (MD-017 11.1); the documentation
+set's own designation is RMC[–:4:–] (MD-025 7.2); the 1999 date review is evidence both that no change was needed
+and that it was the reason none occurred (IM-027 7.4). Keep them late, keep them true under the documents' own
+definitions, and cite real publications exactly.
+
 Every current (non-memo) document also gets an automatic informative annex, "Statistical summary of this document",
 built by `statistics()` in `brief_engine.py`: words by clause, requirements by verification method, revisions by year,
 citations of other documents by clause, and normative against informative words. Its closing note records that the
@@ -192,7 +203,9 @@ Read the relevant site pages before writing (`site/<path>/index.html`, or `pytho
 
 - **Never break character.** Do not use "joke", "satire", "parody" or "fictional", and do not wink. The comedy is in
   sincerity, density and circularity.
-- **No people's names** anywhere: roles and units only.
+- **No people's names** anywhere: roles and units only. A principle may be named after its originator where the
+  name is the term of art (Simpson's paradox, Braess's paradox, Conway's law), and bibliography entries for real works
+  give title, venue and date without an author.
 - **No real companies or clients, no endorsements, no certification or compliance claims,** and no prices, purchasing
   or contact forms.
 - **Technical statements must be plausible** and must not be physically wrong. Real standards may appear in a
