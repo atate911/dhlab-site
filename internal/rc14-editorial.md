@@ -445,6 +445,44 @@ IM-019 4, IM-027 4 (107 in all). Any glyph a text face lacks (τ, π, ⟨ ⟩) i
 Content was drafted in parallel, AR-001 here and the rest by helpers working to the written brief. Every module was
 checked against the site's canon (`tests/check_briefs.py`, then by reading), and every page was proofed rendered.
 
+## Buried rewards, and beyond engineering (RC15)
+
+Two changes after launch, at the user's request.
+
+**The publications hold the strongest clues, deep down.** `source/brief_addenda.py` adds, to the second half of each
+document only, statements a patient reader will find laughable and nobody can show to be wrong:
+
+| Where | What a deep reader finds |
+|---|---|
+| AR-001 6.1 | RFC 1149 (datagrams by homing bird) cited as a substrate; printing makes it FS-2 |
+| AR-001 6.6 | Network practice's layer above the application is characterized at C3; a sixth layer was not added because RFC 1925 says one always can be |
+| AR-001 8.2 | The eight fallacies of distributed computing, assumed of the documentation set alone |
+| AR-001 10.2 | Weights are not disclosed to the arrangement, in case it reads evaluation records |
+| AR-001 11.4 | Nothing is inconsistent with the architecture, so it is not falsifiable and is offered as a reference, not a theory |
+| AR-001 12.1 | Gall's law (the architecture is not claimed to work); Conway's law (three domains and two functions, five layers; OIC corresponds to the interfaces) |
+| AR-001 Annex B | "Does HAVEN work?", "Has HAVEN ever failed?", cloud, AI, blockchain; a chart of questions answered there, of which one is: "Who uses HAVEN?" |
+| AR-001 Annex C | Whether an arrangement needs an architecture: no recorded requirement has said so |
+| RC-002 | RC-000 is the most-recorded designation; "works on my machine"; reselection until it agrees; RFC 2119 vs RFC 8174; backups; RC-400 is not four times RC-100, and RC-330 is not the mean of its neighbors |
+| MD-017 | Observer effect on records; "nothing changed, twice" after a restart; "works as designed"; significant figures; Brooks's law; CRM holds all four RACI roles (and a 100% donut); a requirement observed as reliably as a law of nature; Hofstadter's law; the method assessed under itself |
+| MD-025 | Not a technology readiness scale; the second law; the Peter principle; RMC[7:7:7] never recorded; the documentation set designated RMC[–:4:–]; maturity levels as KPIs |
+| IM-019 | The fourth meeting found the first three sufficient; completed within an allocation that was never made |
+| IM-027 | The 1999 date review: evidence that nothing was needed and the reason nothing happened |
+| Statistics annexes | Error bars omitted; percentages more precise than the classification supports |
+
+New bibliography entries are exact: RFC 793, 1149, 1925, 2119, 8174; *Datamation* (April 1968); *Papers in Monetary
+Economics* (1975); *Systemantics* (1975); *The Logic of Scientific Discovery*; *The Mythical Man-Month*; *The Peter
+Principle*. Pages: AR-001 24, RC-002 28, MD-017 27, MD-025 21, IM-019 4, IM-027 4 (108).
+
+**The site's double takes now reach other disciplines** (`source/rc15_editorial.py`): a Technology group in the FAQ
+(cloud, AI, blockchain, "written in English, with US spelling", open source "for a description that compiles to
+nothing", uptime), sprints; glossary terms Backup, Best practice, Legacy, Root cause, Single source of truth,
+Stakeholder, Synergy; Conway's law on Organizational structure; ROI on Principles; preferences on Methodology; KPIs on
+component-level optimization; an undated roadmap; "please do not tidy them first" on the engagement page; an annual
+review found unchanged on Recent developments (whose items are now in date order); backups as hypotheses on
+Redundancy; the 1999 check on Our heritage; the ninety-percent task on Technical completion; the robustness principle
+on Compatibility; the CAP theorem for two binders on Distributed realization; the speed of light on Foundational
+substrate; "all models are wrong" on System model; reproduced once on Validation. The engineering material stays.
+
 ## HAVEN is never defined
 
 Project owner: *"What HAVEN is should never be defined, even in the abstract sense. It could be almost anything ...
@@ -542,3 +580,11 @@ says the document "does not assess an architecture"), RC-002 ("generation 04 of 
 Generation 02 sense, the common reference record, is history and stays stated. Page counts are unchanged; the
 statistical summary annexes recount themselves; the four changed covers were regenerated.
 
+
+**After merging RC15.** RC15's Technology group in the FAQ and its five new Annex B rows answered by calling HAVEN an
+architecture ("HAVEN is an architecture, and an architecture is not hosted anywhere"; "a description that compiles to
+nothing"; "An architecture is not operated"). The jokes stay, moved onto arrangements and records: hosting and uptime
+are recorded for arrangements, "the same courtesy is extended to HAVEN" when a component is called intelligent, the
+records are the filing system, its documents are written in English with US spelling, and no license for HAVEN has
+been requested or refused. In Annex B, "Does HAVEN work?" is answered about the architecture of HAVEN, which 12.1
+relies on, and leaves HAVEN itself unanswered. Page counts are unchanged (108).

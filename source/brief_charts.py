@@ -79,6 +79,19 @@ def _short(s, n=34):
 
 # ------------------------------------------------------------------------------------------------------- documents
 def ar001(d):
+    # Annex B: how many of its questions are answered without sending the reader elsewhere
+    head, rows = rows_of(d, 'Questions and where they are addressed')
+    ref = re.compile(r'\d+\.\d|[Cc]lause|Annex|DHLAB|document|supplement|register|deliverables|glance|\(')
+    answered = [0 if ref.search(r[1]) else 1 for r in rows]
+    n = sum(answered)
+    said = {0: 'No question is answered there.', 1: 'One question is answered there.'}.get(n, f'{n} questions are answered there.')
+    insert_after(d, table('Questions and where they are addressed'),
+                 ('chart', 'hbar', 'Questions in this annex answered without reference to another clause or document',
+                  'col', {'labels': [r[0].rstrip('?') for r in rows], 'values': answered, 'xmax': 2, 'xstep': 1, 'row': 8.6,
+                           'xtitle': 'Questions answered'}),
+                 ('note', f'The figure is derived from the preceding table. {said} Each of the others is addressed by '
+                  'reference to another clause or document, or by being placed outside the scope of this document '
+                  '(Annex C).'))
     insert_after(d, table('Responsibilities of the architectural layers'),
                  ('chart', 'hbar', 'Questions for which each architectural layer is responsible', 'col',
                   {'labels': ['AE', 'ARL', 'SCL', 'RIC', 'FS'], 'values': [1, 1, 1, 1, 1], 'label_width': 30,
@@ -143,6 +156,11 @@ def rc002(d):
 
 
 def md017(d):
+    head, rows = rows_of(d, 'Responsibilities for the assessment record')
+    units = _count(r[1] for r in rows)
+    insert_after(d, table('Responsibilities for the assessment record'),
+                 ('chart', 'donut', 'Roles in the assessment record by unit', 'col',
+                  {'labels': list(units), 'values': list(units.values()), 'center': str(len(rows))}))
     combos = [[(n >> (3 - k)) & 1 for k in range(4)] for n in range(16)]
     insert_after(d, table('Independent outcomes of ordinary transitions at the four continuity levels'),
                  ('chart', 'heat', 'Combinations of findings at the four continuity levels', 'col',
@@ -253,6 +271,8 @@ AUGMENT = {'AR-001': ar001, 'RC-002': rc002, 'MD-017': md017, 'MD-025': md025, '
 
 def augment(doc):
     d = copy.deepcopy(doc)
+    from brief_addenda import addenda
+    addenda(d)
     fn = AUGMENT.get(d['id'])
     if fn:
         fn(d)

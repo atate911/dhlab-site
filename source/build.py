@@ -51,6 +51,8 @@ from rc13_keypages import apply as kp_apply, render as kp_render, KEY_PAGES
 kp_apply(P)
 from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS, ART
 apply_rc14(P)
+from rc15_editorial import apply_rc15
+apply_rc15(P)
 # HAVEN is never defined, and never left vague: one presupposing clause per deep page (source/haven_drift.py)
 import haven_drift
 haven_drift.apply(P)

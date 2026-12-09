@@ -667,6 +667,10 @@ def statistics(d, r):
     out.append(('chart', 'donut', 'Normative and informative text (words)', 'col',
                 {'labels': ['Normative', 'Informative'], 'values': [norm, inf], 'center': f'{norm + inf:,}'}))
     out.append(('note', 'The counts exclude this annex, which would otherwise be counted in itself.'))
+    out.append(('note', 'Error bars are omitted. No figure in this annex is a measurement, and none has an '
+                'uncertainty other than that of counting.'))
+    out.append(('note', 'Proportions are given to the nearest whole percent, which is more precision than the '
+                'classification of text as normative or informative supports.'))
     return out
 
 
