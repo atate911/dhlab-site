@@ -272,6 +272,8 @@ assets=OUT/'assets'; assets.mkdir(exist_ok=True)
 for f in assets.iterdir():
  if f.name!='data.js' and not (ROOT/'public'/f.name).exists(): f.unlink()  # retired assets
 for f in (ROOT/'public').iterdir(): shutil.copy(f,assets/f.name)
+# The shipped stylesheet carries no comments: they are working notes, kept in public/site.css only.
+_css=assets/'site.css'; _css.write_text(re.sub(r'\n{2,}','\n',re.sub(r'/\*.*?\*/','',_css.read_text(),flags=re.S)))
 (assets/'data.js').write_text('window.DH_DATA='+json.dumps({'pages':[{'path':url(p),'title':d['title'],'deck':d['deck'],'sections':[(h,__import__('re').sub(r'\[([^\]]+)\]\([a-z0-9/-]+\)',r'\1',t)) for h,t in d['sections'] if not h.startswith('§ ')]} for p,d in P.items()],'models':MODELS},ensure_ascii=False)+';')
 # Verify all local hyperlinks point to an existing file or page.
 from html.parser import HTMLParser
