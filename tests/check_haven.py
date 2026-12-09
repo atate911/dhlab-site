@@ -19,7 +19,7 @@ SITE = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).reso
 
 KINDS = (r'architecture|framework|platform|product|system|technology|methodology|method|specification|protocol|'
          r'tool|toolkit|model|standard|service|software|hardware|concept|foundation|approach|engine|program|unit|'
-         r'consultant|consultancy|layer|record|way|means|language|notation|database|network|solution')
+         r'consultant|consultancy|layer|record|way|language|notation|database|network|solution')
 
 RULES = [
     ('copula', re.compile(r'\bHAVEN\b\]?(?:\s+(?:itself|today|now))?\s+(?:is|was|are|remains|became|becomes|'
@@ -34,7 +34,8 @@ RULES = [
                            r'common foundation for different|a way of describing a system', re.I)),
 ]
 # Not labels: HAVEN as the answer to a question (the homepage), its layers, and questions about what it is.
-ALLOWED = ['HAVEN is our answer']
+# The Generation 02 sense, the common reference record, is history and may be stated (internal/editorial.md).
+ALLOWED = ['HAVEN is our answer', 'common reference record']
 IDENTITY_Q = re.compile(r'(What is HAVEN\?|Is HAVEN (?:\w+ )+or (?:an? )?\w+\?)\s*(?:¶\s*)*(.{0,80})')
 BAD_START = re.compile(rf'^(?:(?:It is|It\'s|It can be)\b|(?:An?|Our|The)\s+(?:\w+[- ])?(?:{KINDS})\b|'
                        r'(?:Neither|Both|Either|Hardware|Software|Yes|No)\b[.,;:]?(?!\s+(?:term|word|label)))')

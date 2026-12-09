@@ -6,3 +6,6 @@ __pycache__/
 tests/.links.js
 *.zip
 .DS_Store
+
+# technical publication build caches
+source/.cache-*

@@ -411,6 +411,40 @@ straight (content in `source/rc14_documents.py`, rendered by `documents.py`; 12 
 Two fixes came with it. The overview's page said revision 4.1 "remains on the revision register", but the register
 did not list it; it now does. The page also mentions Annex B.
 
+## The publications, rebuilt as controlled engineering documents
+
+The six PDFs were web pages poured into a single column. They are now typeset like controlled engineering documents
+(details: `internal/technical-briefs.md`). The current documents have:
+- **A controlled cover:** document number, kind, title, abstract, a document-data table and a graded photo band.
+- **A document-control page:** roles by organizational unit (never people), revision history, a verbal-forms table
+  after the ISO/IEC Directives, and a notice.
+- **Contents with dot leaders and page numbers,** plus lists of figures and tables.
+- **Dense justified two-column clauses** set in a static cut of the site's serif, hyphenated, with full-width clause
+  headings, figures and tables between column runs.
+- **Document apparatus:** ISO-style terms with notes to entry, NOTE and EXAMPLE blocks, boxed requirements with
+  verification methods, numbered equations, normative and informative annexes, an automatic requirements summary, a
+  bibliography and an index with page numbers.
+- **Running headers and footers** with "Page X of Y" and "Uncontrolled when printed".
+
+The 2020 and 2022 memoranda keep a period layout instead: paper tint, a memo header block, numbered paragraphs and the
+singular THE DATA HAVEN LAB stamp.
+
+Pages: AR-001 22, RC-002 24, MD-017 25, MD-025 19, IM-019 4, IM-027 4 (98 in all, from 40). Every document defers the
+thing a reader wants to another document or a later revision. Each has an annex of questions it does not answer.
+RC-002 ends with a 28-row clause correspondence table, and MD-025 explains why its revision 1.4 mapping cannot be made
+in reverse (512 designations onto 8 levels).
+
+**Charts throughout (after review).** The set was then modelled on AR-001's density: every current document gained
+charts that restate its own tables and clauses as data visualization (bars, horizontal bars, radar profiles, heat
+maps, donuts, step lines), each derived at build time from content already present, and an automatic annex,
+"Statistical summary of this document", that charts the document's own word counts, requirements, revisions and
+citations. Nothing new is introduced; the effort is visible and the information is not. Figures: AR-001 17,
+RC-002 21, MD-017 17, MD-025 13, IM-019 2, IM-027 2. Pages: AR-001 24, RC-002 28, MD-017 26, MD-025 21,
+IM-019 4, IM-027 4 (107 in all). Any glyph a text face lacks (τ, π, ⟨ ⟩) is now set from the math face.
+
+Content was drafted in parallel, AR-001 here and the rest by helpers working to the written brief. Every module was
+checked against the site's canon (`tests/check_briefs.py`, then by reading), and every page was proofed rendered.
+
 ## HAVEN is never defined
 
 Project owner: *"What HAVEN is should never be defined, even in the abstract sense. It could be almost anything ...
@@ -428,8 +462,8 @@ What changed (pages, search index, meta descriptions, alt text and figures, and 
   (FAQ) and "This document does not classify HAVEN either way" (Annex B.3), which also removes the old contradiction
   between "either, or both" and "Neither". Implementation or architecture: "Neither term is applied to HAVEN in
   current documents", which is now true and checked.
-- **The definition loop has no category in it.** AR-001 0.3.4 says see CTR-004; the register now says "The subject of
-  DHLAB-AR-001"; Annex B.1 says "The subject of this document (0.3.4)".
+- **The definition loop has no category in it.** AR-001 term 3.1.11 says see CTR-004; the register now says "The subject
+  of DHLAB-AR-001"; Annex B says "The subject of this document (3.1.11)".
 - **Annex B no longer labels by elimination.** B.2: the name "is used without expansion in all current documents",
   and the supplement records earlier usage of the name (so the pointer no longer promises an expansion). B.4:
   purchase and installation are not defined in the document. B.5: users are not recorded. B.6: cost belongs to a
@@ -479,17 +513,17 @@ after RC14 by `build.py`:
 Each reading is rewarded on one page and undercut on another (`TRAPS` in the ledger). The framework reading from the
 Technology pages meets "how HAVEN is described, not HAVEN"; the agent reading meets a regime and a register code; the
 person reading meets a channel and a set of cabinets. No page contradicts itself, so a credulous reader sees nothing.
-The Overview carries two of the clauses (sections 06 and 08) because it includes those pages; the definitive account
-is where incompatible readings should finally sit side by side. MD-017 carries the validation clause.
+The clauses are on web pages only: the publications are written separately (`source/brief_*.py`) and keep to the
+never-defined rule without drift.
 
 **The site no longer asks the question for the visitor.** "Is HAVEN hardware or software?" and "Is HAVEN an
 implementation or an architecture?" left the FAQ: at two clicks they were active devices, odd to a credulous reader at
-once. Both now live only in Annex B (B.3, now "This document does not classify HAVEN.", and a new B.4: "Neither term is applied to HAVEN in current documents (0.1,
-0.3.4)", where 0.1 is the scope that "describes the generalized architecture of HAVEN"). The FAQ keeps "What is
+once. Both now live only in the Overview's Annex B ("This document does not classify HAVEN.", and a new row: "Neither term
+is applied to HAVEN in current documents (clause 1, 3.1.11)", where clause 1 is the scope that "describes the
+generalized architecture of HAVEN"). The FAQ keeps "What is
 HAVEN?", whose absence would itself be odd, and answers it fluently with what HAVEN does; the "subject of the
 Overview" opener from the previous pass is gone from the FAQ and stays in the register and Annex B.1. "Is HAVEN
-installed?" stays: it presupposes installability, one more reading, without asking about category. Annex B was
-tightened to stay on one page (the Overview remains 18 pages).
+installed?" stays: it presupposes installability, one more reading, without asking about category.
 
 `tests/check_haven.py` now also checks the ledger: every clause is present in the built page, no page holds two, and
 none is fewer than two clicks from the homepage through page content.
@@ -498,4 +532,13 @@ none is fewer than two clicks from the homepage through page content.
 - If testers converge on one kind, find which clause is doing it and weaken it, or strengthen its undercut.
 - If nobody notices any drift, the clauses are on pages testers do not reach; move one or two from three clicks to two.
 - If the correspondence clause reads as a joke rather than routing, cut it: it is the one closest to a punchline.
+
+**After merging the rebuilt publications.** The rebuild (above) had been written from the Overview as it stood before
+the never-defined pass, so the rule was ported into the new content: AR-001 (abstract, scope, reading order, the note
+to 3.1.11, Annex A and the Annex B table, with the new implementation-or-architecture row), MD-017 (abstract and its
+abbreviation list, whose note now reads "HAVEN is used without expansion"), MD-025 (scope, and C.7, which no longer
+says the document "does not assess an architecture"), RC-002 ("generation 04 of HAVEN" throughout) and IM-019, whose
+2020 terminology table gives the subsequent usage as "HAVEN, unqualified" rather than "HAVEN (the architecture)". The
+Generation 02 sense, the common reference record, is history and stays stated. Page counts are unchanged; the
+statistical summary annexes recount themselves; the four changed covers were regenerated.
 

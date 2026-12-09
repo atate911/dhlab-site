@@ -16,7 +16,7 @@
 
 **Credits:** photographs are from Unsplash, credited on /image-credits/. Fonts are under the SIL Open Font License (internal/font-licenses).
 
-A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (40 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
+A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (107 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
 
 ## Preview now
 
@@ -96,7 +96,7 @@ The server deploys the committed `site/` folder, so after a rebuild commit `site
 
 Optional browser smoke checks: install Playwright for Python and Chromium, set `CHROMIUM_PATH` to your browser binary if needed, and run `python3 tests/browser_smoke.py`. This test injects the exact generated assets rather than using HTTP browser navigation. The static test independently serves the site over HTTP and checks endpoints. `node --check public/site.js` checks JavaScript syntax.
 
-The content base is `source/content.py`, with successive editorial passes applied in `source/build.py`; release refinements are in `source/rc_editorial.py` and `source/engagement.py` and `source/homepage.py`. The clauses that presuppose what HAVEN is, one per deep page, are listed in `source/haven_drift.py`. Publication generator: `source/documents.py`. CSS and JS: `public/`. The compiled site is already included. Private editorial records and visitor-testing guide are in `internal/`.
+The content base is `source/content.py`, with successive editorial passes applied in `source/build.py`; release refinements are in `source/rc_editorial.py` and `source/engagement.py` and `source/homepage.py`. Technical publications: `source/briefs.py` (see below). CSS and JS: `public/`. The compiled site is already included. Private editorial records and visitor-testing guide are in `internal/`. The clauses that presuppose what HAVEN is, one per deep page, are listed in `source/haven_drift.py`.
 
 ## Release status
 
@@ -173,8 +173,15 @@ The public pages now share one corporate house voice: `source/rc13_copy.py`, wit
 ## RC13 visual pass
 - **Photographs:** keep ungraded masters in `source/photo-masters/`. Run `python3 source/tools/photo_grade.py` after adding or changing one; it writes graded files to `public/`.
 - **Focal points:** live in `FOCUS` in `source/rc12_photos.py`.
-- **Document covers:** regenerate with `python3 source/rc13_visuals.py source/release-pdfs`, which needs `pdftoppm`.
-- **Release PDFs:** live in `source/release-pdfs/`, and the build restores them automatically.
+- **Technical publications:** typeset by `python3 source/briefs.py` (all) or `python3 source/briefs.py rc002` (one), into
+  `source/release-pdfs/`, which the build copies into place.
+  - Content: `source/brief_<id>.py`. Engine: `source/brief_engine.py`. Figures: `source/brief_figures.py`.
+  - Format, canon and house rules: `internal/technical-briefs.md`.
+  - Check the content first with `python3 tests/check_briefs.py`.
+  - Needs ReportLab, `pyphen` (hyphenation) and `svglib` (logos and family drawings).
+- **Document cover thumbnails** for the website: regenerate with
+  `PYTHONPATH=source python3 -c "import rc13_visuals; rc13_visuals.covers('source/release-pdfs')"`, which needs
+  `pdftoppm`.
 
 See internal/rc13-design.md.
 
