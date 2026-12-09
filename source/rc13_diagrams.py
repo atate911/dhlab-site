@@ -102,7 +102,7 @@ def texture(key, z, rng):
 def haven_svg(highlight='scl', title=True):
     rng = random.Random(7)
     uid = highlight or 'none'
-    g = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="HAVEN five-layer architectural model">',
+    g = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Five-layer generalized architecture of HAVEN">',
          '<defs>',
          f'<radialGradient id="bg-{uid}" cx="40%" cy="55%" r="75%"><stop offset="0" stop-color="#22374a"/><stop offset=".55" stop-color="{NAVY_900}"/><stop offset="1" stop-color="{NAVY_950}"/></radialGradient>',
          f'<pattern id="grid-{uid}" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e9eff2" stroke-opacity=".035"/></pattern>',

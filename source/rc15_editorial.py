@@ -28,12 +28,12 @@ def _insert_term(P, name, text, before):
 
 FAQ_TECHNOLOGY = [
     ('§ Technology', ''),
-    ('Is HAVEN hosted in the cloud?', 'HAVEN is an architecture, and an architecture is not hosted anywhere. An arrangement described with it can run on equipment someone else operates, and its realization record says whose. The architecture is the same either way, which is rather the point of it.'),
-    ('Does HAVEN use artificial intelligence?', 'No part of the architecture infers anything. Arrangements described with it often contain components that do, and those are characterized like any other component, at the same four levels. Calling a component intelligent does not change its characterization. [Our heritage](organization/heritage) has a short note on where machine learning fits.'),
-    ('Is HAVEN a blockchain?', 'Our records are never edited, each revision refers to the one before it, and superseded revisions stay readable. We have been told this makes HAVEN a blockchain. It makes it a filing system, and the [revision register](resources/revisions) is the ledger.'),
-    ('Which programming language is HAVEN written in?', 'English, with US spelling. HAVEN is an architecture, so there is no code to write it in. The people who build arrangements from it use whichever languages their arrangements need.'),
-    ('Is HAVEN open source?', 'The architecture is published in full in the [General Architecture Overview](resources/architecture-reference). The licensing question rarely arises for a description that compiles to nothing.'),
-    ('What is HAVEN’s uptime?', 'An architecture is not operated, so it has no uptime and no downtime. It has also never had an outage, which follows from the same fact and should not be quoted as a statistic.'),
+    ('Is HAVEN hosted in the cloud?', 'Hosting is recorded for arrangements. An arrangement described with HAVEN can run on equipment someone else operates, and its realization record says whose. Nothing about HAVEN changes either way, which is rather the point of it.'),
+    ('Does HAVEN use artificial intelligence?', 'Arrangements described with HAVEN often contain components that infer things, and those are characterized like any other component, at the same four levels. Calling a component intelligent does not change its characterization, and the same courtesy is extended to HAVEN. [Our heritage](organization/heritage) has a short note on where machine learning fits.'),
+    ('Is HAVEN a blockchain?', 'Our records are never edited, each revision refers to the one before it, and superseded revisions stay readable. We have been told this makes HAVEN a blockchain. It makes the records a filing system, and the [revision register](resources/revisions) is the ledger.'),
+    ('Which programming language is HAVEN written in?', 'Its documents are written in English, with US spelling. The people who build arrangements with it use whichever languages their arrangements need.'),
+    ('Is HAVEN open source?', 'Everything published about HAVEN is in the [General Architecture Overview](resources/architecture-reference), in full. No license for HAVEN has been requested, and none has been refused.'),
+    ('What is HAVEN’s uptime?', 'Uptime is recorded for arrangements, and each realization record gives its own. No outage of HAVEN has been recorded, which should not be quoted as a statistic.'),
 ]
 
 TERMS = [  # (term, definition, insert before)

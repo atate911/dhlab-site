@@ -22,9 +22,9 @@ FOREWORD = [
 
 GENERAL = [
     ('0.1', 'Scope', [
-        'This document describes the generalized HAVEN architecture: the four levels at which an arrangement is '
-        'described, the five layers that keep them apart, and the reference families through which the '
-        'architecture is expressed.',
+        'This document describes the generalized architecture of HAVEN: the four levels at which an arrangement is '
+        'described, the five layers that keep them apart, and the reference families through which HAVEN is '
+        'expressed.',
         'It does not describe a configuration, a realization or an environment. Each of these is described with '
         'reference to this document. Matters outside its scope are listed in Annex C.']),
     ('0.2', 'Normative references', [
@@ -57,41 +57,43 @@ GENERAL = [
         'A statement that an arrangement is “HAVEN-compliant” has no defined meaning under this document.']),
     ('0.5', 'Reading order', [
         'Sections 01 to 09 can be read in any order; the order given is recommended. Readers unfamiliar with the '
-        'terms should read 0.3 first. Readers new to the architecture may prefer [HAVEN at a '
+        'terms should read 0.3 first. Readers new to HAVEN may prefer [HAVEN at a '
         'glance](technology/at-a-glance), which refers to this document for the complete account.']),
 ]
 
 ANNEXES = [
     ('A', 'informative', 'Summary', [
-        'A.1  HAVEN describes an arrangement at four levels (04), so that a change at one level is not mistaken for '
+        'A.1  An arrangement is described at four levels (04), so that a change at one level is not mistaken for '
         'a change at another (01). Relationships are recorded apart from the elements that carry them (03), on a '
         'substrate that can be physical, logical or both (02). A comparison states what it preserves (04). A change '
         'in circumstances is distinguished from a change in the arrangement (05), and an exchange that works from '
-        'one that means the same thing at both ends (06). Four reference families express the architecture (07); '
-        'none of them is the architecture (0.4).',
+        'one that means the same thing at both ends (06). Four reference families express HAVEN (07), and a '
+        'configuration conforms to its family rather than to this document (0.4).',
         'A.2  This annex is informative. It introduces no requirement and resolves no question that the body leaves '
         'open.']),
     ('B', 'informative', 'Questions this document does not answer', [
-        'The questions below are those most often brought to this document. Each is listed with the place where it '
-        'is addressed, including where it is addressed by being placed outside the scope of this document.',
-        ('qa', 'B.1  What is HAVEN?', 'The architecture described in this document (see DHLAB-CTR-004).'),
-        ('qa', 'B.2  What does HAVEN stand for?', 'HAVEN is not an abbreviation in the current terminology. Earlier '
-         'usage is recorded in the [historical terminology supplement](resources/archive/terminology-history).'),
-        ('qa', 'B.3  Is HAVEN hardware or software?', 'Neither. A substrate can be physical, logical or both (02); '
-         'the architecture is not a substrate.'),
-        ('qa', 'B.4  Can HAVEN be purchased or installed?', 'An architecture is described, not supplied (0.4). What '
-         'an engagement delivers is set out in [Technical deliverables](development/deliverables).'),
-        ('qa', 'B.5  Who uses HAVEN?', 'Arrangements are described using HAVEN; organizations do not use it as such. '
-         'Engagement records are not published.'),
-        ('qa', 'B.6  What does HAVEN cost?', 'Cost is a characteristic of a realization (0.3.3), not of the '
-         'architecture.'),
-        ('qa', 'B.7  Is HAVEN complete?', 'Maturity is assessed separately for each dimension (DHLAB-MD-025). '
-         'Completeness is not one of them.'),
-        ('qa', 'B.8  Which reference family is best?', 'Each is the most suitable for the distinction it was chosen '
+        'The questions below are those most often brought to this document, each with the place where it is '
+        'addressed, including by being placed outside its scope.',
+        ('qa', 'B.1  What is HAVEN?', 'The subject of this document (0.3.4).'),
+        ('qa', 'B.2  What does HAVEN stand for?', 'The name is used without expansion in all current documents. '
+         'Earlier usage of the name is recorded in the [historical terminology supplement](resources/archive/terminology-history).'),
+        ('qa', 'B.3  Is HAVEN hardware or software?', 'This document does not classify HAVEN. A substrate can be '
+         'physical, logical or both (02).'),
+        ('qa', 'B.4  Is HAVEN an implementation or an architecture?', 'Neither term is applied to HAVEN in current '
+         'documents (0.1, 0.3.4).'),
+        ('qa', 'B.5  Can HAVEN be purchased or installed?', 'Neither purchase nor installation is defined in this document. '
+         'What an engagement delivers is set out in [Technical deliverables](development/deliverables).'),
+        ('qa', 'B.6  Who uses HAVEN?', 'Users are not recorded in this document. Engagement records are '
+         'not published.'),
+        ('qa', 'B.7  What does HAVEN cost?', 'Cost is a characteristic of a realization (0.3.3), and this '
+         'document describes none (0.1).'),
+        ('qa', 'B.8  Is HAVEN complete?', 'Maturity is assessed for each dimension separately (DHLAB-MD-025); '
+         'completeness is not one.'),
+        ('qa', 'B.9  Which reference family is best?', 'Each is the most suitable for the distinction it was chosen '
          'to preserve (07).'),
-        ('qa', 'B.9  Where should a new reader start?', 'With [HAVEN at a glance](technology/at-a-glance), which '
+        ('qa', 'B.10  Where should a new reader start?', 'With [HAVEN at a glance](technology/at-a-glance), which '
          'refers to this document for the complete account.'),
-        ('qa', 'B.10  Is this document the definitive account?', 'Of generation 04, at the revision in force '
+        ('qa', 'B.11  Is this document the definitive account?', 'Of generation 04, at the revision in force '
          '(0.3.5).')]),
     ('C', 'normative', 'Matters outside the scope of this document', [
         ('item', 'C.1  The selection of a configuration: DHLAB-RC-002.'),

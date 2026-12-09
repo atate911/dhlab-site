@@ -12,7 +12,7 @@ DOC = {
     'rev': '4.2', 'date': '04 November 2026', 'status': 'Current',
     'supersedes': 'Revision 4.1 (2025-05-19), except for records that cite it',
     'owner': 'Systems Architecture (SA)',
-    'abstract': 'This document describes the generalized HAVEN architecture of generation 04. It establishes the four '
+    'abstract': 'This document describes the generalized architecture of HAVEN, generation 04. It establishes the four '
                 'levels at which an arrangement is characterized (structure, relationships, representation and '
                 'significance in use), the five architectural layers that keep a change at one level from being '
                 'mistaken for a change at another, the interfaces between those layers, and the reference families '
@@ -81,7 +81,7 @@ DOC = {
         ]),
         ('clause', '0.3', 'Reading order', [
             'Clauses 5 to 12 can be read in any order; the order given is recommended. Readers unfamiliar with the '
-            'terms should read clause 3 first. Readers new to the architecture may prefer [HAVEN at a '
+            'terms should read clause 3 first. Readers new to HAVEN may prefer [HAVEN at a '
             'glance](technology/at-a-glance), which refers to this document for the complete account.',
             'A summary of this document is given in Annex A. The summary is informative and is intended for readers '
             'who have read this document.',
@@ -96,7 +96,7 @@ DOC = {
     ],
     'clauses': [
         ('1', 'Scope', [
-            'This document describes the generalized HAVEN architecture: the four levels at which an arrangement is '
+            'This document describes the generalized architecture of HAVEN: the four levels at which an arrangement is '
             'characterized, the five layers that keep those levels apart, the interfaces between the layers, and the '
             'reference families through which the architecture is expressed.',
             'This document specifies principles and requirements for the description of arrangements using the '
@@ -148,8 +148,8 @@ DOC = {
                  'DHLAB-CTR-004'),
                 ('term', '3.1.10', 'interface designation', 'record of what a boundary between layers does, made '
                  'without regard to what the boundary looks like', [], 'DHLAB-STD-210, modified'),
-                ('term', '3.1.11', 'HAVEN', 'see DHLAB-CTR-004', ['DHLAB-CTR-004 defines HAVEN as the generalized '
-                 'architecture described in DHLAB-AR-001.'], None),
+                ('term', '3.1.11', 'HAVEN', 'see DHLAB-CTR-004', ['DHLAB-CTR-004 gives HAVEN as the subject of '
+                 'DHLAB-AR-001.'], None),
                 ('term', '3.1.12', 'this document', 'DHLAB-AR-001 at the revision cited or, where no revision is cited, '
                  'at the revision in force when the citation is read', ['A citation of this document made before '
                  'revision 4.2 does not refer to 3.1.12.', 'A citation of this document made after revision 4.2 and '
@@ -520,12 +520,12 @@ DOC = {
     ],
     'annexes': [
         ('A', 'informative', 'Summary', [
-            'A.1  HAVEN describes an arrangement at four levels (7.1), so that a change at one level is not mistaken for '
+            'A.1  An arrangement is described at four levels (7.1), so that a change at one level is not mistaken for '
             'a change at another (5.1). Relationships are recorded apart from the elements that carry them (5.2, 6.2), '
             'on a substrate that can be physical, logical or both (6.1). A comparison states what it preserves (5.3, '
             '6.3). A change in circumstances is distinguished from a change in the arrangement (5.4, 6.4), and an '
             'exchange that works from one that means the same thing at both ends (clause 8). Four reference families '
-            'express the architecture (clause 9); none of them is the architecture (clause 4).',
+            'express HAVEN (clause 9), and a configuration conforms to its family rather than to this document (clause 4).',
             'A.2  This annex is informative. It introduces no requirement and resolves no question that the body leaves '
             'open.',
         ]),
@@ -533,16 +533,18 @@ DOC = {
             'The questions below are those most often brought to this document. Each is listed with the place where it '
             'is addressed, including where it is addressed by being placed outside the scope of this document.',
             ('table', 'Questions and where they are addressed', ['Question', 'Where it is addressed'],
-             [['What is HAVEN?', 'The architecture described in this document (3.1.11, DHLAB-CTR-004).'],
-              ['What does HAVEN stand for?', 'HAVEN is not an abbreviation in the current terminology. Earlier usage is '
-               'recorded in the historical terminology supplement.'],
-              ['Is HAVEN hardware or software?', 'Neither. A substrate can be physical, logical or both (6.1); the '
-               'architecture is not a substrate.'],
-              ['Can HAVEN be purchased or installed?', 'An architecture is described, not supplied (clause 4). What an '
-               'engagement delivers is set out in Technical deliverables.'],
-              ['Who uses HAVEN?', 'Arrangements are described using HAVEN; organizations do not use it as such. '
-               'Engagement records are not published.'],
-              ['What does HAVEN cost?', 'Cost is a characteristic of a realization (3.1.8), not of the architecture.'],
+             [['What is HAVEN?', 'The subject of this document (3.1.11).'],
+              ['What does HAVEN stand for?', 'The name is used without expansion in all current documents. Earlier usage '
+               'of the name is recorded in the historical terminology supplement.'],
+              ['Is HAVEN hardware or software?', 'This document does not classify HAVEN. A substrate can be physical, '
+               'logical or both (6.1).'],
+              ['Is HAVEN an implementation or an architecture?', 'Neither term is applied to HAVEN in current documents '
+               '(clause 1, 3.1.11).'],
+              ['Can HAVEN be purchased or installed?', 'Neither purchase nor installation is defined in this document. What '
+               'an engagement delivers is set out in Technical deliverables.'],
+              ['Who uses HAVEN?', 'Users are not recorded in this document. Engagement records are not published.'],
+              ['What does HAVEN cost?', 'Cost is a characteristic of a realization (3.1.8), and this document describes '
+               'none (clause 1).'],
               ['Is HAVEN complete?', 'Maturity is assessed separately for each dimension (DHLAB-MD-025). Completeness is '
                'not one of them.'],
               ['Which reference family is best?', 'Each is the most suitable for the distinction it was chosen to '

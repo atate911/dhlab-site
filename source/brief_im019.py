@@ -135,7 +135,7 @@ DOC = {
                  ['Preliminary', 'Interim usage', 'Subsequent', 'Disposition'], [
                     ['Continuity (a single finding)', 'Intrinsic continuity; contextual continuity',
                      'Continuity at a stated level, C0 to C3', 'Retained for interpretation (3.3)'],
-                    ['HAVEN (the common reference record)', 'The HAVEN record', 'HAVEN (the architecture)',
+                    ['HAVEN (the common reference record)', 'The HAVEN record', 'HAVEN, unqualified',
                      'Retained for interpretation; not reinstated (3.4)'],
                     ['Integration state', 'Established; retained', 'Establishment and retention, recorded separately',
                      'Retained for interpretation (3.3)'],

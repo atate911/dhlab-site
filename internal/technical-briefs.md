@@ -221,6 +221,10 @@ Read the relevant site pages before writing (`site/<path>/index.html`, or `pytho
 - **Circularity is the engine.** Defer the decisive point to another document, or to a later revision. Define terms
   by reference to documents that define them by reference back. Scope out the thing a reader most wants. Add notes
   that qualify the clause they follow until it says less.
+- **HAVEN is never defined, not even abstractly or by elimination** (internal/editorial.md). Write what it does and
+  what it has ("the generalized architecture of HAVEN", never "the HAVEN architecture"); never what it is. Terms and
+  abbreviation lists give it by reference ("the subject of DHLAB-AR-001"), and questions about what kind of thing it
+  is are declined, not answered ("This document does not classify HAVEN"). `tests/check_haven.py` reads the PDFs.
 - **US spelling.** No exclamation marks. No marketing language.
 
 ## Canon decisions made while writing the publications

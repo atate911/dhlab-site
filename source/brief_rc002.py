@@ -16,8 +16,8 @@ DOC = {
     'owner': 'Technical Development (TD)',
 
     'abstract': (
-        "This document establishes the generalized reference configuration for generation 04 of the HAVEN "
-        "architecture described in DHLAB-AR-001. It specifies the reference families RC-100 to RC-400 by a common "
+        "This document establishes the generalized reference configuration for generation 04 of "
+        "HAVEN, as described in DHLAB-AR-001. It specifies the reference families RC-100 to RC-400 by a common "
         "set of family-level parameters; their variants, and the rules by which designations are formed, given a "
         "status and cited, including the treatment of RC-330 and RC-000; and the realization pathways DR, CR and AR, "
         "together with the generalized pathway designation. It sets out a selection procedure that begins from the "
@@ -35,7 +35,7 @@ DOC = {
 
     'revisions': [
         ['Rev.', 'Date', 'Description'],
-        ['2.0', '2023', 'Reissued for generation 04 of the HAVEN architecture.'],
+        ['2.0', '2023', 'Reissued for generation 04 of HAVEN.'],
         ['2.1–2.7', '2023–2025', 'Intermediate revisions, retained by Configuration & Records Management (CRM).'],
         ['2.8', '2025-05-19', 'Aligned with DHLAB-AR-001, revision 4.1.'],
         ['2.9', '2026-03-19', 'Designation status annotations revised; references to DHLAB-STD-410 updated.'],
@@ -71,7 +71,7 @@ DOC = {
     # -------------------------------------------------------------- introduction
     'introduction': [
         ('clause', '0.1', 'General', [
-            "DHLAB-AR-001 establishes which relationships the HAVEN architecture can represent. It does not prescribe "
+            "DHLAB-AR-001 establishes which relationships HAVEN can represent. It does not prescribe "
             "an arrangement for any environment. This document provides the intermediate description: reference "
             "configurations, specific enough to be compared with an arrangement and general enough to be shared by "
             "arrangements that differ in construction. A reference establishes which relationships should be "
@@ -104,7 +104,7 @@ DOC = {
     # ------------------------------------------------------------------- clauses
     'clauses': [
         ('1', 'Scope', [
-            "This document specifies, for generation 04 of the HAVEN architecture:",
+            "This document specifies, for generation 04 of HAVEN:",
             ('list', [
                 "the reference families RC-100, RC-200, RC-300 and RC-400, by a common set of family-level parameters;",
                 "their variants, and the rules by which designations are formed, given a status and cited;",

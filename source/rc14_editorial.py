@@ -111,7 +111,7 @@ ASK = {
     'organization/framework': 'Why institutional positions are kept apart from procedures.',
     'organization/updates': 'What changed most recently, and which references it affects.',
     'organization/correspondence': 'How to identify a reference so a question reaches the right domain.',
-    'technology': 'The architecture, the families and the documents behind them.',
+    'technology': 'The layers, the families and the documents behind them.',
     'technology/at-a-glance': 'Four ways a system can change, and why HAVEN keeps them apart.',
     'technology/haven': 'How five layers divide the questions a change raises.',
     'technology/haven/substrate': 'What can be replaced underneath a relationship, and what cannot.',
@@ -192,12 +192,10 @@ FAQ = [
     ('How is the organization structured?', 'Three technical domains, Systems Architecture, Technical Development and Applied Integration, each responsible for one stage of the work and for the way it meets the next. Two supporting functions keep conventions and records consistent. The [organizational structure](organization/structure) has the detail.'),
     ('What is the distinction between The Lab and The Labs?', 'The singular designation is retained where the original institutional context is relevant. The plural designation reflects the subsequent institutional framework rather than a numerical characterization of its constituent activities.'),
     ('§ HAVEN', ''),
-    ('What is HAVEN?', 'The architecture behind our work. It describes an arrangement at four levels, structure, relationships, representation and significance in use, so that a change at one level is not mistaken for a change at another. It has five layers and is expressed through four reference families. [HAVEN at a glance](technology/at-a-glance) is the short introduction.'),
-    ('Is HAVEN hardware or software?', 'It can be either, or both. Physical and logical elements can both take part in HAVEN. The difference starts to matter when a configuration is realized, rather than when its relationships are first defined, and the [foundational substrate](technology/haven/substrate) shows where it enters the architecture.'),
+    ('What is HAVEN?', 'It keeps four levels of an arrangement apart, structure, relationships, representation and significance in use, so that a change at one level is not mistaken for a change at another. It has five layers, is now in its fourth generation, and is expressed through four reference families. [HAVEN at a glance](technology/at-a-glance) is the short introduction, and the [General Architecture Overview](resources/architecture-reference) the complete account.'),
     ('Is HAVEN installed?', 'To the extent that its relationships are realized. Whether a particular realization counts as an installation is a question about acceptance rather than architecture, and [technical deliverables](development/deliverables) takes it from there.'),
-    ('Is HAVEN an implementation or an architecture?', 'An architecture. A reference configuration describes one way of expressing it, and a realization is an arrangement considered under its conditions of use. Put another way, the reference families are the expressions of HAVEN that we document, and HAVEN is the architecture they express. The [configuration reference](resources/configuration-reference) distinguishes the three levels.'),
     ('What changed in Generation 04?', 'The separation of integration, continuity and realization became explicit. Earlier representations may remain applicable where their scope does not depend upon this distinction.'),
-    ('Is the current architecture complete?', 'Completeness is considered relative to the applicable architectural scope. Completion of a configuration does not establish completion of its realization.'),
+    ('Is HAVEN complete?', 'Completeness is considered relative to the applicable architectural scope. Completion of a configuration does not establish completion of its realization.'),
     ('§ Working with us', ''),
     ('How does an engagement begin?', 'With a conversation about what is going to change and what must not. Most engagements then move to a characterization of the environment, which ends with an environment class or a record that one cannot yet be assigned. [Working with Data Haven Labs](development/engagement) describes each stage.'),
     ('What does Data Haven Labs actually develop?', 'Architecture, configurations and integration, from the most general to the most specific. Each produces something that can be accepted on its own, which is why the answer to the next question depends on where an engagement stops.'),
@@ -378,7 +376,7 @@ def apply_rc14(P):
     sub(P, 'applications/in-practice', 'Finding the relationship took a week, and in most systems it is never written down until something like this happens.',
         'Finding the relationship took a week. Relationships like it are rarely written down until something like this happens.')
 
-    P['technology/at-a-glance']['deck'] = 'The architecture behind our work.'
+    P['technology/at-a-glance']['deck'] = 'Four ways a system can change, and why HAVEN keeps them apart.'
     P['organization/updates']['sections'].insert(0, ('08 December 2026 · Configuration applicability clarified', 'The [assessment](technology/configurations/assess) now returns OE-X, with no family selected, when either kind of variability is not yet known. It previously suggested RC-400 as a starting point. Assessments made before the change are not affected, because none were recorded.'))
     P['organization/updates']['sections'].insert(0, ('01 December 2026 · Engagement guidance published', 'A new page, [Working with Data Haven Labs](development/engagement), describes each stage of an engagement, the record it produces, and the points at which an engagement can stop.'))
 
@@ -398,7 +396,7 @@ def apply_rc14(P):
         'The Office of Institutional Coordination handles anything that crosses domain lines. It was established when the [Convergence Initiative](organization/convergence) closed, to answer one of the questions the Initiative had left open.')
 
     # ---------------------------------------------------------------- one late reframe, at archive depth (understanding dips near capitulation)
-    P['resources/archive/terminology-history']['sections'].insert(0, ('HAVEN', 'In Generation 02 records the name refers to the common reference record that the architecture maintained, not to the architecture itself. A Generation 02 statement that a configuration is “in HAVEN” means that its relationships were entered in the common reference; it says nothing about how the configuration was built. The architectural sense became the only sense in Generation 03, and current documents use no other. Retrospective accounts, including [our heritage](organization/heritage) and the milestones in [our story](organization/history), use the current sense throughout.'))
+    P['resources/archive/terminology-history']['sections'].insert(0, ('HAVEN', 'In Generation 02 records the name refers only to the common reference record. A Generation 02 statement that a configuration is “in HAVEN” means that its relationships were entered in the common reference; it says nothing about how the configuration was built. The narrower sense was withdrawn in Generation 03, and current documents use the name only in its current sense. Retrospective accounts, including [our heritage](organization/heritage) and the milestones in [our story](organization/history), use the current sense throughout.'))
 
     # ================================================================ review against the Prime Directive and the timeline
     # Pacing: strong legitimacy triggers must not be reachable in two clicks from the homepage's first-click cards.
@@ -412,7 +410,7 @@ def apply_rc14(P):
 
     # First-click landings: credible, specific, and pointing forward
     P['technology']['sections'] = [
-        ('What HAVEN does', 'HAVEN describes an arrangement at four levels, what it is built from, how its parts depend on one another, how it is described and what it is needed for, so that a change at one level is not mistaken for a change at another. [HAVEN at a glance](technology/at-a-glance) is the short introduction.'),
+        ('What HAVEN does', 'HAVEN keeps four levels of an arrangement apart, what it is built from, how its parts depend on one another, how it is described and what it is needed for, so that a change at one level is not mistaken for a change at another. [HAVEN at a glance](technology/at-a-glance) is the short introduction.'),
         ('Architecture', 'Five layers keep the underlying environment, the relationships it carries, their continuity and their conditions of use in view at the same time. [See how the layers fit together](technology/haven).'),
         ('Reference families', 'RC-100, RC-200, RC-300 and RC-400 are each built for a different kind of change, and the [side-by-side comparison](technology/configurations/compare) is the quickest way to find the one that fits.'),
         ('Where it stops', 'Generation 04 has limits, and we publish them: what abstraction cannot remove, what a comparison does not cover, and what no reference can promise outside its environment. [Technical limitations](technology/limitations) lists them; [continuing development](technology/roadmap) describes what comes next.'),
@@ -425,7 +423,7 @@ def apply_rc14(P):
     ]
 
     # Precision and freshness on early reference pages
-    edit(P, 'resources/architecture-reference', 'Start here', 'The overview explains why HAVEN describes an arrangement at four levels and separates five architectural layers, and how the reference families express both. Readers new to the technology may prefer [HAVEN at a glance](technology/at-a-glance) before consulting the publication.')
+    edit(P, 'resources/architecture-reference', 'Start here', 'The overview explains why HAVEN keeps four levels of an arrangement apart and separates five layers, and how the reference families express both. Readers new to HAVEN may prefer [HAVEN at a glance](technology/at-a-glance) before consulting the publication.')
     add(P, 'resources/architecture-reference', 'What revision 4.2 changes', 'Clause 9 now begins from the environment class rather than the reference family. Clause 5 separates a change in requirements from a change in the way they are tested, and a definition of “this document” has been added (3.1.12). Revision 4.1 remains on the [revision register](resources/revisions) for records that cite it.', after='Start here')
     add(P, 'resources/architecture-reference', 'Questions readers bring to it', 'Annex B of the overview lists the questions most often brought to it and where each is addressed, including those addressed by placing them outside its scope.', after='What revision 4.2 changes')
     # The page above promises that revision 4.1 "remains on the revision register"; until now the register did not list it.
@@ -439,7 +437,7 @@ def apply_rc14(P):
     edit(P, 'technology/haven/arl', 'Which change calls for action?', 'A flow meter accurate to within one per cent is more than adequate for monthly accounting, and it may be inadequate for the dosing loop it is later asked to feed. Nothing about the meter has changed. [AN-034](applications/adaptive) separates the two changes before a reference is assigned.', 'The same accuracy, a different use')
 
     # Escalation: the roadmap leads back toward the open question about names
-    add(P, 'technology/roadmap', 'An open question', 'One question is older than Generation 04: whether the common reference record and the architecture should share a name. Earlier generations used one name for both, and the [historical terminology supplement](resources/archive/terminology-history) records how the distinction was drawn. It has been raised at each revision since and is still open.')
+    add(P, 'technology/roadmap', 'An open question', 'One question is older than Generation 04: whether the common reference record should have a name of its own. Generation 02 records call it HAVEN, and the [historical terminology supplement](resources/archive/terminology-history) records how the two senses were separated. It has been raised at each revision since and is still open.')
     P['technology/roadmap']['links'] = ['technology/limitations', 'resources/revisions', 'organization/history', 'development/maturity']
     P['technology/limitations']['links'] = list(dict.fromkeys(P['technology/limitations']['links'] + ['technology/roadmap']))
 
@@ -449,7 +447,7 @@ def apply_rc14(P):
         ' Where these responsibilities meet in practice is shown stage by stage in [Working with Data Haven Labs](development/engagement).')
     terms = P['resources/terminology']['sections']
     i = next(k for k, (h, _) in enumerate(terms) if h == 'Implementation')
-    terms.insert(i, ('HAVEN', 'The generalized architecture described in DHLAB-AR-001 and expressed through the RC reference families. Earlier records use the name in a narrower sense; see the [historical terminology supplement](resources/archive/terminology-history).'))
+    terms.insert(i, ('HAVEN', 'The subject of DHLAB-AR-001, expressed through the RC reference families. Earlier records use the name in a narrower sense; see the [historical terminology supplement](resources/archive/terminology-history).'))
 
     # ================================================================ visual and template pass
     # Each application note carries its own review record (identical boilerplate across documents read as a template)

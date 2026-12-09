@@ -87,17 +87,18 @@ def ar001(d):
     head, rows = rows_of(d, 'Questions and where they are addressed')
     i = next(k for k, r in enumerate(rows) if r[0] == 'Which reference family is best?')
     rows[i:i] = [
-        ['Does HAVEN work?', 'The question applies to arrangements. An architecture is not operated (Clause 4) and '
-                             'is neither working nor failed.'],
-        ['Has HAVEN ever failed?', 'No failure of the architecture has been recorded, and none could be (11.4).'],
-        ['Is HAVEN hosted in the cloud?', 'An architecture is not hosted. The operator of a substrate is recorded '
-                                          'in the realization record (3.1.8).'],
-        ['Does HAVEN use artificial intelligence?', 'No part of the architecture infers. An element that does is '
-                                                    'characterized at C0 to C3 like any other element (7.1), '
-                                                    'whatever it is called.'],
+        ['Does HAVEN work?', 'The question applies to arrangements (Clause 4). The architecture is a description and '
+                             'is not claimed to work (Clause 1).'],
+        ['Has HAVEN ever failed?', 'No failure of HAVEN has been recorded. No arrangement has been found '
+                                   'inconsistent with the architecture, and none could be (11.4).'],
+        ['Is HAVEN hosted in the cloud?', 'Hosting is a property of a realization. The operator of a substrate '
+                                          'is recorded in the realization record (3.1.8).'],
+        ['Does HAVEN use artificial intelligence?', 'An element that infers is characterized at C0 to C3 like any other '
+                                                    'element (7.1), whatever it is called. No part of the '
+                                                    'architecture infers.'],
         ['Is HAVEN a blockchain?', 'Records are retained, are not edited, and each revision refers to the one '
-                                   'before it (DHLAB-STD-900). This has been described as a blockchain. It is a '
-                                   'register.'],
+                                   'before it (DHLAB-STD-900). On this basis the records have been described '
+                                   'as a blockchain. They are a register.'],
     ]
 
     lst = _annex(d, 'C')[0][1]

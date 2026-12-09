@@ -23,5 +23,5 @@ if($('register')){let el=$('register'),kind=el.dataset.kind;let rows=pages.filte
 (()=>{const btns=[...document.querySelectorAll('.kp-layer')];if(!btns.length)return;const fig=document.getElementById('layer-figure'),cap=document.getElementById('layer-caption');
 btns.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';btns.forEach(x=>{x.setAttribute('aria-pressed','false');document.getElementById('layer-'+x.dataset.layer).hidden=true});
 if(on){b.setAttribute('aria-pressed','true');document.getElementById('layer-'+b.dataset.layer).hidden=false}
-const k=on?b.dataset.layer:'none';fig.src=DHU('/assets/haven-layer-'+k+'.svg');fig.alt=on?'HAVEN five-layer model with the '+b.querySelector('span').textContent+' highlighted':'HAVEN five-layer model';
-cap.textContent=on?b.querySelector('span').textContent+' within the generalized HAVEN model, generation 04.':'The generalized HAVEN model, generation 04.'}))})();
+const k=on?b.dataset.layer:'none';fig.src=DHU('/assets/haven-layer-'+k+'.svg');fig.alt=on?'The five layers of HAVEN, with the '+b.querySelector('span').textContent+' highlighted':'The five layers of HAVEN, generation 04';
+cap.textContent=on?b.querySelector('span').textContent+' within the generalized model of HAVEN, generation 04.':'Generalized model of HAVEN, generation 04.'}))})();

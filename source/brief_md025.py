@@ -12,8 +12,8 @@ DOC = {
     'supersedes': 'Revision 1.4 (06 May 2024)',
     'owner': 'Technical Development (TD)',
     'abstract': (
-        "This document specifies the classification of realization maturity for subjects developed under the HAVEN "
-        "architecture. Maturity is determined in three dimensions, architectural, configuration and realization, each "
+        "This document specifies the classification of realization maturity for subjects developed under "
+        "HAVEN. Maturity is determined in three dimensions, architectural, configuration and realization, each "
         "assessed independently against the entry criteria of an eight-level scale running from 0 (Antecedent) to 7 "
         "(Sustained). The levels determined for a subject are expressed together as a designation of the form "
         "RMC[a:c:r]. The document specifies the syntax of the designation, the evidence expected at each level, the "
@@ -96,8 +96,8 @@ DOC = {
         ('1', 'Scope', [
             "This document specifies the dimensions in which the maturity of a subject is determined, the scale of "
             "levels and their entry criteria, the designation RMC[a:c:r], the assessment of each dimension, and the "
-            "records to be kept. It applies to subjects developed under the fourth generation of the HAVEN "
-            "architecture, and may be applied to earlier subjects where evidence exists for each dimension. The earlier "
+            "records to be kept. It applies to subjects developed under the fourth generation of "
+            "HAVEN, and may be applied to earlier subjects where evidence exists for each dimension. The earlier "
             "word “completion” is not such evidence (see the [historical terminology "
             "supplement](resources/archive/terminology-history)).",
             "This document does not specify:",
@@ -518,7 +518,7 @@ DOC = {
             ('clause', 'C.6', None, ["*What level is required for acceptance?* The level the acceptance criteria state, "
                                      "if any. This document states none."]),
             ('clause', 'C.7', None, ["*Is HAVEN mature?* DHLAB-AR-001 refers this question to this document, which "
-                                     "identifies no subject (Clause 1) and does not assess an architecture (7.2)."]),
+                                     "identifies no subject (Clause 1)."]),
             ('clause', 'C.8', None, ["*Why three dimensions and not four?* A fourth would be a further question, which "
                                      "a later revision may ask. Whether one will is not determined by this revision."]),
             ('clause', 'C.9', None, ["*Is completeness the fourth?* No (4.4)."]),

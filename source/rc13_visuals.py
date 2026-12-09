@@ -69,7 +69,7 @@ def layer_figure(path):
     from html import escape as e
     key, name = LAYER_PAGES[path]
     return (f'<figure class="layer-figure"><img src="/assets/haven-layer-{key}.svg" alt="HAVEN five-layer model with the {e(name)} highlighted" width="900" height="660">'
-            f'<figcaption>Position of the {e(name)} within the generalized HAVEN model, generation 04.</figcaption></figure>')
+            f'<figcaption>Position of the {e(name)} within the generalized model of HAVEN, generation 04.</figcaption></figure>')
 
 
 if __name__ == '__main__':

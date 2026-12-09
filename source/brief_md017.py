@@ -15,7 +15,7 @@ DOC = {
 
     'abstract': (
         "This document describes how two states of an arrangement are compared across a transition at the four "
-        "continuity levels of the generalized HAVEN architecture: structure (C0), relationships (C1), representation "
+        "continuity levels of the generalized architecture of HAVEN: structure (C0), relationships (C1), representation "
         "(C2) and significance in use (C3). It specifies how the basis of comparison is established, including the "
         "boundary, resolution and context of each comparison, and how a comparison is treated when the criteria "
         "themselves have changed. It defines the findings changed, unchanged and not established, assigns each "
@@ -266,13 +266,13 @@ DOC = {
                     ('CH-1 to CH-4, CH-X', 'change classes'),
                     ('CRM', 'Configuration & Records Management'),
                     ('E0 to E4, ER', 'evidence states'),
-                    ('HAVEN', 'the generalized architecture described in DHLAB-AR-001'),
+                    ('HAVEN', 'the subject of DHLAB-AR-001'),
                     ('OE', 'operational environment class'),
                     ('RIC', 'Relational Integration Core'),
                     ('SCL', 'Systems Continuity Layer'),
                     ('TSC', 'Technical Standards & Continuity'),
                 ]),
-                ('note', "HAVEN is a name and not an abbreviation. It is listed because a reader is likely to look for "
+                ('note', "HAVEN is used without expansion. It is listed because a reader is likely to look for "
                          "it here. Its entry follows DHLAB-CTR-004, which refers to DHLAB-AR-001."),
             ]),
         ]),

@@ -10,8 +10,8 @@ from html import escape as e
 
 HUBS = {
     'technology': dict(
-        statement='One architecture, four reference families, and a published account of where both stop.',
-        body=['HAVEN describes an arrangement at four levels, what it is built from, how its parts depend on one another, how it is described and what it is needed for, so that a change at one level is not mistaken for a change at another. Five layers carry those distinctions, and four reference families express them.',
+        statement='Five layers, four reference families, and a published account of where they stop.',
+        body=['HAVEN keeps four levels of an arrangement apart, what it is built from, how its parts depend on one another, how it is described and what it is needed for, so that a change at one level is not mistaken for a change at another. Five layers carry those distinctions, and four reference families express them.',
               'Revision 4.2 of the [General Architecture Overview](resources/architecture-reference) is the definitive account of the current generation.'],
         links=[('HAVEN at a glance', 'technology/at-a-glance'), ('Compare the families', 'technology/configurations/compare')],
         # Ambiguous design: a "by the numbers" band whose numbers count the organization's own taxonomy.
@@ -19,7 +19,7 @@ HUBS = {
                  ('Levels of comparison', '4', 'Structure, relationships, representation and significance in use.'),
                  ('Reference families', '4', 'Each built for a different kind of change.'),
                  ('Published variants', '11', 'RC-330 is unassigned.')],
-        groups=[('The architecture', ['technology/at-a-glance', 'technology/haven', 'technology/haven/substrate', 'technology/haven/ric', 'technology/haven/scl', 'technology/haven/arl']),
+        groups=[('HAVEN', ['technology/at-a-glance', 'technology/haven', 'technology/haven/substrate', 'technology/haven/ric', 'technology/haven/scl', 'technology/haven/arl']),
                 ('Reference families', ['technology/configurations', 'technology/configurations/rc-100', 'technology/configurations/rc-200', 'technology/configurations/rc-300', 'technology/configurations/rc-400', 'technology/configurations/assess']),
                 ('Boundaries and direction', ['technology/interoperability', 'technology/limitations', 'technology/roadmap'])]),
     'applications': dict(

@@ -106,7 +106,7 @@ The Prime Directive adds **"Referenced in"**: a block on controlled references a
 
 ## Checks
 
-`python3 source/build.py`, `python3 -I tests/verify_release.py` (86 pages),
+`python3 source/build.py`, `python3 -I tests/verify_release.py` (86 pages), `python3 -I tests/check_haven.py`,
 `NODE_PATH=$(npm root -g) python3 tests/check_links.py`, `node --check site/assets/site.js`. A browser run through nginx
 with the production CSP checked all sitemap pages at desktop, iPhone SE and 320 px: no console errors and no blocked resources.
 
@@ -483,3 +483,108 @@ Redundancy; the 1999 check on Our heritage; the ninety-percent task on Technical
 on Compatibility; the CAP theorem for two binders on Distributed realization; the speed of light on Foundational
 substrate; "all models are wrong" on System model; reproduced once on Validation. The engineering material stays.
 
+## HAVEN is never defined
+
+Project owner: *"What HAVEN is should never be defined, even in the abstract sense. It could be almost anything ...
+trying to apply any label to it breaks the 'wait, what?' dissonance."* This reverses part of priority 1 above, which had
+given HAVEN at a glance "a substantive sentence" ("A way of describing a system ..."). The rule is now in
+`internal/editorial.md`: HAVEN does things and has things, and is never anything.
+
+A visitor should come away knowing a good deal about what HAVEN does and nothing about what kind of thing it is. The
+credulous reading still works, because every answer is full of real substance; the suspicious reader notices that
+the one thing never said is the thing every page seems to say.
+
+What changed (pages, search index, meta descriptions, alt text and figures, and the Overview PDF):
+- **Identity answers decline instead of defining.** FAQ "What is HAVEN?": "The subject of the General Architecture
+  Overview", followed by what it does. Hardware or software: "Current documents do not classify it either way"
+  (FAQ) and "This document does not classify HAVEN either way" (Annex B.3), which also removes the old contradiction
+  between "either, or both" and "Neither". Implementation or architecture: "Neither term is applied to HAVEN in
+  current documents", which is now true and checked.
+- **The definition loop has no category in it.** AR-001 term 3.1.11 says see CTR-004; the register now says "The subject
+  of DHLAB-AR-001"; Annex B says "The subject of this document (3.1.11)".
+- **Annex B no longer labels by elimination.** B.2: the name "is used without expansion in all current documents",
+  and the supplement records earlier usage of the name (so the pointer no longer promises an expansion). B.4:
+  purchase and installation are not defined in the document. B.5: users are not recorded. B.6: cost belongs to a
+  realization, and the document describes none.
+- **HAVEN in one sentence** keeps its heading and now says everything except what it is: "When something about a
+  system changes, HAVEN says what changed, what was kept, and whether what was kept still does its job."
+- **Appositions and labels removed:** "share one architecture, HAVEN" (What we do), "Shared architecture" (now
+  "Common to all three"), "Our current architecture" (now "Current since 2023"), "A common foundation for different
+  applications" (now "Different applications. The same HAVEN."), "The architecture at the heart of our work",
+  "The architecture behind our work", "Inside the architecture" (now "Inside HAVEN"), the hub group "The architecture"
+  (now "HAVEN"), the configuration spec field "Architecture: HAVEN / Gen 04" (now "Generation"), "the generalized HAVEN
+  model" (now "the generalized model of HAVEN"), and heritage's "an expression of", "a foundation" and "an
+  architectural framework". Verbs that implied a kind ("HAVEN describes an arrangement") became "keeps four levels
+  of an arrangement apart".
+- **The late reframe sharpened.** The terminology supplement no longer names the current sense ("the architectural
+  sense"): the narrower sense "was withdrawn in Generation 03, and current documents use the name only in its current
+  sense". The roadmap's open question is now whether the common reference record "should have a name of its own".
+
+Left as they are, deliberately: "HAVEN is our answer" (the homepage hero: an answer can be anything), the
+Overview's title (an overview of HAVEN's general architecture), "One architecture. Multiple possibilities." (HAVEN's
+architecture), and "the HAVEN layers". The 2020 and 2022 memoranda keep their release copies; their only mention of
+HAVEN is the Overview's title.
+
+## HAVEN, presupposed: category drift
+
+The previous pass removed every label, but the site still pointed to one kind of thing. HAVEN appeared in body text
+on few pages outside Company and Technology, always with the same abstract verbs (keeps, starts, stops, gives, says,
+uses), so a visitor would still settle on "a framework". Removing labels left the default category in place.
+
+The answer is surplus rather than refusal: umbrella names that are a product, a platform, a practice and a business
+unit at once. Nine clauses, one per page and one implied kind per page, each two or more clicks deep (the main-content
+link graph is shallow: 20 pages at one click, 47 at two, 15 at three). The ledger is `source/haven_drift.py`, applied
+after RC14 by `build.py`:
+
+| Page | Clause | Reading it invites |
+|---|---|---|
+| Organizational structure | "The team looks after HAVEN itself" (replacing "the generalized framework", an implied label) | something the company looks after |
+| Institutional correspondence | "Correspondence addressed to HAVEN is answered by Systems Architecture." | someone or something you can write to |
+| Recent developments | "It changes how HAVEN is described, not HAVEN." | something that exists apart from its documents |
+| Validation and evaluation | "HAVEN will not compare two rounds whose mix differs." | an agent with rules: software, an AI, a reviewer |
+| Interoperability | "Values exchanged over HAVEN carry their units …" | a channel or protocol |
+| Generation 01 record | "HAVEN's first-generation cabinets were retired after the 2019 reconciliation …" | server racks, or filing cabinets |
+| AN-046 Infrastructure continuity | "HAVEN joins the inventory from the first walkdown." | a participant: a team, a consultant |
+| STD-410 (three clicks) | "Classifications made under HAVEN remain under HAVEN after they are revised." | a regime, or a jurisdiction |
+| Reserved designation register (three clicks) | a row: HAVEN · Retained | a designation, like RC-000 |
+
+Each reading is rewarded on one page and undercut on another (`TRAPS` in the ledger). The framework reading from the
+Technology pages meets "how HAVEN is described, not HAVEN"; the agent reading meets a regime and a register code; the
+person reading meets a channel and a set of cabinets. No page contradicts itself, so a credulous reader sees nothing.
+The clauses are on web pages only: the publications are written separately (`source/brief_*.py`) and keep to the
+never-defined rule without drift.
+
+**The site no longer asks the question for the visitor.** "Is HAVEN hardware or software?" and "Is HAVEN an
+implementation or an architecture?" left the FAQ: at two clicks they were active devices, odd to a credulous reader at
+once. Both now live only in the Overview's Annex B ("This document does not classify HAVEN.", and a new row: "Neither term
+is applied to HAVEN in current documents (clause 1, 3.1.11)", where clause 1 is the scope that "describes the
+generalized architecture of HAVEN"). The FAQ keeps "What is
+HAVEN?", whose absence would itself be odd, and answers it fluently with what HAVEN does; the "subject of the
+Overview" opener from the previous pass is gone from the FAQ and stays in the register and Annex B.1. "Is HAVEN
+installed?" stays: it presupposes installability, one more reading, without asking about category.
+
+`tests/check_haven.py` now also checks the ledger: every clause is present in the built page, no page holds two, and
+none is fewer than two clicks from the homepage through page content.
+
+**Decisions to revisit after visitor testing** (the debrief now asks what kind of thing HAVEN is, and from which page):
+- If testers converge on one kind, find which clause is doing it and weaken it, or strengthen its undercut.
+- If nobody notices any drift, the clauses are on pages testers do not reach; move one or two from three clicks to two.
+- If the correspondence clause reads as a joke rather than routing, cut it: it is the one closest to a punchline.
+
+**After merging the rebuilt publications.** The rebuild (above) had been written from the Overview as it stood before
+the never-defined pass, so the rule was ported into the new content: AR-001 (abstract, scope, reading order, the note
+to 3.1.11, Annex A and the Annex B table, with the new implementation-or-architecture row), MD-017 (abstract and its
+abbreviation list, whose note now reads "HAVEN is used without expansion"), MD-025 (scope, and C.7, which no longer
+says the document "does not assess an architecture"), RC-002 ("generation 04 of HAVEN" throughout) and IM-019, whose
+2020 terminology table gives the subsequent usage as "HAVEN, unqualified" rather than "HAVEN (the architecture)". The
+Generation 02 sense, the common reference record, is history and stays stated. Page counts are unchanged; the
+statistical summary annexes recount themselves; the four changed covers were regenerated.
+
+
+**After merging RC15.** RC15's Technology group in the FAQ and its five new Annex B rows answered by calling HAVEN an
+architecture ("HAVEN is an architecture, and an architecture is not hosted anywhere"; "a description that compiles to
+nothing"; "An architecture is not operated"). The jokes stay, moved onto arrangements and records: hosting and uptime
+are recorded for arrangements, "the same courtesy is extended to HAVEN" when a component is called intelligent, the
+records are the filing system, its documents are written in English with US spelling, and no license for HAVEN has
+been requested or refused. In Annex B, "Does HAVEN work?" is answered about the architecture of HAVEN, which 12.1
+relies on, and leaves HAVEN itself unanswered. Page counts are unchanged (108).
