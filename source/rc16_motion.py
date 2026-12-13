@@ -1,7 +1,7 @@
 """RC16: motion.
 
-Six additions, each with a static form for readers who ask for reduced motion and a pause control wherever
-something moves for more than five seconds:
+Six additions, each with a static form for readers who ask for reduced motion. The live diagram and the control
+loop have pause controls; the film has none by decision, and stops whenever it is off screen:
 
 1. The homepage film (film_html; cut by source/tools/brand_film.py from photographs already credited on the site).
 2. The layer diagram, live (haven_live_figure): signals cross the interfaces from the substrate to the application
@@ -26,10 +26,6 @@ def film_html():
     """Sits inside .hx-hero-media above the photograph; site.js loads and starts it only where it should play."""
     return ('<video class="hx-film" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" '
             'data-src="/assets/film-home.mp4"></video>')
-
-
-FILM_CONTROL = ('<button class="hx-film-toggle" type="button" hidden>'
-                '<span class="hx-film-icon" aria-hidden="true"></span><span class="hx-film-label">Pause background film</span></button>')
 
 
 # ------------------------------------------------------------------------------------------- layer diagram
@@ -74,8 +70,8 @@ LOOP_WIDGET = '''<figure class="loop-live" aria-labelledby="loop-title">
 <button type="button" data-tau="0.05" aria-pressed="false">Replacement</button></div></div>
 <canvas class="loop-canvas" width="960" height="320" role="img" aria-label="Valve position over the last thirty seconds for the installed transmitter, with the other shown faintly for comparison"></canvas>
 <dl class="loop-read">
-<div><dt>Installed</dt><dd class="loop-which">Original, 1.0 s filter</dd></div>
-<div><dt>Valve travel, last 10 s</dt><dd class="loop-travel">–</dd></div>
+<div><dt>Installed</dt><dd class="loop-which">Original (1.0 s filter)</dd></div>
+<div><dt>Travel, last 10 s</dt><dd class="loop-travel">–</dd></div>
 <div><dt>Pressure</dt><dd class="loop-pv">–</dd></div>
 <div><dt>Drawing</dt><dd>Unchanged</dd></div></dl>
 <figcaption><span>Simulated in this page: the same proportional-integral controller, the same pump pulsation and the same load changes, with only the transmitter’s filtering changed. Every component is working as specified.</span>

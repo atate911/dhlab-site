@@ -6,15 +6,15 @@ if($('search')){const q=$('query'),r=$('results');function run(){const terms=q.v
 if($('compare')){let el=$('compare');let opts=models.map(m=>[m[0],'RC-'+m[0]+' — '+m[1]]);el.innerHTML='<div class="controls"><div><label for="left">First family</label>'+select('left',opts)+'</div><div><label for="right">Second family</label>'+select('right',opts)+'</div></div><div id="comparison" aria-live="polite"></div>'; $('left').value='200';$('right').value='300';function run(){let a=models.find(m=>m[0]===$('left').value),b=models.find(m=>m[0]===$('right').value);const F=JSON.parse(el.dataset.figs||'{}'),fig=m=>F[m[0]]?`<figure><img src="${DHU(F[m[0]][0])}" alt="${esc(F[m[0]][1])}" width="724" height="543"><figcaption><span><strong>RC-${m[0]}</strong> ${esc(F[m[0]][2])}</span></figcaption></figure>`:'';$('comparison').innerHTML=`<div class="cmp-figs">${fig(a)}${fig(b)}</div>`+table(['Parameter','RC-'+a[0],'RC-'+b[0]],['Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'].map((k,i)=>[k,a[i+2],b[i+2]]))}el.addEventListener('change',run);run()}
 if($('assess')){let el=$('assess');const vary=[['limited','Limited'],['extended','Extended'],['unknown','Not yet known']];const lab=(f,q,t)=>`<label for="${f}">${q} <span class="assess-term">${t}</span></label>`;el.innerHTML=lab('struct','Will the arrangement itself change?','Structural variability: limited if the current description can cover the change')+select('struct',vary)+lab('context','Will the conditions it is used under change?','Contextual variability: limited if the current account of its use still applies')+select('context',vary)+lab('continuity','What has to survive the change?','Principal continuity requirement')+select('continuity',[['C0','What it is built from (C0)'],['C1','How its parts connect (C1)'],['C2','How it is described (C2)'],['C3','What it is needed for (C3)']])+'<p><button type="button" id="evaluate">Evaluate applicability</button></p><div id="assessment" aria-live="polite"></div>';const NAME={A:'Steady: the arrangement and its conditions both hold.',B:'Growing: the arrangement grows; the purpose holds.',C:'Shifting: the same arrangement, with changing requirements.',D:'Moving: both are changing at once.'};const FAM={100:'Foundational',200:'Extended integration',300:'Adaptive realization'};const dhRender=()=>{let s=$('struct').value,c=$('context').value,k=$('continuity').value;let env=s==='unknown'||c==='unknown'?'X':s==='limited'?(c==='limited'?'A':'C'):(c==='limited'?'B':'D');if(env==='X'){let dim=s==='unknown'&&c==='unknown'?'Structural and contextual variability':s==='unknown'?'Structural variability':'Contextual variability';$('assessment').innerHTML=`<div class="result"><small>Preliminary assessment</small><h2>OE-X / No family selected</h2><p>${dim}: not yet characterized · Evaluation status: E0 — Further characterization required</p><p>In a characterization record that is a result, not a gap. No reference family is selected until both dimensions can be characterized, and the absence of a selection is not <a href="${DHU('/resources/archive/rc-000/')}">RC-000</a>.</p><a href="${DHU('/applications/environments/#what-if-one-dimension-is-unknown')}">What OE-X records</a></div>`;return}let rc=['C','D'].includes(env)?300:env==='B'?200:100;let supported=(rc===100?['C0','C1']:rc===200?['C1','C2']:['C1','C2','C3']).includes(k);$('assessment').innerHTML=`<div class="result"><small>Preliminary assessment</small><h2>OE-${env} / RC-${rc}</h2><p>${NAME[env]}</p><p>Continuity: ${k} · Evaluation status: ${supported?'E1 — Characterized':'E0 — Further characterization required'}</p><a href="${DHU(`/technology/configurations/rc-${rc}/`)}">RC-${rc} · ${FAM[rc]}</a><p>${supported?'This is a starting reference, not an acceptance decision.':'The requested continuity class is outside the typical profile of this environment’s reference family. Review the continuity requirement and environment classification before selecting a configuration.'}</p><a href="${DHU('/applications/environments/')}">Review environment classes</a></div>`};
 /* RC16: the assessment works through its characterization in stages before it answers (instant with reduced motion). */
-$('evaluate').onclick=()=>{const out=$('assessment'),btn=$('evaluate'),s=$('struct').value,c=$('context').value;
+$('evaluate').onclick=()=>{const out=$('assessment'),btn=$('evaluate'),s=$('struct').value,c=$('context').value,k0=$('continuity').value;   // the answers as clicked
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){dhRender();return}
  const unk=s==='unknown'||c==='unknown',word=v=>v==='unknown'?'Not yet known':v==='limited'?'Limited':'Extended';
  const steps=[['Characterizing structural variability',word(s)],['Characterizing contextual variability',word(c)],['Assigning an environment class',unk?'Not assigned':'Assigned'],['Comparing the continuity requirement with the family profile',unk?'Not applicable':'Compared'],['Recording the result','Recorded']];
- btn.disabled=true;out.setAttribute('aria-busy','true');
+ const inputs=[btn,$('struct'),$('context'),$('continuity')];inputs.forEach(x=>x.disabled=true);out.setAttribute('aria-busy','true');
  out.innerHTML=`<div class="assess-run"><small>Preliminary assessment in progress</small><ol>${steps.map(([a])=>`<li><span>${a}</span><span class="st"></span></li>`).join('')}</ol><div class="assess-bar"><i></i></div></div>`;
  const lis=out.querySelectorAll('li'),bar=out.querySelector('.assess-bar i');let i=0;
  const tick=()=>{if(i>0){lis[i-1].classList.replace('now','done');lis[i-1].querySelector('.st').textContent=steps[i-1][1]}
-  if(i===steps.length){setTimeout(()=>{btn.disabled=false;out.removeAttribute('aria-busy');dhRender()},500);return}
+  if(i===steps.length){setTimeout(()=>{$('struct').value=s;$('context').value=c;$('continuity').value=k0;dhRender();inputs.forEach(x=>x.disabled=false);out.removeAttribute('aria-busy')},500);return}
   lis[i].classList.add('now');lis[i].querySelector('.st').textContent='…';bar.style.width=((i+1)/steps.length*100)+'%';i++;setTimeout(tick,520+Math.random()*280)};
  tick()};
 el.addEventListener('change',()=>{if(!$('evaluate').disabled)$('assessment').textContent=''})}
@@ -39,22 +39,18 @@ if(on){b.setAttribute('aria-pressed','true');document.getElementById('layer-'+b.
 const k=on?b.dataset.layer:'none';fig.src=DHU('/assets/haven-layer-'+k+'.svg');fig.alt=on?'The five layers of HAVEN, with the '+b.querySelector('span').textContent+' highlighted':'The five layers of HAVEN, generation 04';
 cap.textContent=on?b.querySelector('span').textContent+' within the generalized model of HAVEN, generation 04.':'Generalized model of HAVEN, generation 04.'}))})();
 
-/* RC16 motion. Everything below has a still form: with "reduce motion" set nothing moves, and anything that moves
-   for more than five seconds has a pause control. Animations stop while they are off screen. */
+/* RC16 motion. Everything below has a still form: with "reduce motion" set nothing moves. The live diagram and the
+   control loop have pause controls. Animations stop while they are off screen. */
 const DH_RM=matchMedia('(prefers-reduced-motion: reduce)');
 const dhWhileVisible=(el,on,off,threshold=.2)=>{if(!('IntersectionObserver' in window)){on();return}new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on():off()),{threshold}).observe(el)};
 
-// Homepage film: wide screens only, after the page has loaded, never with reduced motion or a data saver.
-(()=>{const v=document.querySelector('.hx-film'),b=document.querySelector('.hx-film-toggle');if(!v||!b)return;
-if(DH_RM.matches||!matchMedia('(min-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData))return;
-let userPaused=false,inView=true;
-const label=()=>{b.querySelector('.hx-film-label').textContent=v.paused?'Play background film':'Pause background film';b.classList.toggle('is-paused',v.paused)};
-const play=()=>{if(!userPaused&&inView)v.play().then(label).catch(()=>{})};
-const start=()=>{v.src=DHU(v.dataset.src);
- v.addEventListener('playing',()=>{v.classList.add('is-playing');b.hidden=false;label()},{once:true});play()};
-b.addEventListener('click',()=>{userPaused=!v.paused;userPaused?v.pause():v.play().catch(()=>{});label()});
-v.addEventListener('pause',label);v.addEventListener('play',label);
-DH_RM.addEventListener?.('change',e=>{if(e.matches){userPaused=true;v.pause()}});
+// Homepage film: tablet width and up, after the page has loaded, never with reduced motion or a data saver.
+// It stops while the hero is off screen.
+(()=>{const v=document.querySelector('.hx-film');if(!v)return;
+if(DH_RM.matches||!matchMedia('(min-width: 720px)').matches||(navigator.connection&&navigator.connection.saveData))return;
+let inView=true;const play=()=>{if(inView&&!DH_RM.matches)v.play().catch(()=>{})};
+const start=()=>{v.src=DHU(v.dataset.src);v.addEventListener('playing',()=>v.classList.add('is-playing'),{once:true});play()};
+DH_RM.addEventListener?.('change',e=>{if(e.matches)v.pause()});
 dhWhileVisible(v.closest('.hx-hero'),()=>{inView=true;if(v.src)play()},()=>{inView=false;if(!v.paused)v.pause()},.05);
 const go=()=>('requestIdleCallback' in window?requestIdleCallback(start,{timeout:2000}):setTimeout(start,600));
 document.readyState==='complete'?go():addEventListener('load',go,{once:true})})();
@@ -105,7 +101,7 @@ const draw=()=>{const r=Math.min(devicePixelRatio||1,2),W=cv.width/r,H=cv.height
  const line=(L,c,wd)=>{ctx.strokeStyle=c;ctx.lineWidth=wd;ctx.beginPath();L.h.forEach((v,i)=>{const x=x0+w*i/(N-1),y=y0+h*(1-v/100);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()};
  line(loops[1-sel],C.faint,1);line(loops[sel],sel?C.hi:C.ink,1.8);
  read.textContent=Math.round(travel(loops[sel]))+'% of stroke';pv.textContent=loops[sel].p.toFixed(1)+'% of range'};
-opts.forEach((b,i)=>b.addEventListener('click',()=>{sel=i;opts.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));which.textContent=i?'Replacement, 0.05 s filter':'Original, 1.0 s filter';draw()}));
+opts.forEach((b,i)=>b.addEventListener('click',()=>{sel=i;opts.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===i)));which.textContent=i?'Replacement (0.05 s filter)':'Original (1.0 s filter)';draw()}));
 size();draw();addEventListener('resize',()=>{size();draw()});
 if(DH_RM.matches)return;
 let last=null,carry=0,raf=0,running=false,userPaused=false;
@@ -121,7 +117,7 @@ document.querySelectorAll('.hx-figures').forEach(dl=>{const dds=[...dl.querySele
  dds.forEach(dd=>{const v=dd.textContent.trim();dd.classList.add('odo');
   dd.innerHTML=`<span class="odo-sr">${v}</span>`+[...v].map((ch,i)=>{const d=+ch,spins=v==='0'?2:1,n=10*spins+d;
    return `<span class="odo-col" aria-hidden="true"><span class="odo-reel" style="--n:${n};--d:${v==='0'?2.6:1.1+i*.28}s">${Array.from({length:n+1},(_,j)=>`<span>${j%10}</span>`).join('')}</span></span>`}).join('')});
- new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){dl.classList.add('odo-go');io.disconnect()}}),{threshold:.6}).observe(dl)})})();
+ new IntersectionObserver((es,io)=>es.forEach(e=>{if(e.isIntersecting){dl.classList.add('odo-go');io.disconnect()}}),{rootMargin:'0px 0px -22% 0px'}).observe(dl)})})();   // any height of band
 
 // Our story: the timeline line is drawn down the page as it is read.
 (()=>{const ol=document.querySelector('.milestones');if(!ol||DH_RM.matches)return;ol.classList.add('is-drawn');

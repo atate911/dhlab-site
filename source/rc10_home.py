@@ -32,12 +32,12 @@ def render_home(cards, link, updates, escape, re):
     from rc13_diagrams import network_figure
     demo = network_figure()
 
-    from rc16_motion import film_html, FILM_CONTROL, haven_live_figure
+    from rc16_motion import film_html, haven_live_figure
     cap = lambda k: escape(PHOTOS[k][1])
     w1, w2, w3 = HOME['work']
 
     return f'''<section class="hx-hero" aria-labelledby="hx-title">
-<div class="hx-hero-media">{_pic(HOME['hero'], '100vw', priority=True)}{film_html()}</div>{FILM_CONTROL}
+<div class="hx-hero-media">{_pic(HOME['hero'], '100vw', priority=True)}{film_html()}</div>
 <div class="wrap hx-hero-body">
  <div class="hx-hero-copy">
   <h1 id="hx-title"><span>Better systems.</span> <span>Not more systems.</span></h1>

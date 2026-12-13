@@ -20,9 +20,10 @@ six pieces of motion, each with a still form and none with a dependency.
 - **Reduced motion.** With `prefers-reduced-motion: reduce` nothing animates: CSS entrances are inside a
   `no-preference` query, and each script returns before starting. The film never loads; the diagram is the static
   figure; the loop draws one still window; the figures show their numbers; the assessment answers at once.
-- **Pause.** Anything that moves for more than five seconds (film, diagram, loop) has a visible pause control, and
-  stops while off screen.
-- **Weight.** The film loads only after the page, on screens at least 900 px wide, without a data saver: one MP4
+- **Pause.** The live diagram and the loop have visible pause controls. The film has none, by decision (WCAG
+  2.2.2 asks for one on video longer than five seconds; reduced motion keeps it from loading at all). All three stop
+  while off screen.
+- **Weight.** The film loads only after the page, on screens at least 720 px wide (tablets and up), without a data saver: one MP4
   (H.264, 720p, 2.9 MB) that every current browser plays. Phones keep the photograph. A VP9 copy was tried and
   dropped: at the same budget it smeared the closing hold, so the loop point visibly jumped.
 - **Seamless loop.** The film ends by dissolving back to its first frame, holds it for a quarter second and forces
