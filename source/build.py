@@ -53,6 +53,8 @@ from rc14_editorial import apply_rc14, ENGAGEMENT_STAGES, IN_PRACTICE_LEVELS, AR
 apply_rc14(P)
 from rc15_editorial import apply_rc15
 apply_rc15(P)
+from rc16_motion import apply_rc16, haven_live_figure, FILM_SHOTS
+apply_rc16(P)
 # HAVEN is never defined, and never left vague: one presupposing clause per deep page (source/haven_drift.py)
 import haven_drift
 haven_drift.apply(P)
@@ -161,7 +163,7 @@ for path,d in P.items():
   r=d['variant']; _fam=d["family"]
   _vimg=family_img(_fam) if _fam!='300' else f'<img src="/assets/rc-300.svg" alt="RC-300 family schematic" loading="lazy">'
   body+=f'<div class="spec-sheet"><figure>{_vimg}<figcaption>Family {"figure" if _fam!="300" else "reference geometry"}, RC-{_fam}; the arrangement specific to this variant is not represented.</figcaption></figure>'+table(['Parameter','Designation'],zip(['Reference','Environment','Substrate','Continuity','Pathway','Boundary'],r[1:]))+'</div>'
- if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2>{art_figure(d["photos"][d["sections"][0][0]],d["sections"][0][1]) if d["sections"][0][0] in d.get("photos",{}) else ""}<p>{e(d["sections"][0][1])}</p></section>'; body+='<figure><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="Five-layer generalized architecture of HAVEN" width="1000" height="760"></a><figcaption><span>FIG. 02 — Generalized representation. Implementation-specific elements omitted. <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
+ if path=='technology/haven': body+=f'<section class="prose opening"><h2>{e(d["sections"][0][0])}</h2>{art_figure(d["photos"][d["sections"][0][0]],d["sections"][0][1]) if d["sections"][0][0] in d.get("photos",{}) else ""}<p>{e(d["sections"][0][1])}</p></section>'; body+=haven_live_figure('FIG. 02 — Generalized representation. Implementation-specific elements omitted.')+table(['Layer','Designation'],[['Application Environment','AE'],['Adaptive Realization Layer','ARL'],['Systems Continuity Layer','SCL'],['Relational Integration Core','RIC'],['Foundational Substrate','FS']])
  if path=='technology/configurations': body+=modelcards()
  if path.startswith('technology/configurations/rc-'):
   m=next(m for m in MODELS if path.endswith(m[0])); body+=f'<div class="spec-sheet"><figure><a class="fig-zoom" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">{family_img(m[0],lazy=False)}</a><figcaption><span>{e(family_caption(m[0]))} <a class="fig-open" href="/assets/{family_src(m[0])}" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>'+table(['Parameter','Designation'],zip(['Generation','Configuration basis','Integration topology','Primary environment','Continuity profile','Realization pathway','Substrate relationship','Variants','Reference revision'],['HAVEN / Gen 04',*m[2:]]))+'</div>'
@@ -228,6 +230,7 @@ for path,d in P.items():
    elif hasphoto and not split: body+=photo(d['photos'][h])
    body+=''.join(f'<p>{prose_links(par)}{ref if j==len(t.split(chr(10)*2))-1 else ""}</p>' for j,par in enumerate(t.split('\n\n')))+ ('</div>' if split else '')
    if h in d.get('tables',{}): body+=table(*d['tables'][h])
+   if h in d.get('widgets',{}): body+=d['widgets'][h]
    if h in d.get('milestones',{}): body+='<ol class="milestones">'+''.join(f'<li><span class="ms-year">{e(y)}</span><div><h3>{e(n)}</h3><p>{prose_links(w)}</p></div></li>' for y,n,w in d['milestones'][h])+'</ol>'
    if h in d.get('stages',{}): body+='<ol class="stages">'+''.join(f'<li><span class="stage-n" aria-hidden="true">{i:02d}</span><h3>{e(n)}</h3><p>{e(w)}</p><dl><div><dt>Led by</dt><dd>{e(who)}</dd></div><div><dt>Record</dt><dd>{e(rec)}</dd></div></dl></li>' for i,(n,w,who,rec) in enumerate(d['stages'][h],1))+'</ol>'
    body+='</section>' 
@@ -269,6 +272,7 @@ for _f in sorted(OUT.rglob('index.html')):
  _h=_f.read_text(); _p=str(_f.parent.relative_to(OUT)).replace('.','')
  _t='Homepage' if _f.parent==OUT else re.search(r'<title>(.*?) \| Data Haven Labs</title>',_h)[1]
  for _k in dict.fromkeys(re.findall(r'/assets/photo-(us-[a-z-]+?)(?:-sm)?\.webp',_h)): _usage.setdefault(_k,[]).append(_t)
+for _k in FILM_SHOTS: _usage.setdefault(_k,[]).append('Homepage')   # the homepage film
 rc12_photos._used.clear(); rc12_photos._used.update({k:sorted(v,key=lambda t:(t!='Homepage',t)) for k,v in _usage.items()})
 _cf=OUT/'image-credits'/'index.html'; _ch=_cf.read_text(); _a=_ch.index('<div class="tablewrap"><table><thead><tr><th>Subject</th>'); _b=_ch.index('</p>',_ch.index('Unsplash License',_a))+4
 _cf.write_text(_ch[:_a]+credits_html()+_ch[_b:])
