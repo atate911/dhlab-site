@@ -32,11 +32,12 @@ def render_home(cards, link, updates, escape, re):
     from rc13_diagrams import network_figure
     demo = network_figure()
 
+    from rc16_motion import film_html, FILM_CONTROL, haven_live_figure
     cap = lambda k: escape(PHOTOS[k][1])
     w1, w2, w3 = HOME['work']
 
     return f'''<section class="hx-hero" aria-labelledby="hx-title">
-<div class="hx-hero-media">{_pic(HOME['hero'], '100vw', priority=True)}</div>
+<div class="hx-hero-media">{_pic(HOME['hero'], '100vw', priority=True)}{film_html()}</div>{FILM_CONTROL}
 <div class="wrap hx-hero-body">
  <div class="hx-hero-copy">
   <h1 id="hx-title"><span>Better systems.</span> <span>Not more systems.</span></h1>
@@ -87,7 +88,7 @@ def render_home(cards, link, updates, escape, re):
      <li><a href="/technology/configurations/compare/">Compare the four families</a></li>
     </ul>
    </div>
-   <figure class="hx-diagram"><a class="fig-zoom" href="/assets/haven-architecture.svg" target="_blank" rel="noopener"><img src="/assets/haven-architecture.svg" alt="Five-layer generalized architecture of HAVEN" width="900" height="660" loading="lazy"></a><figcaption><span>Generalized architectural model, generation 04 <a class="fig-open" href="/assets/haven-architecture.svg" target="_blank" rel="noopener">Open full size</a></span></figcaption></figure>
+   {haven_live_figure('Generalized architectural model, generation 04', 'hx-diagram')}
   </div>
   <div class="hx-demo">
    <div>

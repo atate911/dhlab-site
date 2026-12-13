@@ -16,7 +16,7 @@
 
 **Credits:** photographs are from Unsplash, credited on /image-credits/. Fonts are under the SIL Open Font License (internal/font-licenses).
 
-A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (108 pages), original local imagery, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
+A complete static website for private visitor testing and deployment to www.dhlab.us. Includes 86 navigable pages, a custom 404 page, six technical PDF publications (108 pages), original local imagery, a homepage film and live diagrams, search and interactive configuration and maturity utilities. No runtime dependencies, analytics, external fonts, databases or purchase/contact forms.
 
 ## Preview now
 
@@ -172,6 +172,7 @@ The public pages now share one corporate house voice: `source/rc13_copy.py`, wit
 
 ## RC13 visual pass
 - **Photographs:** keep ungraded masters in `source/photo-masters/`. Run `python3 source/tools/photo_grade.py` after adding or changing one; it writes graded files to `public/`.
+- **Homepage film:** `python3 source/tools/brand_film.py` cuts `public/film-home.mp4` (about 3 MB) from the graded photographs listed in its `SHOTS`. Re-run it after regrading any of them; `FILM_SHOTS` in `source/rc16_motion.py` keeps the image credits in step.
 - **Focal points:** live in `FOCUS` in `source/rc12_photos.py`.
 - **Technical publications:** typeset by `python3 source/briefs.py` (all) or `python3 source/briefs.py rc002` (one), into
   `source/release-pdfs/`, which the build copies into place.
@@ -203,4 +204,6 @@ Guided by the RC13 design review, the intended-experience charts and the Prime D
 **Final RC14 pass (8 December).** Our story gains a milestones list. The configuration assessment asks plain questions, and when an answer is "not yet known" it returns OE-X with no family selected instead of guessing. Compare configurations shows the two families' figures. The simplification essay now has a worked example, and visible copy uses US spelling throughout. In-page photographs follow one rule: each shows the thing its passage uses as the example, or it is removed. Each is art-directed for its job (a band under the heading, a slim strip beside the text, or a pair for a two-part example) rather than set in a uniform box. Image credits list only photographs in use. Details: `internal/rc14-editorial.md`, sections "Overnight iteration" and "Photographs that earn their keep".
 
 **After launch.** Shared links show a preview card (`public/og-image.jpg`, regenerated with `NODE_PATH=$(npm root -g) node source/tools/og_image.js`), and "What we do" opens with three figures under the intro.
+
+**Motion (RC16).** The homepage plays a muted 27-second film behind the headline; the layer diagram on the homepage and the HAVEN page runs live; HAVEN in practice simulates the pumping-station loop in the page; figure bands roll in; the configuration assessment works in stages; pages make one entrance; and the Our story timeline draws as it is read. All of it is plain HTML, CSS and JavaScript from the site itself. With "reduce motion" set nothing moves and the film never loads; the film also stays off on narrow screens and data-saver connections, and everything that keeps moving has a pause control. See `internal/rc16-motion.md`.
 
